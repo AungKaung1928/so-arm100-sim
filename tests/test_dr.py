@@ -181,3 +181,14 @@ def test_real_both_spans_both_datasets_fits():
         assert all(lo < s["median"][k] / nominal[k] < hi for s in (a, b)), k
     others = [f for f in default.to_dict() if f not in ("kp", "frictionloss")]
     assert all(getattr(cfg, f) == getattr(default, f) for f in others)
+
+
+def test_real_centred_lag_is_real_centred_plus_delay_covering_laggy():
+    """DRConfig.real_centred_lag() differs from real_centred() only in latency, samples
+    every delay 0-4, and puts the `laggy` eval cell (3 steps) inside its range."""
+    lag, cen = DRConfig.real_centred_lag().to_dict(), DRConfig.real_centred().to_dict()
+    assert {k for k in lag if lag[k] != cen[k]} == {"latency"}
+    lo, hi = DRConfig.real_centred_lag().latency
+    assert lo <= EVAL_PHYSICS["laggy"]["latency"] <= hi
+    rng = np.random.default_rng(0)
+    assert {DRConfig.real_centred_lag().sample(rng)["latency"] for _ in range(500)} == {0, 1, 2, 3, 4}

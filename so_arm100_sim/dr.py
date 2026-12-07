@@ -90,6 +90,15 @@ class DRConfig:
         (kp 0.45) is inside this config, not held out."""
         return cls(kp=(0.38, 0.77), frictionloss=(1.7, 2.8))
 
+    @classmethod
+    def real_centred_lag(cls):
+        """`real_centred` with action delay widened to 0-4 control steps, so
+        the 3-step `laggy` eval cell is inside the training range. Tests
+        whether delay coverage, not the kp/friction centring, is what helps
+        under lag (so-arm100-rl docs/NEXT.md, arm D). The 3 steps is an eval
+        cell, not a delay measured on the real arm."""
+        return cls(kp=(0.65, 0.77), frictionloss=(2.2, 2.8), latency=(0, 4))
+
     def sample(self, rng):
         """One draw of concrete factors, as a plain dict `Physics.apply` takes."""
         return {
