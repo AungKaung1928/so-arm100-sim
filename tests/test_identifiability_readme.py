@@ -27,6 +27,7 @@ def test_convergence_sentence_matches_json():
     assert f"held-out {c['heldout_err_deg_fit']:.3f} → {c['heldout_err_deg_converged']:.3f} deg" in README
     f, v = c["fit"], c["converged"]
     assert f"kp moves {f['kp']:.1f} → {v['kp']:.1f}" in README
+    assert f"frictionloss {f['frictionloss']:.2f} → {v['frictionloss']:.2f}, armature {f['armature']:.3f} → {v['armature']:.3f}" in README
     assert f"dampratio drops {f['dampratio']:.2f} → {v['dampratio']:.2f}" in README
     assert f"damping rises {f['damping']:.2f} → {v['damping']:.2f}" in README
 
