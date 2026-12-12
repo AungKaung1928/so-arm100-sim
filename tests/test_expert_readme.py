@@ -41,3 +41,21 @@ def test_summary_rows_match_json():
     lo, hi = min(r["success_rate"] for r in push), max(r["success_rate"] for r in push)
     slo, shi = min(r["success_std"] for r in push), max(r["success_std"] for r in push)
     assert f"| {lo:.2f} – {hi:.2f} | every column, ± {slo:.2f} – {shi:.2f} seed spread |" in README
+
+
+def test_key_points_match_json():
+    text = " ".join(README.split())
+    r = lambda c: CELLS[c]["success_rate"]
+    nom = {f"{r('lift/nominal'):.2f}", f"{r('pick_place/nominal'):.2f}"}
+    assert len(nom) == 1, nom
+    s = (f"Lift and pick_place drop from {nom.pop()} to {r('lift/small'):.2f} / {r('pick_place/small'):.2f} "
+         "when the cube half-extent shrinks to 9 mm")
+    assert s in text, s
+    others = ["heavy", "slippery", "weak", "laggy", "noisy", "real_fit"]
+    worst = max(abs(r(f"{t}/{p}") - r(f"{t}/nominal")) for t in ("lift", "pick_place") for p in others)
+    assert f"every other perturbation moves them by at most {worst:.2f}" in text, worst
+    push = [CELLS[f"push/{p}"] for p in ["nominal"] + others + ["small"]]
+    lo, hi = min(c["success_rate"] for c in push), max(c["success_rate"] for c in push)
+    slo, shi = min(c["success_std"] for c in push), max(c["success_std"] for c in push)
+    s = f"It sits at {lo:.2f}–{hi:.2f} in every column and the seed spread (± {slo:.2f}–{shi:.2f})"
+    assert s in text, s
