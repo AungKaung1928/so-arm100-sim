@@ -50,3 +50,11 @@ def test_transfer_sentence_matches_json():
     elbow = f"(Elbow {tr['offset_deg'][2]:.0f} vs {FIT['offset_deg'][2]:.0f} deg)"  # index 2 = Elbow
     assert elbow in text, elbow
     assert sum(tr["offset_at_bound"]) == 2 and "two of them end on a range bound" in text
+
+
+def test_scale_sentence_matches_fit():
+    off = _mean3(FIT["heldout_err_deg_fitted_offsets_defaults"])
+    full = _mean3(FIT["heldout_err_deg_fitted_all"])
+    gain = f"{float(off) - float(full):.3f}"
+    s = f"fitting the dynamics bought {gain} deg held-out ({off} → {full})"
+    assert s in " ".join(README.split()), s
