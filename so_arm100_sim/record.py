@@ -48,6 +48,12 @@ def record_episode(env, expert, cameras, instruction, seed):
             return frames, bool(info["success_ever"])
 
 
+def scene_seed(seed, task_index, attempt):
+    """Scene of one attempt. Evaluation uses `seed * 10_007 + episode` (evaluate.py), so a recording
+    seed of 1 or more keeps its scenes apart from the default evaluation seeds 0-4."""
+    return seed * 100_000 + task_index * 1_000 + attempt
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", required=True)
@@ -60,6 +66,8 @@ def main(argv=None):
     ap.add_argument("--width", type=int, default=128)
     ap.add_argument("--dr", action="store_true", help="randomise physics per episode")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--distinct-scenes", action="store_true",
+                    help="own scene seeds per task; by default every task reuses the same cube layouts")
     ap.add_argument("--smolvla", action="store_true",
                     help="smolvla_base layout; overrides --cameras with top/front/side")
     ap.add_argument("--max-attempts", type=int, default=3, help="x episodes, before giving up")
@@ -72,9 +80,10 @@ def main(argv=None):
         rec = LeRobotRecorder(a.root, a.repo_id, fps=CONTROL_HZ, cameras=a.cameras,
                               height=a.height, width=a.width)
     rng = np.random.default_rng(a.seed)
-    log = {"tasks": {}, "cameras": a.cameras, "smolvla": a.smolvla, "size": [a.height, a.width], "dr": a.dr}
+    log = {"tasks": {}, "cameras": a.cameras, "smolvla": a.smolvla, "seed": a.seed,
+           "distinct_scenes": a.distinct_scenes, "size": [a.height, a.width], "dr": a.dr}
     t0 = time.perf_counter()
-    for spec in a.tasks:
+    for i, spec in enumerate(a.tasks):
         task = TaskSpec.parse(spec)
         env = ArmEnv(task, obs_mode="proprio", action_mode="absolute", seed=a.seed,
                      dr=DRConfig() if a.dr else None,
@@ -83,7 +92,7 @@ def main(argv=None):
         kept, attempts, frames_total = 0, 0, 0
         while kept < a.episodes and attempts < a.max_attempts * a.episodes:
             instr = I.sample_instruction(task.kind, task.color, rng, "train")
-            frames, ok = record_episode(env, ex, a.cameras, instr, seed=a.seed * 100_000 + attempts)
+            frames, ok = record_episode(env, ex, a.cameras, instr, seed=scene_seed(a.seed, i if a.distinct_scenes else 0, attempts))
             attempts += 1
             if ok:
                 rec.add_episode(frames)

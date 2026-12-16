@@ -24,7 +24,7 @@ git clone <this repo URL>
 cd so-arm100-sim
 python3 -m venv .venv && . .venv/bin/activate   # first time only
 pip install -e ".[dev]"                         # first time only: mujoco, numpy, pytest
-python -m pytest tests                          # 101 passed, 4 skipped (real2sim + lerobot extras), ~45 s; no GL: 3 more skip
+python -m pytest tests                          # 103 passed, 4 skipped (real2sim + lerobot extras), ~45 s; no GL: 3 more skip
 ```
 
 Measurement commands, demonstration recording and Docker: [docs/DETAILS.md#reproducing](docs/DETAILS.md#reproducing).
