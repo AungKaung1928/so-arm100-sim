@@ -20,7 +20,10 @@ Factors and how they are applied to the compiled model:
                   velocity feedback derived from dampratio at compile time)
                   is left alone, so a lower kp also means a more damped servo,
                   which is what a weaker motor does.
-  damping         dof_damping of the six arm joints, x factor
+  damping         dof_damping of the six arm joints, x factor. Inert: the
+                  vendored model has no passive joint damping (nominal 0), so
+                  every factor gives 0. Velocity damping comes from the actuator
+                  term biasprm[2]. Kept so the random draw order stays the same.
   frictionloss    dof_frictionloss of the six arm joints, x factor
   latency         integer control steps the commanded action is delayed by;
                   handled in the environment's action buffer, not the model

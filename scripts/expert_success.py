@@ -3,6 +3,8 @@
 This is the bench's own headline table: the ceiling a learned policy is
 compared against, and the expert's own transfer gap. Single core. Writes
 runs/expert_success<tag>.json and prints the markdown table the README uses.
+One seed has no spread, so `--seeds 1` is a quick look: it goes to out/ (ignored
+by git), not next to the measured runs.
 
     python scripts/expert_success.py --episodes 100 --seeds 5
 """
@@ -41,7 +43,8 @@ def main():
             out["cells"][f"{task}/{phys}"] = r
             row.append(f"{r['success_rate']:.2f} +- {r['success_std']:.2f}")
         print(f"| {task} | " + " | ".join(row) + " |", flush=True)
-    path = save_json(f"runs/expert_success{('_' + a.tag) if a.tag else ''}.json", out)
+    folder = "runs" if a.seeds > 1 else "out"
+    path = save_json(f"{folder}/expert_success{('_' + a.tag) if a.tag else ''}.json", out)
     print(f"\nwrote {path}")
 
 

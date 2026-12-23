@@ -1,4 +1,4 @@
-"""README quick start's 'N passed[, M skipped]' equals the number of tests pytest collects."""
+"""README quick start's 'N passed[, M skipped]' and the two test counts in docs/DETAILS.md equal the number pytest collects."""
 import os
 import re
 import subprocess
@@ -14,3 +14,6 @@ def test_readme_test_count_matches_collection():
                          cwd=ROOT, capture_output=True, text=True, check=True).stdout
     collected = sum("::" in line for line in out.splitlines())
     assert collected == int(m[0]) + int(m[1] or 0), (collected, m)
+    details = open(os.path.join(ROOT, "docs", "DETAILS.md")).read()
+    counts = re.findall(r"<br/>(\d+) tests\"\]|^tests/ +(\d+) tests;", details, re.M)
+    assert [int(a or b) for a, b in counts] == [collected] * 2, (collected, counts)

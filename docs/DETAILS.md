@@ -21,7 +21,7 @@ This repository is the shared floor under three policy projects. Everything a le
 
 ```mermaid
 flowchart LR
-    B["so-arm100-sim<br/>ArmEnv · VecEnv · DRConfig · EVAL_PHYSICS<br/>ScriptedExpert · evaluate · instructions<br/>63 tests"]
+    B["so-arm100-sim<br/>ArmEnv · VecEnv · DRConfig · EVAL_PHYSICS<br/>ScriptedExpert · evaluate · instructions<br/>110 tests"]
     RL["so-arm100-rl<br/>PPO, reach → push → lift curriculum<br/>with and without DR"]
     IL["so-arm100-il<br/>BC → DAgger → ACT<br/>from scripted demonstrations"]
     VLA["so-arm100-vla<br/>language-conditioned<br/>multitask policy"]
@@ -65,7 +65,7 @@ Every number in this README comes from the named script's JSON in `runs/`, never
 typed in by hand.
 
 <p>
-<img src="out/camera_front.png" width="320" alt="front camera"> <img src="out/camera_top.png" width="320" alt="top camera">
+<img src="../out/camera_front.png" width="320" alt="front camera"> <img src="../out/camera_top.png" width="320" alt="top camera">
 </p>
 
 ```
@@ -84,7 +84,7 @@ so_arm100_sim/
   render.py, gym_adapter.py
 scripts/                  expert_success, bench_throughput, record_dataset, view_scene
 tools/                    probe_model (measured frames), reach_map (where top-down IK works)
-tests/                    68 checks; the expert's success gates are among them
+tests/                    110 tests; the expert's success gates are among them
 ```
 
 The arm description is not edited. Everything the tasks need on top of it is
@@ -138,7 +138,7 @@ claim and not an interpolation claim.
 | cube mass | 0.5 – 2.0 | `heavy` 3.0 |
 | cube sliding friction | 0.5 – 1.5 (only > 1.0 acts, see below) | `slippery` 0.3 (inert, see below) |
 | servo gain kp | 0.6 – 1.4 | `weak` 0.45 |
-| joint damping / frictionloss | 0.5 – 2.0 | `real_fit`: frictionloss 2.5 with kp 0.78 (fitted to real data, see Real2sim) |
+| joint damping / frictionloss | 0.5 – 2.0 (damping inert, see below) | `real_fit`: frictionloss 2.5 with kp 0.78 (fitted to real data, see Real2sim) |
 | cube half-extent | 10 – 15 mm | `small` 9 mm |
 | action latency | 0 – 2 steps | `laggy` 3 |
 | observation noise (rad, m) | 0.005, 0.003 | `noisy` 3x |
@@ -146,6 +146,11 @@ claim and not an interpolation claim.
 `kp` scales the position actuator's gain and position bias together and
 leaves the velocity bias alone, so a weaker motor is also a more damped one,
 which is what a weaker motor does.
+
+The joint damping factor is inert: the vendored model's passive joint damping
+is 0, so any multiple of it is 0. All velocity damping comes from that
+actuator velocity term, which no factor changes. The factor is still drawn, so
+the random sequence and every number built on it stay the same.
 
 </details>
 
@@ -380,13 +385,18 @@ message of 9bb9e13 gives the baseline as 0.331; the correct value is 0.370 (tabl
 
 ```
 python3 -m venv .venv && . .venv/bin/activate
-pip install -e ".[dev]"            # mujoco + numpy + pytest
+pip install -e ".[dev]"            # mujoco + numpy + pytest + pillow
 ./verify.sh                        # tests, camera PNGs, and the two measurement commands
 ```
 
+MuJoCo versions: `runs/expert_success.json` was measured with 3.12.0 and
+`runs/expert_success_realfit.json` with 3.13.0. Another version moves single episodes, so a
+per-seed rate can differ by a few points. For the expert table as committed:
+`pip install -e ".[dev]" "mujoco==3.12.0"`.
+
 Optional extras: `.[lerobot]` for the dataset writer (Python ≥ 3.12),
 `.[gym]` for the gymnasium adapter, `.[image]` for PNG output from the
-scripts. Rendering needs a GL context: `MUJOCO_GL=glfw` with a display, or
+scripts (already in `.[dev]`). Rendering needs a GL context: `MUJOCO_GL=glfw` with a display, or
 `egl` / `osmesa` headless. Tests that render skip cleanly without one.
 
 ```

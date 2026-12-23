@@ -16,8 +16,9 @@ COPY verify.sh ./
 
 RUN pip install --no-cache-dir -e ".[dev]"
 
-# README/DETAILS <-> runs/*.json tests read these.
+# README/DETAILS <-> runs/*.json tests read these; out/ holds the linked images.
 COPY docs ./docs
 COPY runs ./runs
+COPY out ./out
 
 CMD ["python", "-m", "pytest", "tests"]

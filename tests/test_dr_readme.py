@@ -21,7 +21,7 @@ def test_dr_table_matches_code():
         f"| cube mass | {r(d.cube_mass)} | `heavy` {e['heavy']['cube_mass']} |",
         f"| cube sliding friction | {r(d.cube_friction)} (only > 1.0 acts, see below) | `slippery` {e['slippery']['cube_friction']} (inert, see below) |",
         f"| servo gain kp | {r(d.kp)} | `weak` {e['weak']['kp']} |",
-        f"| joint damping / frictionloss | {r(d.damping)} | `real_fit`: frictionloss {e['real_fit']['frictionloss']} with kp {e['real_fit']['kp']} (fitted to real data, see Real2sim) |",
+        f"| joint damping / frictionloss | {r(d.damping)} (damping inert, see below) | `real_fit`: frictionloss {e['real_fit']['frictionloss']} with kp {e['real_fit']['kp']} (fitted to real data, see Real2sim) |",
         f"| cube half-extent | {round(d.cube_size[0] * 1000)} – {round(d.cube_size[1] * 1000)} mm | `small` {round(e['small']['cube_size'] * 1000)} mm |",
         f"| action latency | {r(d.latency)} steps | `laggy` {e['laggy']['latency']} |",
         f"| observation noise (rad, m) | {d.obs_noise_q}, {d.obs_noise_pos} | `noisy` 3x |",

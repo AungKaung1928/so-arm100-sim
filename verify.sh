@@ -3,7 +3,7 @@
 #
 # Tiered. Tier 1 is the test suite: model assumptions, the environment
 # contract, IK, the scripted expert's success gates, DR, the vector env. It
-# needs mujoco and numpy only and runs in about a minute on one core. Tier 2
+# needs mujoco, numpy and pytest only and runs in about a minute on one core. Tier 2
 # renders the cameras (needs a GL context). Tier 3 measures the expert's
 # success table and tier 4 the throughput sweep; both write runs/*.json, and
 # tier 4 is the only one that loads the machine.
@@ -41,11 +41,11 @@ fi
 
 hr "3/4  scripted expert success, all tasks x held-out physics"
 cat <<'MSG'
-Single core, a few minutes. This is the reference table in the README:
+Single core, about 80 minutes. This is the reference table in the README:
 
     python scripts/expert_success.py --episodes 100 --seeds 5
 
-A quick version (20 episodes, 1 seed, ~1 min):
+A quick version (20 episodes, 1 seed, about 7 min; written to out/, not runs/):
 
     python scripts/expert_success.py --episodes 20 --seeds 1 --tag quick
 MSG

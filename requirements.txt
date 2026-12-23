@@ -1,5 +1,6 @@
 # Core: what the environment, expert, DR and evaluation import.
-# Versions are the ones every number in the README was measured on.
+# The real2sim numbers and the real_fit cell were measured on this mujoco
+# version, the rest of the expert table on 3.12.0 (docs/DETAILS.md, Reproducing).
 mujoco==3.13.0
 numpy>=1.26,<3
 

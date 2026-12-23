@@ -23,9 +23,11 @@ Linux, Python 3.10+ (Ubuntu: the `python3-venv` package), CPU only.
 git clone <this repo URL>
 cd so-arm100-sim
 python3 -m venv .venv && . .venv/bin/activate   # first time only
-pip install -e ".[dev]"                         # first time only: mujoco, numpy, pytest
-python -m pytest tests                          # 103 passed, 4 skipped (real2sim + lerobot extras), ~45 s; no GL: 3 more skip
+pip install -e ".[dev]"                         # first time only: mujoco, numpy, pytest, pillow
+python -m pytest tests                          # 106 passed, 4 skipped (real2sim + lerobot extras), ~45 s; no GL: 3 more skip
 ```
+
+The expert table was measured with MuJoCo 3.12.0. The install above takes the current release; to repeat the table use `pip install -e ".[dev]" "mujoco==3.12.0"`.
 
 Measurement commands, demonstration recording and Docker: [docs/DETAILS.md#reproducing](docs/DETAILS.md#reproducing).
 

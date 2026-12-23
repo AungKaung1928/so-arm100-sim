@@ -86,6 +86,17 @@ def test_apply_does_not_compound():
     assert np.allclose(m.actuator_gainprm[:, 0], 100.0)
 
 
+def test_damping_factor_is_inert():
+    """The vendored model has no passive joint damping, so the `damping` factor multiplies 0.
+    dr.py and docs/DETAILS.md say so. If this fails, the factor has become live: change both."""
+    m = scene.build_model(3)
+    dofs = scene.arm_qvel_index(m)
+    assert np.all(m.dof_damping[dofs] == 0.0)
+    Physics(m, "red").apply({"damping": 2.0})
+    assert np.all(m.dof_damping[dofs] == 0.0)
+    assert np.all(m.actuator_biasprm[:, 2] < 0.0)     # where velocity damping comes from
+
+
 def test_env_with_dr_changes_physics_each_reset():
     env = ArmEnv("lift", seed=0, dr=DRConfig())
     seen = set()
