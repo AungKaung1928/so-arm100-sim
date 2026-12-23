@@ -24,10 +24,12 @@ git clone <this repo URL>
 cd so-arm100-sim
 python3 -m venv .venv && . .venv/bin/activate   # first time only
 pip install -e ".[dev]"                         # first time only: mujoco, numpy, pytest, pillow
-python -m pytest tests                          # 106 passed, 4 skipped (real2sim + lerobot extras), ~45 s; no GL: 3 more skip
+python -m pytest tests                          # 107 passed, 4 skipped (real2sim + lerobot extras), ~45 s; no GL: 3 more skip
 ```
 
 The expert table was measured with MuJoCo 3.12.0. The install above takes the current release; to repeat the table use `pip install -e ".[dev]" "mujoco==3.12.0"`.
+
+Evaluation seed 0 resets to the scenes of demonstrations recorded with seed 0 (the default of both, without `--dr`): episode j is recording attempt j. To test a policy on scenes it was not trained on, evaluate from seed 1 or record with `--seed 1`.
 
 Measurement commands, demonstration recording and Docker: [docs/DETAILS.md#reproducing](docs/DETAILS.md#reproducing).
 

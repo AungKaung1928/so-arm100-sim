@@ -65,7 +65,9 @@ def main(argv=None):
     ap.add_argument("--height", type=int, default=96)
     ap.add_argument("--width", type=int, default=128)
     ap.add_argument("--dr", action="store_true", help="randomise physics per episode")
-    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--seed", type=int, default=0,
+                    help="scene seed; evaluation seed 0 resets to the scenes recorded with seed 0 (without --dr), "
+                         "so evaluate from seed 1 or record with --seed 1")
     ap.add_argument("--distinct-scenes", action="store_true",
                     help="own scene seeds per task; by default every task reuses the same cube layouts")
     ap.add_argument("--smolvla", action="store_true",
