@@ -69,3 +69,14 @@ def test_budget_sentence_and_fit_spans():
     kp, fl = [e[0] / 50 for e in per], [e[3] / 0.1 for e in per]    # as multiples of the nominal kp 50 and frictionloss 0.1
     assert (f"covers every per-episode fit (kp {min(kp):.2f}–{max(kp):.2f} ×, "
             f"frictionloss {min(fl):.1f}–{max(fl):.1f} ×;") in TEXT
+
+
+def test_budget_key_point():
+    import statistics as st
+    sus = _run("sustained.json")
+    burst = [r["env_steps_per_s"] for i in (1, 2, 3) for r in _run(f"throughput_s{i}.json")["rows"] if r["procs"] == 8]
+    lo, hi = sus["plateau_band"]
+    window = f"{len(sus['rates'])} x {sus['seconds']:.0f} s"
+    assert (f"**Budget training from {sus['plateau_mean']:,.0f} env-steps/s, not {st.mean(burst):,.0f}.** Eight processes burst at "
+            f"{st.mean(burst):,.0f} ± {st.stdev(burst):,.0f} but settle at {sus['plateau_mean']:,.0f} (band {lo:,.0f}–{hi:,.0f}) over {window};") in TEXT
+    assert f"lift task, {sus['seconds']:.0f} s bursts, {len(burst)} sweeps" in TEXT
