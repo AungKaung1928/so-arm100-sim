@@ -21,7 +21,7 @@ This repository is the shared floor under three policy projects. Everything a le
 
 ```mermaid
 flowchart LR
-    B["so-arm100-sim<br/>ArmEnv · VecEnv · DRConfig · EVAL_PHYSICS<br/>ScriptedExpert · evaluate · instructions<br/>111 tests"]
+    B["so-arm100-sim<br/>ArmEnv · VecEnv · DRConfig · EVAL_PHYSICS<br/>ScriptedExpert · evaluate · instructions<br/>116 tests"]
     RL["so-arm100-rl<br/>PPO, reach → push → lift curriculum<br/>with and without DR"]
     IL["so-arm100-il<br/>BC → DAgger → ACT<br/>from scripted demonstrations"]
     VLA["so-arm100-vla<br/>language-conditioned<br/>multitask policy"]
@@ -49,7 +49,7 @@ flowchart LR
 - **The small object is the expert's real failure.** Lift and pick_place drop from 0.93 to 0.73 / 0.72 when the cube half-extent shrinks to 9 mm; every other perturbation moves them by at most 0.08, and the 30-episode single-seed development readings had overstated these cells at 0.87 / 0.80.
 - **Push is the weakest task everywhere.** It sits at 0.73–0.79 in every column and the seed spread (± 0.05–0.07) covers every column's difference from nominal, so the limit is the scripted push itself, not the physics.
 - **Every held-out cell is outside the DR range.** `heavy` 3.0x mass, `weak` kp 0.45, `small` 9 mm, `laggy` 3 steps, `noisy` 3x each exceed the training range in at least one factor and `test_dr.py` asserts it, which is what makes a success rate under `EVAL_PHYSICS` a transfer claim.
-- **Budget training from 5,361 env-steps/s, not 7,302.** Eight processes burst at 7,302 ± 569 but settle at 5,361 (band 5,257–5,465) over 12 x 15 s; the first three throughput attempts drifted 25–58% until a 10 s warm-up fixed the low starting clock.
+- **Budget training from 5,361 env-steps/s, not 7,302.** Eight processes burst at 7,302 ± 569 but settle at 5,361 (band 5,257–5,465) over 12 x 15 s; the first three throughput attempts drifted 24–58% until a 10 s warm-up fixed the low starting clock.
 - **The `slippery` column is inert, and so is half the friction range.** Nominal and slippery are bit-identical in every table: MuJoCo gives a contact the larger friction of its two geoms and the fingers and floor stay at 1.0, so 0.3x never reaches the contact and DR 0.5–1.5 only acts above 1.0.
 
 <details><summary><b>What is in the box</b></summary>
@@ -84,7 +84,7 @@ so_arm100_sim/
   render.py, gym_adapter.py
 scripts/                  expert_success, bench_throughput, record_dataset, view_scene
 tools/                    probe_model (measured frames), reach_map (where top-down IK works)
-tests/                    111 tests; the expert's success gates are among them
+tests/                    116 tests; the expert's success gates are among them
 ```
 
 The arm description is not edited. Everything the tasks need on top of it is
@@ -252,10 +252,10 @@ Lift task, laptop CPU under WSL2 capped at 8 threads, on mains power, Windows
 
 Each sweep brackets every row with a single-process reference and marks the
 JSON `stable: false` if the reference drifts more than 10% or trends
-monotonically. The kept sweeps drifted at most +6.9%, +3.5% and +7.6%.
+monotonically. The kept sweeps drifted at most +6.9%, +3.5% and −7.6% (corrected 2026-12-24: the third read +7.6%; `runs/throughput_s3.json` has −0.0756).
 
-**Warm-up protocol.** The first three attempts drifted 25–58% and are kept
-as `runs/discarded_throughput_*_unstable.json`. The cause was the power plan:
+**Warm-up protocol.** The first three attempts drifted 24–58% and are kept
+as `runs/discarded_throughput_*_unstable.json` (corrected 2026-12-24: this and Key points said 25–58%; the three files give 25.0%, 58.0% and 24.4%). The cause was the power plan:
 on "Balanced" the CPU starts at a low clock, so the first reference read low
 and every later row looked faster. A 10 s, 8-process warm-up before the sweep,
 started once the load average was below 0.5, fixed it. One later attempt still
