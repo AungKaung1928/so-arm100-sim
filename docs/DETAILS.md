@@ -21,7 +21,7 @@ This repository is the shared floor under three policy projects. Everything a le
 
 ```mermaid
 flowchart LR
-    B["so-arm100-sim<br/>ArmEnv · VecEnv · DRConfig · EVAL_PHYSICS<br/>ScriptedExpert · evaluate · instructions<br/>117 tests"]
+    B["so-arm100-sim<br/>ArmEnv · VecEnv · DRConfig · EVAL_PHYSICS<br/>ScriptedExpert · evaluate · instructions<br/>124 tests"]
     RL["so-arm100-rl<br/>PPO, reach → push → lift curriculum<br/>with and without DR"]
     IL["so-arm100-il<br/>BC → DAgger → ACT<br/>from scripted demonstrations"]
     VLA["so-arm100-vla<br/>language-conditioned<br/>multitask policy"]
@@ -84,7 +84,7 @@ so_arm100_sim/
   render.py, gym_adapter.py
 scripts/                  expert_success, bench_throughput, record_dataset, view_scene
 tools/                    probe_model (measured frames), reach_map (where top-down IK works)
-tests/                    117 tests; the expert's success gates are among them
+tests/                    124 tests; the expert's success gates are among them
 ```
 
 The arm description is not edited. Everything the tasks need on top of it is
@@ -281,7 +281,7 @@ Measured in the data before any fit: the follower matches the command best 3 fra
 later, and when the command is still the shoulder sits 0.46 ± 0.09 deg below it (gravity on
 a position loop).
 
-`scripts/fit_real2sim.py` (`pip install -e ".[real2sim]"`, about 2.5 min on one core) fits in
+`scripts/fit_real2sim.py` (`pip install -e ".[real2sim]"`, about 2.6 min on one core) fits in
 two Nelder-Mead stages on episodes 0–9 and scores episodes 40–49 (`runs/real2sim_fit.json`):
 
 | held-out, mean over 5 arm joints | error (deg) |
