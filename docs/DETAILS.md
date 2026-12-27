@@ -21,7 +21,7 @@ This repository is the shared floor under three policy projects. Everything a le
 
 ```mermaid
 flowchart LR
-    B["so-arm100-sim<br/>ArmEnv · VecEnv · DRConfig · EVAL_PHYSICS<br/>ScriptedExpert · evaluate · instructions<br/>132 tests"]
+    B["so-arm100-sim<br/>ArmEnv · VecEnv · DRConfig · EVAL_PHYSICS<br/>ScriptedExpert · evaluate · instructions<br/>134 tests"]
     RL["so-arm100-rl<br/>PPO, reach → push → lift curriculum<br/>with and without DR"]
     IL["so-arm100-il<br/>BC → DAgger → ACT<br/>from scripted demonstrations"]
     VLA["so-arm100-vla<br/>language-conditioned<br/>multitask policy"]
@@ -86,7 +86,7 @@ so_arm100_sim/
   render.py, gym_adapter.py
 scripts/                  expert_success, bench_throughput, record_dataset, view_scene
 tools/                    probe_model (measured frames), reach_map (where top-down IK works)
-tests/                    132 tests; the expert's success gates are among them
+tests/                    134 tests; the expert's success gates are among them
 ```
 
 The arm description is not edited. Everything the tasks need on top of it is
@@ -207,7 +207,8 @@ What the table says:
 - **The heavy cube is the expert's worst case, the small one the next.** Lift and pick_place
   drop from 0.93 to 0.61 / 0.58 at three times the mass
   and to 0.70 / 0.69 when the cube shrinks. Every other perturbation
-  moves them by at most 0.04. Why the heavy cube fails (slip, or a servo that sags) was not measured.
+  moves them by at most 0.04. Lift on `heavy` fails because the fixed
+  fingertip lands on the cube during the descent ([diagnosis](#why-the-heavy-lift-fails)).
 - **Push is limited by the scripted push itself.** It sits at 0.61–0.76 in every
   column, and the seed spread (± 0.02–0.07) covers every column's difference
   from nominal except `heavy`.
@@ -222,6 +223,29 @@ What the table says:
   imitation results; the column is kept as measured. Fixing it (scale the
   finger and floor friction too, or give the cube a higher contact
   `priority`) changes the bench and would be versioned as a new experiment.
+
+### Why the heavy lift fails
+
+The grasp is already lost before the lift starts. The expert puts the point between the jaws over the cube's centre, but the fixed
+finger's lowest pad is only 7.9 mm from that point and the cube's half width is 12.5 mm. The finger comes down on
+top of the cube and presses it into the table. In the three failures traced step by step the cube then tilts or is pushed away, and the jaw closes on a tilted cube or on nothing.
+
+Measured on `heavy`, the first 40 episodes of seeds 0-4 (`scripts/heavy_lift_diagnosis.py`, `runs/heavy_lift_diagnosis.json`,
+MuJoCo 3.12.0). "On the cube" means more than 5 N of vertical force from the gripper during the descent:
+
+| expert | lifted | finger on the cube | not on the cube |
+|---|---|---|---|
+| as published | 127 of 200 | 92 of 165 | 35 of 35 |
+| descends 4 mm further out on the fixed-finger side | 191 of 200 | 86 of 95 | 105 of 105 |
+
+- All 73 failures have the finger on the cube first. The median force is 40 N; the cube weighs 0.6 N.
+- 3 of the 73 end with the cube still held, too low. None runs out of time while rising.
+- The nominal cube is hit just as often (17 of 20 episodes, seed 10), and 15 of those 17 still succeed.
+  Why the lighter cube survives the hit more often was not measured.
+- The shifted descent is a test of the cause. The bench's expert and every published number stay as they are.
+- The table contact is soft: the finger presses the heavy cube up to 6.7 mm into the table. A real table would not
+  give way like that, so do not read this as a prediction for a real arm.
+- `pick_place` uses the same descent, but only `lift` was diagnosed.
 
 ### Correction 2026-12-28
 
