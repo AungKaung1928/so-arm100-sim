@@ -1,5 +1,7 @@
 # so-arm100-sim
 
+[![ci](https://github.com/AungKaung1928/so-arm100-sim/actions/workflows/ci.yml/badge.svg)](https://github.com/AungKaung1928/so-arm100-sim/actions/workflows/ci.yml) [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Python 3.10 | 3.12](https://img.shields.io/badge/python-3.10%20%7C%203.12-blue)](.github/workflows/ci.yml)
+
 MuJoCo tabletop tasks, a scripted expert, domain randomisation and one evaluation protocol for the [SO-ARM100](https://github.com/TheRobotStudio/SO-ARM100) 5-DOF arm, CPU only. It is the shared bench under so-arm100-rl, -il and -vla, and fits servo kp and friction to public real-arm SO-100 recordings.
 
 <img src="out/expert_filmstrip.png" width="720" alt="Filmstrip: the scripted expert picks the red cube and places it on the marker, with two distractor cubes on the table">
