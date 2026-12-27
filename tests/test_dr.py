@@ -1,5 +1,6 @@
 """Domain randomisation: applied exactly, restored exactly, and the held-out
 physics really is outside the training range."""
+import mujoco
 import numpy as np
 import pytest
 
@@ -76,6 +77,46 @@ def test_apply_and_restore_are_exact():
     ph.restore()
     for k, v in snap.items():
         assert np.array_equal(getattr(m, k), v), k
+
+
+def _compiled(factors):
+    """The scene compiled from scratch with the cube already at these factors."""
+    spec = scene.build_spec(3)
+    g = spec.geom("cube_red_geom")
+    g.size = [factors["cube_size"]] * 3
+    g.mass = scene.CUBE_MASS * factors["cube_mass"]
+    return spec.compile()
+
+
+@pytest.mark.parametrize("over", [{}, {"cube_size": 0.015}, {"cube_size": 0.009}, {"cube_mass": 3.0},
+                                  {"cube_size": 0.010, "cube_mass": 0.5}])
+def test_apply_equals_a_fresh_compile(over):
+    """Fields MuJoCo derives from size and mass must follow them, not keep the nominal cube's values."""
+    f = resolve_physics(over)
+    m, ref = scene.build_model(3), _compiled(f)
+    Physics(m, "red").apply(f)
+    for k in ("body_mass", "body_inertia", "body_subtreemass", "body_invweight0", "dof_invweight0", "dof_M0",
+              "geom_size", "geom_rbound", "geom_aabb", "bvh_aabb"):
+        assert np.allclose(getattr(m, k), getattr(ref, k), rtol=1e-9, atol=1e-15), k
+
+
+@pytest.mark.parametrize("half", [0.010, scene.CUBE_HALF, 0.015])
+def test_jaw_pad_touches_the_face_of_a_resized_cube(half):
+    m = scene.build_model(3)
+    Physics(m, "red").apply({"cube_size": half})
+    d = mujoco.MjData(m)
+    d.qpos[scene.arm_qpos_index(m)] = scene.home_qpos(m)
+    mujoco.mj_forward(m, d)
+    fixed, moving = scene.pad_geoms(m)
+    pad, cube = int(fixed[2]), scene.cube_geom(m, "red")
+    R = d.geom_xmat[pad].reshape(3, 3).copy()
+    k = int(np.argmin(m.geom_size[pad]))                       # the pad's thin axis, turned to the other jaw
+    n = R[:, k] * np.sign(R[:, k] @ (d.geom_xpos[moving[2]] - d.geom_xpos[pad]))
+    q = scene.cube_qpos_index(m, "red")
+    d.qpos[q:q + 3] = d.geom_xpos[pad] + n * (m.geom_size[pad, k] + half - 0.0005)     # 0.5 mm overlap
+    mujoco.mju_mat2Quat(d.qpos[q + 3:q + 7], R.reshape(-1))
+    mujoco.mj_forward(m, d)
+    assert any({c.geom1, c.geom2} == {pad, cube} for c in d.contact)
 
 
 def test_apply_does_not_compound():

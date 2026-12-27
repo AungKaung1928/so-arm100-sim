@@ -1,5 +1,6 @@
 """Numbers that docs/DETAILS.md repeats in prose must match runs/*.json: expert findings, sweep drifts, per-episode fit spans."""
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
@@ -21,14 +22,18 @@ def _r(task, cell):
 def test_expert_findings():
     n = {t: f"{_r(t, 'nominal'):.2f}" for t in ("push", "lift", "pick_place")}
     assert n["lift"] == n["pick_place"]
-    small = f"{_r('lift', 'small'):.2f} / {_r('pick_place', 'small'):.2f}"
-    assert f"Lift and pick_place drop from {n['lift']} to {small} when the cube shrinks." in TEXT
-    other = max(abs(_r(t, c) - _r(t, "nominal")) for t in ("lift", "pick_place") for c in HELD_OUT if c != "small")
+    two = {c: f"{_r('lift', c):.2f} / {_r('pick_place', c):.2f}" for c in ("heavy", "small")}
+    assert (f"Lift and pick_place drop from {n['lift']} to {two['heavy']} at three times the mass and to {two['small']} "
+            "when the cube shrinks.") in TEXT
+    other = max(abs(_r(t, c) - _r(t, "nominal")) for t in ("lift", "pick_place")
+                for c in HELD_OUT + ("real_fit",) if c not in two)
     assert f"Every other perturbation moves them by at most {other:.2f}." in TEXT
-    cost = {t: float(n[t]) - float(f"{_r(t, 'heavy'):.2f}") for t in ("pick_place", "lift")}
-    assert f"**Heavy costs pick_place {cost['pick_place']:.2f} but lift only {cost['lift']:.2f}.**" in TEXT
+    assert _r("lift", "heavy") < _r("lift", "small") and _r("pick_place", "heavy") < _r("pick_place", "small")
     assert f"on lift and pick_place ({_r('lift', 'weak'):.2f} / {_r('pick_place', 'weak'):.2f})" in TEXT
-    assert f"against the measured {small.replace(' /', ' and')}." in TEXT
+    assert f"({two['small'].replace(' /', ' and')} since the correction)" in TEXT
+    for t in ("push", "lift", "pick_place"):      # the "now" columns of the correction table
+        now = [f"{_r(t, c):.2f} ± {CELLS[f'{t}/{c}']['success_std']:.2f}" for c in ("heavy", "small")]
+        assert re.search(rf"\| {t} \| [^|]+ \| {now[0]} \| [^|]+ \| {now[1]} \|", TEXT), t
 
 
 def test_push_range_and_seed_spread():

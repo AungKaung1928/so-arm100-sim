@@ -35,6 +35,7 @@ def test_summary_rows_match_json():
         row = f"| {_pm(CELLS[f'{task}/nominal'])} | {_pm(CELLS[f'{task}/{worst}'])} (`{worst}`) |"
         assert row in README, row
     for task, p, cond in (("lift", "nominal", "nominal, 100 ep x 5 seeds"), ("lift", "small", "`small` cube (9 mm"),
+                          ("lift", "heavy", "`heavy` cube (3x"), ("pick_place", "heavy", "`heavy` cube |"),
                           ("pick_place", "nominal", "nominal |"), ("pick_place", "small", "`small` cube |")):
         assert f"| scripted expert | success, `{task}` | {_pm(CELLS[f'{task}/{p}'])} | {cond}" in README, (task, p)
     push = [CELLS[f"push/{p}"] for p in ["nominal"] + held_out]
@@ -48,13 +49,14 @@ def test_key_points_match_json():
     r = lambda c: CELLS[c]["success_rate"]
     nom = {f"{r('lift/nominal'):.2f}", f"{r('pick_place/nominal'):.2f}"}
     assert len(nom) == 1, nom
-    s = (f"Lift and pick_place drop from {nom.pop()} to {r('lift/small'):.2f} / {r('pick_place/small'):.2f} "
+    s = (f"Lift and pick_place drop from {nom.pop()} to {r('lift/heavy'):.2f} / {r('pick_place/heavy'):.2f} "
+         f"at three times the mass and to {r('lift/small'):.2f} / {r('pick_place/small'):.2f} "
          "when the cube half-extent shrinks to 9 mm")
     assert s in text, s
-    others = ["heavy", "slippery", "weak", "laggy", "noisy", "real_fit"]
+    others = ["slippery", "weak", "laggy", "noisy", "real_fit"]
     worst = max(abs(r(f"{t}/{p}") - r(f"{t}/nominal")) for t in ("lift", "pick_place") for p in others)
     assert f"every other perturbation moves them by at most {worst:.2f}" in text, worst
-    push = [CELLS[f"push/{p}"] for p in ["nominal"] + others + ["small"]]
+    push = [CELLS[f"push/{p}"] for p in ["nominal", "heavy"] + others + ["small"]]
     lo, hi = min(c["success_rate"] for c in push), max(c["success_rate"] for c in push)
     slo, shi = min(c["success_std"] for c in push), max(c["success_std"] for c in push)
     s = f"It sits at {lo:.2f}–{hi:.2f} in every column and the seed spread (± {slo:.2f}–{shi:.2f})"

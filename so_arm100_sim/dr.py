@@ -30,11 +30,16 @@ Factors and how they are applied to the compiled model:
   obs_noise_q     std of Gaussian noise added to observed joint angles, rad
   obs_noise_pos   std of noise on observed object / target positions, m
 
+MuJoCo computes some fields from these at compile time: the bounding volumes
+of the cube and the inverse weights that scale contact softness. `apply`
+refreshes them, otherwise contacts are computed for the nominal cube.
+
 Nominal values are captured from the model once, at construction, so
 `apply` is always relative to the vendored model and never compounds.
 """
 from dataclasses import dataclass, asdict, field
 
+import mujoco
 import numpy as np
 
 from . import scene
@@ -180,6 +185,7 @@ class Physics:
             "dof_damping": model.dof_damping[self.dofs].copy(),
             "dof_frictionloss": model.dof_frictionloss[self.dofs].copy(),
         }
+        self._scratch = mujoco.MjData(model)      # for mj_setConst, never the simulation's own data
         self.current = dict(NOMINAL_FACTORS)
 
     def apply(self, factors):
@@ -196,6 +202,12 @@ class Physics:
         m.actuator_biasprm[:, 1] = n["biasprm1"] * f["kp"]
         m.dof_damping[self.dofs] = n["dof_damping"] * f["damping"]
         m.dof_frictionloss[self.dofs] = n["dof_frictionloss"] * f["frictionloss"]
+        # Derived fields. mj_setConst recomputes the inverse weights but not the bounding volumes;
+        # with the nominal ones a jaw pad sinks 2.5 mm into a 15 mm cube before the first contact.
+        m.geom_rbound[self.geom] = np.sqrt(3.0) * f["cube_size"]
+        m.geom_aabb[self.geom, 3:] = f["cube_size"]
+        m.bvh_aabb[m.body_bvhadr[self.body], 3:] = f["cube_size"]     # one geom, one node
+        mujoco.mj_setConst(m, self._scratch)
         self.current = f
         return f
 

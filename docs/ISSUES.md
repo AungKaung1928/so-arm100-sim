@@ -6,13 +6,12 @@ done rather than the README having to.
 
 ---
 
-**Expert success on `small` cube physics is the weakest cell**
+**Expert success drops most on the `heavy` and `small` cubes**
 
-The scripted expert's success rate drops most on `EVAL_PHYSICS["small"]`
-(a 9 mm half-extent cube). The grasp closes to a 16 mm minimum pad gap, so an
-18 mm cube is held by less than a millimetre of squeeze per side. Options:
-lower `JAW_CLOSED` toward the joint limit, or accept and document that
-`small` is the hardest held-out cell. Numbers: `runs/expert_success.json`.
+The scripted expert's success rate drops most on `EVAL_PHYSICS["heavy"]` (3x mass), then on
+`EVAL_PHYSICS["small"]` (a 9 mm half-extent cube). For `small`, the grasp closes to a 16 mm minimum pad gap,
+so an 18 mm cube is held with at most 1 mm of squeeze per side: lowering `JAW_CLOSED` toward the joint limit is an
+option. For `heavy` the cause is not measured yet. Numbers: `runs/expert_success.json`.
 
 ---
 

@@ -13,15 +13,15 @@ Four tasks, one success rule each, and what the scripted expert scores on them (
 | task | success rule | steps | expert, nominal | expert, worst held-out cell |
 |---|---|---|---|---|
 | `reach` | end effector within 2 cm of a point 3 cm above the cube | 100 | 1.00 ± 0.00 | 1.00 ± 0.00 (all cells) |
-| `push` | cube centre within 2.5 cm (xy) of the marker | 150 | 0.76 ± 0.07 | 0.73 ± 0.06 (`small`) |
-| `lift` | cube 5 cm above its resting height **and** both jaws touching it | 150 | 0.93 ± 0.02 | 0.73 ± 0.05 (`small`) |
-| `pick_place` | cube within 2.5 cm of the marker, on the table, released | 250 | 0.93 ± 0.01 | 0.72 ± 0.05 (`small`) |
+| `push` | cube centre within 2.5 cm (xy) of the marker | 150 | 0.76 ± 0.07 | 0.61 ± 0.02 (`heavy`) |
+| `lift` | cube 5 cm above its resting height **and** both jaws touching it | 150 | 0.93 ± 0.02 | 0.61 ± 0.04 (`heavy`) |
+| `pick_place` | cube within 2.5 cm of the marker, on the table, released | 250 | 0.93 ± 0.01 | 0.58 ± 0.03 (`heavy`) |
 
 This repository is the shared floor under three policy projects. Everything a learned policy is later measured against is defined once, here: the success criteria, the held-out physics, the seeds, the expert's own numbers.
 
 ```mermaid
 flowchart LR
-    B["so-arm100-sim<br/>ArmEnv · VecEnv · DRConfig · EVAL_PHYSICS<br/>ScriptedExpert · evaluate · instructions<br/>124 tests"]
+    B["so-arm100-sim<br/>ArmEnv · VecEnv · DRConfig · EVAL_PHYSICS<br/>ScriptedExpert · evaluate · instructions<br/>132 tests"]
     RL["so-arm100-rl<br/>PPO, reach → push → lift curriculum<br/>with and without DR"]
     IL["so-arm100-il<br/>BC → DAgger → ACT<br/>from scripted demonstrations"]
     VLA["so-arm100-vla<br/>language-conditioned<br/>multitask policy"]
@@ -35,10 +35,12 @@ flowchart LR
 | method | metric | value | condition |
 |---|---|---|---|
 | scripted expert | success, `lift` | 0.93 ± 0.02 | nominal, 100 ep x 5 seeds |
-| scripted expert | success, `lift` | 0.73 ± 0.05 | `small` cube (9 mm half-extent) |
+| scripted expert | success, `lift` | 0.61 ± 0.04 | `heavy` cube (3x mass) |
+| scripted expert | success, `lift` | 0.70 ± 0.05 | `small` cube (9 mm half-extent) |
 | scripted expert | success, `pick_place` | 0.93 ± 0.01 | nominal |
-| scripted expert | success, `pick_place` | 0.72 ± 0.05 | `small` cube |
-| scripted expert | success, `push` | 0.73 – 0.79 | every column, ± 0.05 – 0.07 seed spread |
+| scripted expert | success, `pick_place` | 0.58 ± 0.03 | `heavy` cube |
+| scripted expert | success, `pick_place` | 0.69 ± 0.05 | `small` cube |
+| scripted expert | success, `push` | 0.61 – 0.76 | every column, ± 0.02 – 0.07 seed spread |
 | `VecEnv`, 1 process | env-steps/s | 1,954 ± 49 | lift task, 15 s bursts, 3 sweeps |
 | `VecEnv`, 8 processes | env-steps/s | 7,302 ± 569 | 15 s bursts, 47% efficiency |
 | `VecEnv`, 8 processes | env-steps/s, sustained | 5,361 (5,257 – 5,465) | 12 x 15 s, about 28% below its first window |
@@ -46,8 +48,8 @@ flowchart LR
 
 ### Key points
 
-- **The small object is the expert's real failure.** Lift and pick_place drop from 0.93 to 0.73 / 0.72 when the cube half-extent shrinks to 9 mm; every other perturbation moves them by at most 0.08, and the 30-episode single-seed development readings had overstated these cells at 0.87 / 0.80.
-- **Push is the weakest task everywhere.** It sits at 0.73–0.79 in every column and the seed spread (± 0.05–0.07) covers every column's difference from nominal, so the limit is the scripted push itself, not the physics.
+- **The heavy and the small cube are the expert's real failures.** Lift and pick_place drop from 0.93 to 0.61 / 0.58 at three times the mass and to 0.70 / 0.69 when the cube half-extent shrinks to 9 mm; every other perturbation moves them by at most 0.04. Until 2026-12-28 `heavy` looked nearly harmless ([correction](#correction-2026-12-28)).
+- **Push is limited by the scripted push itself.** It sits at 0.61–0.76 in every column and the seed spread (± 0.02–0.07) is wide; only `heavy` (0.61) leaves the nominal cell's spread.
 - **Every held-out cell is outside the DR range.** `heavy` 3.0x mass, `weak` kp 0.45, `small` 9 mm, `laggy` 3 steps, `noisy` 3x each exceed the training range in at least one factor and `test_dr.py` asserts it, which is what makes a success rate under `EVAL_PHYSICS` a transfer claim.
 - **Budget training from 5,361 env-steps/s, not 7,302.** Eight processes burst at 7,302 ± 569 but settle at 5,361 (band 5,257–5,465) over 12 x 15 s; the first three throughput attempts drifted 24–58% until a 10 s warm-up fixed the low starting clock.
 - **The `slippery` column is inert, and so is half the friction range.** Nominal and slippery are bit-identical in every table: MuJoCo gives a contact the larger friction of its two geoms and the fingers and floor stay at 1.0, so 0.3x never reaches the contact and DR 0.5–1.5 only acts above 1.0.
@@ -84,7 +86,7 @@ so_arm100_sim/
   render.py, gym_adapter.py
 scripts/                  expert_success, bench_throughput, record_dataset, view_scene
 tools/                    probe_model (measured frames), reach_map (where top-down IK works)
-tests/                    124 tests; the expert's success gates are among them
+tests/                    132 tests; the expert's success gates are among them
 ```
 
 The arm description is not edited. Everything the tasks need on top of it is
@@ -193,23 +195,22 @@ is what set the spawn box and the lift height.
 
 | task | nominal | heavy | slippery | weak | laggy | noisy | small | real_fit |
 |---|---|---|---|---|---|---|---|---|
-| reach | 1.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 |
-| push | 0.76 ± 0.07 | 0.79 ± 0.07 | 0.76 ± 0.07 | 0.74 ± 0.05 | 0.74 ± 0.05 | 0.76 ± 0.07 | 0.73 ± 0.06 | 0.75 ± 0.05 |
-| lift | 0.93 ± 0.02 | 0.90 ± 0.02 | 0.93 ± 0.02 | 0.97 ± 0.02 | 0.92 ± 0.03 | 0.93 ± 0.02 | 0.73 ± 0.05 | 0.97 ± 0.01 |
-| pick_place | 0.93 ± 0.01 | 0.85 ± 0.02 | 0.93 ± 0.01 | 0.96 ± 0.01 | 0.90 ± 0.04 | 0.93 ± 0.01 | 0.72 ± 0.05 | 0.97 ± 0.01 |
+| reach | 1.00 ± 0.00 | 1.00 ± 0.01 | 1.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 |
+| push | 0.76 ± 0.07 | 0.61 ± 0.02 | 0.76 ± 0.07 | 0.74 ± 0.05 | 0.74 ± 0.05 | 0.76 ± 0.07 | 0.72 ± 0.07 | 0.75 ± 0.05 |
+| lift | 0.93 ± 0.02 | 0.61 ± 0.04 | 0.93 ± 0.02 | 0.97 ± 0.02 | 0.92 ± 0.03 | 0.93 ± 0.02 | 0.70 ± 0.05 | 0.97 ± 0.01 |
+| pick_place | 0.93 ± 0.01 | 0.58 ± 0.03 | 0.93 ± 0.01 | 0.96 ± 0.01 | 0.90 ± 0.04 | 0.93 ± 0.01 | 0.69 ± 0.05 | 0.97 ± 0.01 |
 
 Mean ± standard deviation of the per-seed success rate across the 5 seeds.
 
 What the table says:
 
-- **The small object is the expert's real failure.** Lift and pick_place drop
-  from 0.93 to 0.73 / 0.72 when the cube shrinks. Every other perturbation
-  moves them by at most 0.08.
-- **Push is the weakest task everywhere.** It sits at 0.73–0.79 in every
-  column, and the seed spread (± 0.05–0.07) covers every column's difference
-  from nominal. The limit is the scripted push itself, not the physics.
-- **Heavy costs pick_place 0.08 but lift only 0.03.** The extra mass matters
-  during the carry, not the grasp.
+- **The heavy cube is the expert's worst case, the small one the next.** Lift and pick_place
+  drop from 0.93 to 0.61 / 0.58 at three times the mass
+  and to 0.70 / 0.69 when the cube shrinks. Every other perturbation
+  moves them by at most 0.04. Why the heavy cube fails (slip, or a servo that sags) was not measured.
+- **Push is limited by the scripted push itself.** It sits at 0.61–0.76 in every
+  column, and the seed spread (± 0.02–0.07) covers every column's difference
+  from nominal except `heavy`.
 - **Weak actuators score slightly higher** on lift and pick_place (0.97 /
   0.96). The slower approach knocks the cube less.
 - **The `slippery` column is inert, and so is half the friction range.**
@@ -222,9 +223,27 @@ What the table says:
   finger and floor friction too, or give the cube a higher contact
   `priority`) changes the bench and would be versioned as a new experiment.
 
+### Correction 2026-12-28
+
+`Physics.apply` in `dr.py` writes the cube's mass and size into the compiled model. MuJoCo derives more fields
+from them at compile time, and those kept the nominal cube's values: the inverse weights that scale contact
+softness, and the bounding volumes that decide which contacts are looked for. With a 15 mm cube a jaw pad sank
+2.5 mm into it before the first contact. `apply` now refreshes them, and `test_dr.py` compares the result with a
+model compiled from scratch.
+
+| task | `heavy` before | `heavy` now | `small` before | `small` now |
+|---|---|---|---|---|
+| push | 0.79 ± 0.07 | 0.61 ± 0.02 | 0.73 ± 0.06 | 0.72 ± 0.07 |
+| lift | 0.90 ± 0.02 | 0.61 ± 0.04 | 0.73 ± 0.05 | 0.70 ± 0.05 |
+| pick_place | 0.85 ± 0.02 | 0.58 ± 0.03 | 0.72 ± 0.05 | 0.69 ± 0.05 |
+
+Reach stays at 1.00 in both cells (`heavy` 0.996). Same seeds, episodes and MuJoCo 3.12.0; the nominal and all other columns came out identical
+seed by seed. The main finding changes: the heavy cube, not the small one, is the expert's worst case.
+Training runs with a randomised cube before this date used the old fields.
+
 The development readings (30 episodes, one seed) set the test gates in
 `tests/test_expert.py`. They overstated the small object: 0.87 lift and
-0.80 pick_place, against the measured 0.73 and 0.72. The seed spread above
+0.80 pick_place, against the measured 0.73 and 0.72 of that time (0.70 and 0.69 since the correction). The seed spread above
 is why one seed at 30 episodes is not a reference. The gates only run on the
 nominal task and still sit below the measured values.
 
@@ -390,7 +409,7 @@ pip install -e ".[dev]"            # mujoco + numpy + pytest + pillow
 ```
 
 MuJoCo versions: `runs/expert_success.json` was measured with 3.12.0 and
-`runs/expert_success_realfit.json` with 3.13.0. Another version moves single episodes, so a
+`runs/expert_success_realfit.json` with 3.13.0. The `heavy` and `small` cells of the first file are from 2026-12-28. Another version moves single episodes, so a
 per-seed rate can differ by a few points. For the expert table as committed:
 `pip install -e ".[dev]" "mujoco==3.12.0"`.
 
