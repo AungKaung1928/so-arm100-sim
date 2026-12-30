@@ -228,7 +228,8 @@ What the table says:
 
 Success in every other table is a moment: the task's rule was true at one control step (20 Hz), and the episode ends there.
 Held success asks whether it lasts: the rule is true at one step and at each of the next 20 steps (1.0 s). The stretch must
-begin within the step limit and may end after it. The definition was fixed before these runs. Two ways to go on after
+begin within the step limit and may end after it. A success that is lost and won back within the limit still counts if the
+new stretch lasts. The definition was fixed before these runs. Two ways to go on after
 the first success:
 
 - **policy goes on**: the policy is not told that it succeeded.
@@ -267,6 +268,9 @@ held rate changes from 0.974 to 0.976. So the RL rows were run with the versions
 python scripts/expert_success.py --physics nominal heavy --hold-s 1.0 --tag held --jobs 3
 python scripts/expert_success.py --physics nominal heavy --hold-s 1.0 --hold-mode stop --tag held_stop --jobs 3
 ```
+
+These commands give the expert rows. The RL rows come from a script outside this repository that passes the policy to
+`evaluate(policy_factory, "lift:red", physics=..., hold_s=1.0, hold_mode=...)`.
 
 Run files: `runs/expert_success_held.json`, `runs/expert_success_held_stop.json`, `runs/rl_lift_held.json`.
 
