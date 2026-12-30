@@ -17,7 +17,7 @@ Scripted expert, 100 episodes × 5 seeds per cell, mean ± sd across seeds:
 
 Correction 2026-12-28: `heavy` and `small` measured again. Changing the cube's mass or size left MuJoCo's stored contact fields at the nominal cube's values. Lift on `heavy` was given as 0.90, now 0.61; all old and new values are in [docs/DETAILS.md](docs/DETAILS.md#correction-2026-12-28).
 
-Real2sim: kp fitted per episode on one pick-place dataset sits at median 35.7 (p10–p90 32.6–38.7); a second dataset gives 18.9–25.0, no overlap, and damping is not identifiable from either. Held-out physics cells, the real2sim fit and its limits: [docs/DETAILS.md](docs/DETAILS.md). Walkthrough: https://aungkaung1928.github.io/projects/so-arm100.html
+Real2sim: kp fitted per episode on one pick-place dataset sits at median 35.7 (p10–p90 32.6–38.7); a second dataset gives 18.9–25.0, no overlap, and damping is not identifiable from either. Correction 2026-12-31: these kp values hold only for the fitted joint zero offsets, and those do not match the arm pose seen in the recorded videos; with offsets closer to it, one refit each gives 22.0–23.2 and 13.7–15.2, see [docs/DETAILS.md](docs/DETAILS.md#correction-2026-12-31). Held-out physics cells, the real2sim fit and its limits: [docs/DETAILS.md](docs/DETAILS.md). Walkthrough: https://aungkaung1928.github.io/projects/so-arm100.html
 
 ## Quick start
 

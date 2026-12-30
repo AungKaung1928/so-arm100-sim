@@ -140,7 +140,7 @@ claim and not an interpolation claim.
 | cube mass | 0.5 – 2.0 | `heavy` 3.0 |
 | cube sliding friction | 0.5 – 1.5 (only > 1.0 acts, see below) | `slippery` 0.3 (inert, see below) |
 | servo gain kp | 0.6 – 1.4 | `weak` 0.45 |
-| joint damping / frictionloss | 0.5 – 2.0 (damping inert, see below) | `real_fit`: frictionloss 2.5 with kp 0.78 (fitted to real data, see Real2sim) |
+| joint damping / frictionloss | 0.5 – 2.0 (damping inert, see below) | `real_fit`: frictionloss 2.5 with kp 0.78 (stated factors from the real2sim fit, not a measured servo, see Real2sim) |
 | cube half-extent | 10 – 15 mm | `small` 9 mm |
 | action latency | 0 – 2 steps | `laggy` 3 |
 | observation noise (rad, m) | 0.005, 0.003 | `noisy` 3x |
@@ -314,6 +314,40 @@ measured. Budget training from 5,361, not 7,302.
 
 <details><summary><b>Real2sim: fitting the sim arm to a real SO-100</b></summary>
 
+### Correction 2026-12-31
+
+The zero offsets of Pitch, Elbow and Wrist_Pitch were chosen by the smallest tracking error only. Nothing checked the
+arm pose they give. It was now compared with the videos of both datasets (tag v2.1, episodes 0, 10, 20, 30, 40; stacking
+episode 20 has a single frame, so 10 start frames and 9 grasp frames).
+
+- Shown: the fitted offsets do not match the recorded pose at the grasp. In all 9 frames the fingers point steeply
+  down; the fitted offsets put them nearly level, 8 deg (pick-place) and 6 deg (stacking) below the horizontal.
+- Likely: every episode starts with the arm folded. The medians of these three joints agree within 0.3 deg between the
+  two datasets. The upper arm is outside the image, so its angle is not seen.
+- Open: the true offsets. Two sets agree with the frames: the start pose taken as the menagerie `rest` keyframe, and
+  degree zero taken as the middle of each joint range. The frames do not decide between them.
+
+kp depends on the offsets:
+
+| zero offsets (Pitch, Elbow, Wrist_Pitch) | kp pick-place | held-out error (deg) | kp stacking | held-out error (deg) |
+|---|---|---|---|---|
+| fitted, as published | 38.8 (36.6 converged) | 0.294 (0.291) | 22.0 | 0.319 |
+| start pose = `rest` keyframe | 23.2 | 0.343 | 13.7 | 0.382 |
+| zero = middle of the joint range | 22.0 | 0.322 | 15.2 | 0.352 |
+
+So 22.0–23.2 for pick-place and 13.7–15.2 for stacking, from one refit each on episodes 0–9 (kp, dampratio, armature
+and frictionloss; damping held at the published fit). This is a range over two assumptions, not a new best value. Both
+sets track the recording worse than the published fit. The reason is not known.
+
+What this changes: every kp and frictionloss value below holds only for the fitted offsets. `real_fit` and the `real_*`
+ranges are stated factors, not a servo measured on a real arm. What stays: the two datasets still give different kp,
+and no policy or expert success rate changes, because each was measured at the stated factors.
+
+The sign of Rotation is probably -1, not the +1 used here; the effect on the fit is not tested. (From the cube's
+position in the image against the computed grasp point, 9 grasps, a check added after looking at the frames.)
+
+### The fit
+
 Data: the public real dataset `lerobot/svla_so100_pickplace` (50 episodes, 30 fps).
 `action` is the leader-arm command, `observation.state` the follower position, both in
 degrees. `so_arm100_sim/real_replay.py` feeds each command to the MuJoCo arm for one frame
@@ -353,8 +387,8 @@ damping rises 0.11 → 1.97: the two velocity terms trade against each other. Pr
 | dampratio | +0.004 | +0.007 |
 | damping | +0.006 | +0.279 |
 
-For scale, fitting the dynamics bought 0.055 deg held-out (0.349 → 0.294). kp is identified
-(0.25× costs +0.720 deg). Frictionloss and armature are statistically resolved to within ±19 %
+For scale, fitting the dynamics bought 0.055 deg held-out (0.349 → 0.294). kp is identified only
+for fixed offsets, see the correction above (0.25× costs +0.720 deg). Frictionloss and armature are statistically resolved to within ±19 %
 (paired t over episodes), but a factor-2 error in either costs at most 0.040 deg. The data bounds
 total velocity damping from above (damping 4× costs +2.744 deg) and not from below, and does not
 separate actuator damping (dampratio) from passive joint damping. Refitting the zero offsets at
@@ -395,13 +429,13 @@ Transfer to a second real dataset, `lerobot/svla_so100_stacking` (`--dynamics-fr
 offsets refit on its episodes 0–9, dynamics taken unchanged from the pick-place fit, scored on
 episodes 46–55. Mean error 0.463 (defaults, mid-range offsets) → 0.439 (own offsets) → 0.342 deg
 (pick-place dynamics). The stacking offsets differ from the pick-place ones (Elbow 77 vs 37 deg)
-and two of them end on a range bound, so the zero convention is not shared between the two
-recordings, or the offsets are poorly constrained by these motions.
+and two of them end on a range bound, but both recordings start at the same joint readings, so they very likely share
+one zero convention, and the offsets are poorly constrained by these motions (corrected 2026-12-31).
 
 Refitting the dynamics on the stacking data itself (`scripts/real2sim_identifiability.py` with
 `--fit runs/real2sim_transfer.json`, its episodes 0–9, 33 min on one core →
 `runs/real2sim_identifiability_stacking_full.json`) converges in 116 evaluations to kp 22.0,
-frictionloss 0.18, armature 0.057; held-out 0.342 → 0.319 deg. Within this dataset kp is again
+frictionloss 0.18, armature 0.057; held-out 0.342 → 0.319 deg. Within this dataset, and for these offsets, kp is again
 sharply identified (0.5× costs +0.232 deg), yet it sits 40 % below the pick-place value (36.6),
 outside that dataset's per-episode p10–p90 band (32.6–38.7) and below the DR floor (0.6 × 50).
 Per-episode refits on stacking episodes 10–29 (`scripts/real2sim_spread.py --fit
