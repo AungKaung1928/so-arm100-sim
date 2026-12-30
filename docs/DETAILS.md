@@ -375,14 +375,16 @@ so a policy trained with the current DR never sees friction this high. `EVAL_PHY
 `DRConfig.real_informed()` is the default config with frictionloss widened to 0.5–3.5 ×, so it
 covers every per-episode fit (kp 0.64–0.89 ×, frictionloss 2.1–3.0 ×; `tests/test_dr.py` checks
 this against `runs/real2sim_spread.json`). For a policy trained with it, `real_fit` is in range:
-an interpolation cell, not a transfer cell. No policy has been trained with it yet.
+an interpolation cell, not a transfer cell. One policy was trained with it (so-arm100-rl, `--dr real`,
+one training seed, `runs/gap_real.json` there): it scores below the default DR fine-tune on every cell,
+`real_fit` included (0.930 against 0.992). With one training seed each, a training-seed effect is not ruled out.
 
 `DRConfig.real_centred()` makes the opposite trade: kp and frictionloss narrowed onto the p10–p90
 band of the same fits (kp 0.65–0.77 ×, frictionloss 2.2–2.8 ×; `tests/test_dr.py` derives the band
 from `runs/real2sim_spread.json`), so `nominal` is outside it. The paired A/B in
-[so-arm100-rl](https://github.com/AungKaung1928/so-arm100-rl) (4 training seeds, numbers and test
-there) finds no measurable difference against the default DR on `nominal` or `real_fit`, and a lead
-on `laggy` only.
+[so-arm100-rl](https://github.com/AungKaung1928/so-arm100-rl) (6 training seeds, `runs/dr_ab.json`
+there) finds no measurable difference against the default DR on `nominal` or `real_fit`. On `laggy` the
+mean lead is +0.122 ± 0.188, ahead in 4 of 6 seeds: smaller than its spread, so not a shown effect.
 
 `DRConfig.real_both()` spans the per-episode fits of both datasets (kp 0.38–0.77 ×, frictionloss
 1.7–2.8 ×; `tests/test_dr.py` derives it from both spread files), so the `weak` cell (kp 0.45 ×) is
