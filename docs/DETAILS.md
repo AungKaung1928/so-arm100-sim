@@ -339,6 +339,10 @@ So 22.0–23.2 for pick-place and 13.7–15.2 for stacking, from one refit each 
 and frictionloss; damping held at the published fit). This is a range over two assumptions, not a new best value. Both
 sets track the recording worse than the published fit. The reason is not known.
 
+The same refits give frictionloss 0.204 (`rest` keyframe) and 0.195 (middle of the range) for pick-place, ×2.04 and ×1.95
+of the nominal 0.1, and 0.132 and 0.150 for stacking. So the statement below that the pick-place friction lies outside
+the default DR range (top ×2.0) also holds only for the fitted offsets.
+
 What this changes: every kp and frictionloss value below holds only for the fitted offsets. `real_fit` and the `real_*`
 ranges are stated factors, not a servo measured on a real arm. What stays: the two datasets still give different kp,
 and no policy or expert success rate changes, because each was measured at the stated factors.
