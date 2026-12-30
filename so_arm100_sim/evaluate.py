@@ -13,6 +13,11 @@ rate, with the sample standard deviation over the 5 seeds -- that spread is
 what makes two cells comparable. Episode j of seed s is reset with
 `seed * 10_007 + j`, so any single episode can be replayed by hand.
 
+Held success (`hold_s=1.0`, off by default) also asks whether the success
+lasts: the criterion holds at one step and at every step of the next `hold_s`
+seconds. The episode goes on after its first success; all other keys are taken
+where the episode normally ends, so they stay the same.
+
 Every result dict carries the package version, the vendored model commit and
 the date, so a table in a README can be traced to the code that produced it.
 """
@@ -24,7 +29,7 @@ import time
 import numpy as np
 
 from . import scene
-from .env import ArmEnv, TaskSpec
+from .env import ACT_DIM, CONTROL_HZ, ArmEnv, TaskSpec
 
 DEFAULT_SEEDS = (0, 1, 2, 3, 4)
 
@@ -46,10 +51,42 @@ def run_episode(env, policy, seed):
                     "grasped": bool(info.get("grasped", False))}
 
 
+def run_episode_held(env, policy, seed, hold_steps, hold_mode="policy"):
+    """`run_episode`, then on until the success is held or cannot be any more.
+
+    `env` must not terminate on success. Held: `hold_steps` further steps in a row
+    after a successful one. The row must begin within the step limit and may end after it.
+    `hold_mode` "policy": the policy goes on and is not told that it succeeded.
+    "stop": the joint targets stay where they are from the first success on.
+    """
+    obs = env.reset(seed=seed)
+    if hasattr(policy, "reset"):
+        policy.reset()
+    ep, stopped, total, steps, row = None, None, 0.0, 0, 0
+    while True:
+        obs, r, _, info = env.step(policy.act(obs) if stopped is None else stopped)
+        total += r
+        steps += 1
+        row = row + 1 if info["success"] else 0
+        if ep is None and (row or steps >= env.episode_steps):   # where run_episode ends
+            ep = {"success": bool(row), "steps": steps, "return": total,
+                  "first_success": steps if row else None,
+                  "grasped": bool(info.get("grasped", False))}
+            if hold_mode == "stop":
+                stopped = env.joint_target() if env.action_mode == "absolute" else np.zeros(ACT_DIM)
+        if row > hold_steps or (steps >= env.episode_steps and not row):
+            return {**ep, "held": row > hold_steps}
+
+
 def evaluate(policy_factory, task, n_episodes=100, seeds=DEFAULT_SEEDS, physics="nominal",
-             dr=None, env_kwargs=None, progress=False):
+             dr=None, env_kwargs=None, progress=False, hold_s=None, hold_mode="policy"):
     task = TaskSpec.parse(task)
     env_kwargs = dict(env_kwargs or {})
+    if hold_mode not in ("policy", "stop"):
+        raise ValueError(f"hold_mode must be 'policy' or 'stop', got {hold_mode!r}")
+    if hold_s is not None:
+        env_kwargs["terminate_on_success"] = False
+        hold_steps = int(round(hold_s * CONTROL_HZ))
     t0 = time.perf_counter()
     per_seed, all_eps = [], []
     for s in seeds:
@@ -58,7 +95,9 @@ def evaluate(policy_factory, task, n_episodes=100, seeds=DEFAULT_SEEDS, physics=
         policy = policy_factory(env)
         eps = []
         for j in range(n_episodes):
-            eps.append(run_episode(env, policy, int(s) * 10_007 + j))
+            seed = int(s) * 10_007 + j
+            eps.append(run_episode(env, policy, seed) if hold_s is None
+                       else run_episode_held(env, policy, seed, hold_steps, hold_mode))
             if progress and (j + 1) % 20 == 0:
                 rate = np.mean([e["success"] for e in eps])
                 print(f"  seed {s} ep {j + 1}/{n_episodes}  success {rate:.2f}", flush=True)
@@ -66,6 +105,14 @@ def evaluate(policy_factory, task, n_episodes=100, seeds=DEFAULT_SEEDS, physics=
         per_seed.append(float(np.mean([e["success"] for e in eps])))
         all_eps.extend(eps)
     firsts = [e["first_success"] for e in all_eps if e["first_success"] is not None]
+    held = {}
+    if hold_s is not None:
+        rates = [float(np.mean([e["held"] for e in all_eps[i * n_episodes:(i + 1) * n_episodes]]))
+                 for i in range(len(seeds))]
+        held = {"hold_s": float(hold_s), "hold_mode": hold_mode,
+                "held_rate": float(np.mean(rates)),
+                "held_std": float(np.std(rates, ddof=1)) if len(rates) > 1 else 0.0,
+                "held_per_seed": rates}
     return {
         "task": str(task), "physics": physics if dr is None else "dr",
         "dr": None if dr is None else dr.to_dict(),
@@ -78,7 +125,7 @@ def evaluate(policy_factory, task, n_episodes=100, seeds=DEFAULT_SEEDS, physics=
         "first_success_p50": float(np.percentile(firsts, 50)) if firsts else None,
         "first_success_p90": float(np.percentile(firsts, 90)) if firsts else None,
         "wall_s": time.perf_counter() - t0,
-        **provenance(),
+        **held, **provenance(),
     }
 
 
