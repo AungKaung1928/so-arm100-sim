@@ -337,7 +337,9 @@ kp depends on the offsets:
 
 So 22.0–23.2 for pick-place and 13.7–15.2 for stacking, from one refit each on episodes 0–9 (kp, dampratio, armature
 and frictionloss; damping held at the published fit). This is a range over two assumptions, not a new best value. Both
-sets track the recording worse than the published fit. The reason is not known.
+sets track the recording worse than the published fit. The reason is not known. A possible part of it: the offsets were
+clipped so that the recorded range stays inside the sim's joint limits. That moved Pitch by up to 3.2 deg (`rest`
+keyframe) and Wrist_Pitch by up to 3.5 deg (middle of the range).
 
 The same refits give frictionloss 0.204 (`rest` keyframe) and 0.195 (middle of the range) for pick-place, ×2.04 and ×1.95
 of the nominal 0.1, and 0.132 and 0.150 for stacking. So the statement below that the pick-place friction lies outside
