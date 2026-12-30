@@ -33,6 +33,8 @@ def test_held_table_matches_runs():
     for task in TASKS:
         (line,) = [l for l in README.splitlines() if l.startswith(f"| `{task}` ")]   # test_readme_short: DETAILS has the same line
         assert line.endswith(f"| {_pm(go['cells'][f'{task}/nominal'], 'held', 2)} |"), line
+    r, p = (f"{stop['cells'][t + '/nominal']['held_rate']:.2f}" for t in ("reach", "push"))
+    assert f"If the arm stops at the first success instead, reach keeps {r} and push {p} (nominal)." in README
 
 
 def test_success_in_held_runs_is_the_published_one():

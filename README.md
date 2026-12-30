@@ -15,7 +15,7 @@ Scripted expert, 100 episodes × 5 seeds per cell, mean ± sd across seeds:
 | `lift` | cube 5 cm above its resting height **and** both jaws touching it | 150 | 0.93 ± 0.02 | 0.61 ± 0.04 (`heavy`) | 0.92 ± 0.02 |
 | `pick_place` | cube within 2.5 cm of the marker, on the table, released | 250 | 0.93 ± 0.01 | 0.58 ± 0.03 (`heavy`) | 0.91 ± 0.01 |
 
-Success means that the rule is true at one control step (20 Hz). Held means that it is still true at every step of the following second while the expert goes on. Reach and push are often lost again; lift and pick_place mostly last. Both ways to go on, `heavy` and a learned policy: [held success](docs/DETAILS.md#held-success).
+Success means that the rule is true at one control step (20 Hz). Held means that it is still true at every step of the following second while the expert goes on. Reach and push are often lost again; lift and pick_place mostly last. If the arm stops at the first success instead, reach keeps 1.00 and push 0.74 (nominal). Both ways to go on, `heavy` and a learned policy: [held success](docs/DETAILS.md#held-success).
 
 Correction 2026-12-28: `heavy` and `small` measured again. Changing the cube's mass or size left MuJoCo's stored contact fields at the nominal cube's values. Lift on `heavy` was given as 0.90, now 0.61; all old and new values are in [docs/DETAILS.md](docs/DETAILS.md#correction-2026-12-28).
 
