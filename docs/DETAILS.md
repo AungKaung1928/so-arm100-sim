@@ -10,18 +10,18 @@ The scripted expert placing the red cube on the marker with the other two cubes 
 
 Four tasks, one success rule each, and what the scripted expert scores on them (100 episodes x 5 seeds, mean ± sd across seeds):
 
-| task | success rule | steps | expert, nominal | expert, worst held-out cell |
-|---|---|---|---|---|
-| `reach` | end effector within 2 cm of a point 3 cm above the cube | 100 | 1.00 ± 0.00 | 1.00 ± 0.00 (all cells) |
-| `push` | cube centre within 2.5 cm (xy) of the marker | 150 | 0.76 ± 0.07 | 0.61 ± 0.02 (`heavy`) |
-| `lift` | cube 5 cm above its resting height **and** both jaws touching it | 150 | 0.93 ± 0.02 | 0.61 ± 0.04 (`heavy`) |
-| `pick_place` | cube within 2.5 cm of the marker, on the table, released | 250 | 0.93 ± 0.01 | 0.58 ± 0.03 (`heavy`) |
+| task | success rule | steps | expert, nominal | expert, worst held-out cell | held for 1 s, nominal |
+|---|---|---|---|---|---|
+| `reach` | end effector within 2 cm of a point 3 cm above the cube | 100 | 1.00 ± 0.00 | 1.00 ± 0.00 (all cells) | 0.46 ± 0.01 |
+| `push` | cube centre within 2.5 cm (xy) of the marker | 150 | 0.76 ± 0.07 | 0.61 ± 0.02 (`heavy`) | 0.43 ± 0.05 |
+| `lift` | cube 5 cm above its resting height **and** both jaws touching it | 150 | 0.93 ± 0.02 | 0.61 ± 0.04 (`heavy`) | 0.92 ± 0.02 |
+| `pick_place` | cube within 2.5 cm of the marker, on the table, released | 250 | 0.93 ± 0.01 | 0.58 ± 0.03 (`heavy`) | 0.91 ± 0.01 |
 
 This repository is the shared floor under three policy projects. Everything a learned policy is later measured against is defined once, here: the success criteria, the held-out physics, the seeds, the expert's own numbers.
 
 ```mermaid
 flowchart LR
-    B["so-arm100-sim<br/>ArmEnv · VecEnv · DRConfig · EVAL_PHYSICS<br/>ScriptedExpert · evaluate · instructions<br/>159 tests"]
+    B["so-arm100-sim<br/>ArmEnv · VecEnv · DRConfig · EVAL_PHYSICS<br/>ScriptedExpert · evaluate · instructions<br/>161 tests"]
     RL["so-arm100-rl<br/>PPO, reach → push → lift curriculum<br/>with and without DR"]
     IL["so-arm100-il<br/>BC → DAgger → ACT<br/>from scripted demonstrations"]
     VLA["so-arm100-vla<br/>language-conditioned<br/>multitask policy"]
@@ -86,7 +86,7 @@ so_arm100_sim/
   render.py, gym_adapter.py
 scripts/                  expert_success, bench_throughput, record_dataset, view_scene
 tools/                    probe_model (measured frames), reach_map (where top-down IK works)
-tests/                    159 tests; the expert's success gates are among them
+tests/                    161 tests; the expert's success gates are among them
 ```
 
 The arm description is not edited. Everything the tasks need on top of it is
@@ -223,6 +223,52 @@ What the table says:
   imitation results; the column is kept as measured. Fixing it (scale the
   finger and floor friction too, or give the cube a higher contact
   `priority`) changes the bench and would be versioned as a new experiment.
+
+### Held success
+
+Success in every other table is a moment: the task's rule was true at one control step (20 Hz), and the episode ends there.
+Held success asks whether it lasts: the rule is true at one step and at each of the next 20 steps (1.0 s). The stretch must
+begin within the step limit and may end after it. The definition was fixed before these runs. Two ways to go on after
+the first success:
+
+- **policy goes on**: the policy is not told that it succeeded.
+- **arm stops**: the joint targets stay where they are from the first success on.
+
+100 episodes x 5 seeds per cell, mean ± standard deviation across the seeds, measured on 2026-12-31:
+
+| who | task | cube | success | held, policy goes on | held, arm stops | MuJoCo | torch |
+|---|---|---|---|---|---|---|---|
+| expert | reach | nominal | 1.000 ± 0.000 | 0.462 ± 0.013 | 0.998 ± 0.004 | 3.12.0 | not used |
+| expert | push | nominal | 0.758 ± 0.071 | 0.426 ± 0.054 | 0.744 ± 0.076 | 3.12.0 | not used |
+| expert | lift | nominal | 0.934 ± 0.015 | 0.918 ± 0.018 | 0.924 ± 0.011 | 3.12.0 | not used |
+| expert | pick_place | nominal | 0.926 ± 0.009 | 0.912 ± 0.011 | 0.908 ± 0.013 | 3.12.0 | not used |
+| expert | reach | heavy | 0.996 ± 0.005 | 0.524 ± 0.029 | 0.990 ± 0.012 | 3.12.0 | not used |
+| expert | push | heavy | 0.606 ± 0.017 | 0.398 ± 0.047 | not run | 3.12.0 | not used |
+| expert | lift | heavy | 0.610 ± 0.041 | 0.600 ± 0.046 | not run | 3.12.0 | not used |
+| expert | pick_place | heavy | 0.582 ± 0.028 | 0.560 ± 0.026 | not run | 3.12.0 | not used |
+| RL lift policy | lift | nominal | 0.998 ± 0.004 | 0.998 ± 0.004 | 0.942 ± 0.020 | 3.13.0 | 2.11.0 |
+| RL lift policy | lift | heavy | 0.986 ± 0.005 | 0.974 ± 0.009 | 0.898 ± 0.034 | 3.13.0 | 2.11.0 |
+
+- **Reach and push are reached, but often not kept.** With the expert going on, 0.46 of the nominal reach episodes and 0.43 of
+  the nominal push episodes are held, against 1.00 and 0.76 successes. With the arm stopped it is 1.00 and 0.74. Why the expert
+  loses them was not tested.
+- **Lift and pick_place last.** Every expert cell that ran keeps at least 96 % of its successes.
+- **The RL policy keeps its lift while it runs.** With the arm stopped, 94 % (nominal) and 91 % (`heavy`) of the successes last.
+- Not run: `push`, `lift` and `pick_place` on `heavy` with the arm stopped, and all other physics cells.
+
+The success column repeats the published runs exactly, seed by seed. A second script with its own success rule counted
+every cell again: same held rate in every seed, and for the expert the same result in every episode.
+
+The RL policy is `lift_scr_nominal` of so-arm100-rl. Its published numbers come from MuJoCo 3.13.0 and torch 2.11.0. With
+3.12.0 and torch 2.14.0 its success rates are the same, but its mean return is not (8.443 becomes 8.439 on `heavy`), and one
+held rate changes from 0.974 to 0.976. So the RL rows were run with the versions of its published numbers.
+
+```
+python scripts/expert_success.py --physics nominal heavy --hold-s 1.0 --tag held --jobs 3
+python scripts/expert_success.py --physics nominal heavy --hold-s 1.0 --hold-mode stop --tag held_stop --jobs 3
+```
+
+Run files: `runs/expert_success_held.json`, `runs/expert_success_held_stop.json`, `runs/rl_lift_held.json`.
 
 ### Why the heavy lift fails
 

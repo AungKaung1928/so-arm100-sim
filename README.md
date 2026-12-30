@@ -8,12 +8,14 @@ MuJoCo tabletop tasks, a scripted expert, domain randomisation and one evaluatio
 
 Scripted expert, 100 episodes × 5 seeds per cell, mean ± sd across seeds:
 
-| task | success rule | steps | expert, nominal | expert, worst held-out cell |
-|---|---|---|---|---|
-| `reach` | end effector within 2 cm of a point 3 cm above the cube | 100 | 1.00 ± 0.00 | 1.00 ± 0.00 (all cells) |
-| `push` | cube centre within 2.5 cm (xy) of the marker | 150 | 0.76 ± 0.07 | 0.61 ± 0.02 (`heavy`) |
-| `lift` | cube 5 cm above its resting height **and** both jaws touching it | 150 | 0.93 ± 0.02 | 0.61 ± 0.04 (`heavy`) |
-| `pick_place` | cube within 2.5 cm of the marker, on the table, released | 250 | 0.93 ± 0.01 | 0.58 ± 0.03 (`heavy`) |
+| task | success rule | steps | expert, nominal | expert, worst held-out cell | held for 1 s, nominal |
+|---|---|---|---|---|---|
+| `reach` | end effector within 2 cm of a point 3 cm above the cube | 100 | 1.00 ± 0.00 | 1.00 ± 0.00 (all cells) | 0.46 ± 0.01 |
+| `push` | cube centre within 2.5 cm (xy) of the marker | 150 | 0.76 ± 0.07 | 0.61 ± 0.02 (`heavy`) | 0.43 ± 0.05 |
+| `lift` | cube 5 cm above its resting height **and** both jaws touching it | 150 | 0.93 ± 0.02 | 0.61 ± 0.04 (`heavy`) | 0.92 ± 0.02 |
+| `pick_place` | cube within 2.5 cm of the marker, on the table, released | 250 | 0.93 ± 0.01 | 0.58 ± 0.03 (`heavy`) | 0.91 ± 0.01 |
+
+Success means that the rule is true at one control step (20 Hz). Held means that it is still true at every step of the following second while the expert goes on. Reach and push are often lost again; lift and pick_place mostly last. Both ways to go on, `heavy` and a learned policy: [held success](docs/DETAILS.md#held-success).
 
 Correction 2026-12-28: `heavy` and `small` measured again. Changing the cube's mass or size left MuJoCo's stored contact fields at the nominal cube's values. Lift on `heavy` was given as 0.90, now 0.61; all old and new values are in [docs/DETAILS.md](docs/DETAILS.md#correction-2026-12-28).
 
@@ -28,7 +30,7 @@ git clone <this repo URL>
 cd so-arm100-sim
 python3 -m venv .venv && . .venv/bin/activate   # first time only
 pip install -e ".[dev]"                         # first time only: mujoco, numpy, pytest, pillow
-python -m pytest tests                          # 155 passed, 4 skipped (real2sim + lerobot extras), ~45 s; no GL: 3 more skip
+python -m pytest tests                          # 157 passed, 4 skipped (real2sim + lerobot extras), ~45 s; no GL: 3 more skip
 ```
 
 The expert table was measured with MuJoCo 3.12.0. The install above takes the current release; to repeat the table use `pip install -e ".[dev]" "mujoco==3.12.0"`.
