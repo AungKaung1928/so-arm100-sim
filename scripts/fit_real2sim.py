@@ -37,6 +37,8 @@ def main():
     ap.add_argument("--heldout", type=int, default=10)
     ap.add_argument("--maxfev", type=int, default=250)
     ap.add_argument("--dynamics-from", help="fit json: skip stage 2, use its fitted params")
+    ap.add_argument("--offsets", nargs=3, type=float, help="Pitch Elbow Wrist_Pitch (deg): skip stage 1, use these, clipped to the joint limits")
+    ap.add_argument("--sign", nargs=5, type=int, default=[1] * 5, help="direction of each arm joint, 1 or -1")
     ap.add_argument("--out", default="runs/real2sim_fit.json")
     a = ap.parse_args()
 
@@ -45,8 +47,9 @@ def main():
     tr, te = keys[:a.train], keys[-a.heldout:]
     assert not set(tr) & set(te), "train and held-out overlap"
     S = np.concatenate([s for _, s in eps.values()])
-    rlo, rhi = np.deg2rad(S.min(0)[:5]), np.deg2rad(S.max(0)[:5])
-    sign = np.ones(5)
+    sign = np.array(a.sign, float)
+    S = S[:, :5] * sign
+    rlo, rhi = np.deg2rad(S.min(0)), np.deg2rad(S.max(0))
     olo, ohi = LO - rlo, HI - rhi
     off0 = (LO + HI) / 2 - (rlo + rhi) / 2
 
@@ -63,10 +66,16 @@ def main():
             return 1e3
         return err(default, off, tr).mean()
 
-    r1 = minimize(f_off, off0[GRAVITY_JOINTS], method="Nelder-Mead",
-                  options=dict(xatol=1e-3, fatol=1e-4, maxfev=a.maxfev))
     off = off0.copy()
-    off[GRAVITY_JOINTS] = r1.x
+    if a.offsets:
+        off[GRAVITY_JOINTS] = np.deg2rad(a.offsets)
+        off = np.clip(off, olo, ohi)
+        nfev1, conv1 = 0, None
+    else:
+        r1 = minimize(f_off, off0[GRAVITY_JOINTS], method="Nelder-Mead",
+                      options=dict(xatol=1e-3, fatol=1e-4, maxfev=a.maxfev))
+        off[GRAVITY_JOINTS] = r1.x
+        nfev1, conv1 = int(r1.nfev), bool(r1.success)
 
     x0 = np.log([default.kp, default.dampratio, default.armature, default.frictionloss, 0.01])
 
@@ -92,11 +101,12 @@ def main():
 
     res = {
         "data": a.parquet.split("/")[-1], "train_episodes": tr, "heldout_episodes": te,
+        "offsets_given_deg": a.offsets, "sign": a.sign,
         "offset_deg": np.rad2deg(off).round(3).tolist(),
         "offset_at_bound": [bool(min(abs(off[j] - olo[j]), abs(off[j] - ohi[j])) < 1e-2) for j in range(5)],
         "fitted": {k: round(float(getattr(fitted, k)), 4) for k in NAMES},
         "dynamics_from": a.dynamics_from,
-        "stage_nfev": [int(r1.nfev), nfev2], "stage_converged": [bool(r1.success), conv2],
+        "stage_nfev": [nfev1, nfev2], "stage_converged": [conv1, conv2],
         "heldout_err_deg_midrange_offsets_defaults": err(default, off0, te).round(3).tolist(),
         "heldout_err_deg_fitted_offsets_defaults": err(default, off, te).round(3).tolist(),
         "heldout_err_deg_fitted_all": err(fitted, off, te).round(3).tolist(),

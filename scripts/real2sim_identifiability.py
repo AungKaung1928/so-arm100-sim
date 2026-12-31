@@ -66,6 +66,7 @@ def main():
     ap.add_argument("--restart-maxfev", type=int, default=600)
     ap.add_argument("--restarts", type=int, default=4)
     ap.add_argument("--profile-maxfev", type=int, default=100)
+    ap.add_argument("--params", nargs="*", default=NAMES, help="profile only these and leave out step 3 (to split the run)")
     ap.add_argument("--out", default="runs/real2sim_identifiability.json")
     a = ap.parse_args()
 
@@ -73,7 +74,7 @@ def main():
         fit = json.load(fh)
     eps = R.load_episodes(a.parquet)
     tr, te = fit["train_episodes"], fit["heldout_episodes"]
-    sign = np.ones(5)
+    sign = np.array(fit.get("sign", [1] * 5), float)
     off_fit = np.deg2rad(fit["offset_deg"])
     x_fit = np.log([fit["fitted"][k] for k in NAMES])
     t0 = time.time()
@@ -114,6 +115,8 @@ def main():
     res["train_err_deg_at_optimum"] = round(float(c_opt.mean()), 4)
     res["params"] = {}
     for i, name in enumerate(NAMES):
+        if name not in a.params:
+            continue
         free = [j for j in range(len(NAMES)) if j != i]
         pts = {"slice": [], "profile": []}
         for m in GRID:
@@ -146,8 +149,8 @@ def main():
         print(name, {k: v for k, v in out.items() if k.endswith("_x")}, flush=True)
 
     # 3. offsets at the converged dynamics
-    if not a.slice_only:
-        S = np.concatenate([s for _, s in eps.values()])
+    if not a.slice_only and a.params == NAMES:
+        S = np.concatenate([s for _, s in eps.values()])[:, :5] * sign
         olo, ohi = LO - np.deg2rad(S.min(0)[:5]), HI - np.deg2rad(S.max(0)[:5])
 
         def f_off(y):

@@ -27,7 +27,7 @@ eps = R.load_episodes(a.parquet)
 lo, hi = map(int, a.episodes.split(":"))
 ks = list(eps)[lo:hi]
 fit = json.load(open(a.fit))
-off, sign = np.deg2rad(fit["offset_deg"]), np.ones(5)
+off, sign = np.deg2rad(fit["offset_deg"]), np.array(fit.get("sign", [1] * 5), float)
 x0 = np.log([fit["fitted"][k] for k in N])
 simplex = np.vstack([x0, x0 + np.log(1.5) * np.eye(len(x0))])   # see fit_real2sim.py
 
