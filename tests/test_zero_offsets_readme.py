@@ -74,7 +74,7 @@ def test_fit_sentences():
     assert (f"half of dampratio ({fit('stacking', 'dampratio')}) or of the damping ({fit('stacking', 'damping')}) "
             f"costs at most {half:.4f} deg") in text
     shift = sorted(abs(c["fit"]["fitted"]["kp"] - c["fit_all_signs_plus"]["fitted"]["kp"]) for c in CELLS.values())
-    assert f"It moves kp by at most {shift[-1]:.1f} in the four fits" in DETAILS
+    assert f"It moves kp by at most {shift[-1]:.2f} in the four fits" in DETAILS
     eps = FIT["second_optimiser"]["episodes"]
     d = [e["kp"] - e["kp_run"] for e in eps]
     assert f"up to {max(e['err_deg'] - e['err_deg_run'] for e in eps):.3f} deg) with kp between {-min(d):.1f} lower and {max(d):.1f} higher" in " ".join(DETAILS.split())

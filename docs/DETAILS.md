@@ -389,7 +389,7 @@ the wrong cube. Without them `middle` is closer in both datasets, by 2.5–5.5 a
 the likely set, not a proven one.
 
 **Joint directions.** Rotation and Wrist_Roll turn the other way than assumed here before (-1, not +1). This passed its
-rule with both sets. It moves kp by at most 0.4 in the four fits.
+rule with both sets. It moves kp by at most 0.42 in the four fits.
 
 **The servo with these offsets** (`runs/zero_offsets_fit.json`; fitted on episodes 0–9 until converged, held-out error on
 the last 10 episodes, single refits on episodes 10–29):
