@@ -143,7 +143,30 @@
       "frictionloss": 0.1602,
       "damping": 1.6536
      }
-    }
+    },
+    "restart_again": [
+     {
+      "train_err_deg": 0.2615,
+      "values": {
+       "kp": 20.9461,
+       "dampratio": 0.0567,
+       "armature": 0.041,
+       "frictionloss": 0.1602,
+       "damping": 1.6536
+      }
+     },
+     {
+      "train_err_deg": 0.2615,
+      "values": {
+       "kp": 20.9386,
+       "dampratio": 0.0562,
+       "armature": 0.041,
+       "frictionloss": 0.1601,
+       "damping": 1.6539
+      },
+      "ok": true
+     }
+    ]
    },
    "fit_all_signs_plus": {
     "train_episodes": [
@@ -197,11 +220,11 @@
      false
     ],
     "fitted": {
-     "kp": 20.4447,
-     "dampratio": 0.1187,
-     "armature": 0.041,
-     "frictionloss": 0.1592,
-     "damping": 1.4754
+     "kp": 21.0308,
+     "dampratio": 0.0497,
+     "armature": 0.0411,
+     "frictionloss": 0.1601,
+     "damping": 1.6766
     },
     "dynamics_from": null,
     "stage_nfev": [
@@ -243,27 +266,27 @@
     "convergence": {
      "restarts": [
       {
-       "nfev": 338,
+       "nfev": 104,
        "converged": true,
-       "train_err_deg": 0.2619
+       "train_err_deg": 0.2615
       }
      ],
-     "train_err_deg_fit": 0.2765,
-     "heldout_err_deg_fit": 0.3211,
-     "heldout_err_deg_converged": 0.3117,
+     "train_err_deg_fit": 0.2615,
+     "heldout_err_deg_fit": 0.3117,
+     "heldout_err_deg_converged": 0.3118,
      "fit": {
-      "kp": 21.0704,
-      "dampratio": 0.6494,
-      "armature": 0.0497,
-      "frictionloss": 0.1898,
-      "damping": 0.1997
+      "kp": 21.0733,
+      "dampratio": 0.0508,
+      "armature": 0.0413,
+      "frictionloss": 0.1604,
+      "damping": 1.6778
      },
      "converged": {
-      "kp": 20.4447,
-      "dampratio": 0.1187,
-      "armature": 0.041,
-      "frictionloss": 0.1592,
-      "damping": 1.4754
+      "kp": 21.0308,
+      "dampratio": 0.0497,
+      "armature": 0.0411,
+      "frictionloss": 0.1601,
+      "damping": 1.6766
      }
     }
    },
@@ -781,6 +804,777 @@
        }
       }
      ]
+    },
+    "dampratio": {
+     "optimum": 0.0567,
+     "slice_interval_x": [
+      0.84,
+      1.19
+     ],
+     "slice": [
+      {
+       "m": 0.125,
+       "train_err_deg": 0.2719,
+       "increase_deg": 0.0104,
+       "se_deg": 0.0017,
+       "distinguishable": true
+      },
+      {
+       "m": 0.25,
+       "train_err_deg": 0.2692,
+       "increase_deg": 0.0077,
+       "se_deg": 0.0014,
+       "distinguishable": true
+      },
+      {
+       "m": 0.5,
+       "train_err_deg": 0.2649,
+       "increase_deg": 0.0034,
+       "se_deg": 0.0009,
+       "distinguishable": true
+      },
+      {
+       "m": 0.71,
+       "train_err_deg": 0.2627,
+       "increase_deg": 0.0011,
+       "se_deg": 0.0005,
+       "distinguishable": true
+      },
+      {
+       "m": 0.84,
+       "train_err_deg": 0.2619,
+       "increase_deg": 0.0003,
+       "se_deg": 0.0003,
+       "distinguishable": false
+      },
+      {
+       "m": 1.0,
+       "train_err_deg": 0.2615,
+       "increase_deg": 0.0,
+       "se_deg": 0.0,
+       "distinguishable": false
+      },
+      {
+       "m": 1.19,
+       "train_err_deg": 0.2622,
+       "increase_deg": 0.0006,
+       "se_deg": 0.0004,
+       "distinguishable": false
+      },
+      {
+       "m": 1.41,
+       "train_err_deg": 0.2643,
+       "increase_deg": 0.0027,
+       "se_deg": 0.0008,
+       "distinguishable": true
+      },
+      {
+       "m": 2.0,
+       "train_err_deg": 0.2756,
+       "increase_deg": 0.0141,
+       "se_deg": 0.0015,
+       "distinguishable": true
+      },
+      {
+       "m": 4.0,
+       "train_err_deg": 0.3393,
+       "increase_deg": 0.0778,
+       "se_deg": 0.0022,
+       "distinguishable": true
+      },
+      {
+       "m": 8.0,
+       "train_err_deg": 0.5216,
+       "increase_deg": 0.2601,
+       "se_deg": 0.0085,
+       "distinguishable": true
+      }
+     ],
+     "profile_interval_x": [
+      null,
+      2.0
+     ],
+     "profile": [
+      {
+       "m": 0.125,
+       "train_err_deg": 0.2618,
+       "increase_deg": 0.0002,
+       "se_deg": 0.0003,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3124,
+       "refit": {
+        "kp": 20.9073,
+        "dampratio": 0.0071,
+        "armature": 0.0407,
+        "frictionloss": 0.1593,
+        "damping": 1.7538
+       }
+      },
+      {
+       "m": 0.25,
+       "train_err_deg": 0.2617,
+       "increase_deg": 0.0002,
+       "se_deg": 0.0002,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3124,
+       "refit": {
+        "kp": 20.8615,
+        "dampratio": 0.0142,
+        "armature": 0.0403,
+        "frictionloss": 0.1585,
+        "damping": 1.736
+       }
+      },
+      {
+       "m": 0.5,
+       "train_err_deg": 0.2616,
+       "increase_deg": 0.0001,
+       "se_deg": 0.0001,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3121,
+       "refit": {
+        "kp": 20.9884,
+        "dampratio": 0.0284,
+        "armature": 0.041,
+        "frictionloss": 0.1601,
+        "damping": 1.7146
+       }
+      },
+      {
+       "m": 0.71,
+       "train_err_deg": 0.2616,
+       "increase_deg": 0.0,
+       "se_deg": 0.0001,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3119,
+       "refit": {
+        "kp": 20.9855,
+        "dampratio": 0.0403,
+        "armature": 0.0413,
+        "frictionloss": 0.1611,
+        "damping": 1.6901
+       }
+      },
+      {
+       "m": 0.84,
+       "train_err_deg": 0.2615,
+       "increase_deg": 0.0,
+       "se_deg": 0.0001,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3119,
+       "refit": {
+        "kp": 21.008,
+        "dampratio": 0.0476,
+        "armature": 0.041,
+        "frictionloss": 0.1597,
+        "damping": 1.6811
+       }
+      },
+      {
+       "m": 1.0,
+       "train_err_deg": 0.2615,
+       "increase_deg": 0.0,
+       "se_deg": 0.0,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3118,
+       "refit": {
+        "kp": 20.9461,
+        "dampratio": 0.0567,
+        "armature": 0.041,
+        "frictionloss": 0.1602,
+        "damping": 1.6536
+       }
+      },
+      {
+       "m": 1.19,
+       "train_err_deg": 0.2616,
+       "increase_deg": 0.0,
+       "se_deg": 0.0,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3117,
+       "refit": {
+        "kp": 20.9817,
+        "dampratio": 0.0675,
+        "armature": 0.041,
+        "frictionloss": 0.1607,
+        "damping": 1.6322
+       }
+      },
+      {
+       "m": 1.41,
+       "train_err_deg": 0.2616,
+       "increase_deg": 0.0001,
+       "se_deg": 0.0001,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3114,
+       "refit": {
+        "kp": 21.1184,
+        "dampratio": 0.0799,
+        "armature": 0.0418,
+        "frictionloss": 0.1627,
+        "damping": 1.6137
+       }
+      },
+      {
+       "m": 2.0,
+       "train_err_deg": 0.2622,
+       "increase_deg": 0.0006,
+       "se_deg": 0.0005,
+       "distinguishable": false,
+       "heldout_err_deg": 0.311,
+       "refit": {
+        "kp": 22.0706,
+        "dampratio": 0.1134,
+        "armature": 0.0439,
+        "frictionloss": 0.1706,
+        "damping": 1.6115
+       }
+      },
+      {
+       "m": 4.0,
+       "train_err_deg": 0.2627,
+       "increase_deg": 0.0012,
+       "se_deg": 0.0004,
+       "distinguishable": true,
+       "heldout_err_deg": 0.312,
+       "refit": {
+        "kp": 20.4527,
+        "dampratio": 0.2268,
+        "armature": 0.0413,
+        "frictionloss": 0.1663,
+        "damping": 1.2324
+       }
+      },
+      {
+       "m": 8.0,
+       "train_err_deg": 0.2682,
+       "increase_deg": 0.0067,
+       "se_deg": 0.0009,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3146,
+       "refit": {
+        "kp": 21.0676,
+        "dampratio": 0.4536,
+        "armature": 0.0456,
+        "frictionloss": 0.1794,
+        "damping": 0.7327
+       }
+      }
+     ]
+    },
+    "armature": {
+     "optimum": 0.041,
+     "slice_interval_x": [
+      1.0,
+      1.0
+     ],
+     "slice": [
+      {
+       "m": 0.125,
+       "train_err_deg": 0.3002,
+       "increase_deg": 0.0386,
+       "se_deg": 0.0023,
+       "distinguishable": true
+      },
+      {
+       "m": 0.25,
+       "train_err_deg": 0.2865,
+       "increase_deg": 0.0249,
+       "se_deg": 0.0018,
+       "distinguishable": true
+      },
+      {
+       "m": 0.5,
+       "train_err_deg": 0.2718,
+       "increase_deg": 0.0103,
+       "se_deg": 0.0011,
+       "distinguishable": true
+      },
+      {
+       "m": 0.71,
+       "train_err_deg": 0.265,
+       "increase_deg": 0.0035,
+       "se_deg": 0.0006,
+       "distinguishable": true
+      },
+      {
+       "m": 0.84,
+       "train_err_deg": 0.2626,
+       "increase_deg": 0.0011,
+       "se_deg": 0.0003,
+       "distinguishable": true
+      },
+      {
+       "m": 1.0,
+       "train_err_deg": 0.2615,
+       "increase_deg": 0.0,
+       "se_deg": 0.0,
+       "distinguishable": false
+      },
+      {
+       "m": 1.19,
+       "train_err_deg": 0.2631,
+       "increase_deg": 0.0015,
+       "se_deg": 0.0003,
+       "distinguishable": true
+      },
+      {
+       "m": 1.41,
+       "train_err_deg": 0.2686,
+       "increase_deg": 0.0071,
+       "se_deg": 0.0007,
+       "distinguishable": true
+      },
+      {
+       "m": 2.0,
+       "train_err_deg": 0.2975,
+       "increase_deg": 0.0359,
+       "se_deg": 0.002,
+       "distinguishable": true
+      },
+      {
+       "m": 4.0,
+       "train_err_deg": 0.4397,
+       "increase_deg": 0.1782,
+       "se_deg": 0.0063,
+       "distinguishable": true
+      },
+      {
+       "m": 8.0,
+       "train_err_deg": 0.7151,
+       "increase_deg": 0.4535,
+       "se_deg": 0.0149,
+       "distinguishable": true
+      }
+     ],
+     "profile_interval_x": [
+      1.0,
+      1.19
+     ],
+     "profile": [
+      {
+       "m": 0.125,
+       "train_err_deg": 0.2977,
+       "increase_deg": 0.0361,
+       "se_deg": 0.0023,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3595,
+       "refit": {
+        "kp": 19.9235,
+        "dampratio": 0.0392,
+        "armature": 0.0051,
+        "frictionloss": 0.1402,
+        "damping": 1.6587
+       }
+      },
+      {
+       "m": 0.25,
+       "train_err_deg": 0.2846,
+       "increase_deg": 0.0231,
+       "se_deg": 0.0018,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3446,
+       "refit": {
+        "kp": 19.5722,
+        "dampratio": 0.0582,
+        "armature": 0.0103,
+        "frictionloss": 0.145,
+        "damping": 1.584
+       }
+      },
+      {
+       "m": 0.5,
+       "train_err_deg": 0.2706,
+       "increase_deg": 0.0091,
+       "se_deg": 0.0013,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3265,
+       "refit": {
+        "kp": 19.4374,
+        "dampratio": 0.0652,
+        "armature": 0.0205,
+        "frictionloss": 0.1489,
+        "damping": 1.5346
+       }
+      },
+      {
+       "m": 0.71,
+       "train_err_deg": 0.2645,
+       "increase_deg": 0.0029,
+       "se_deg": 0.0008,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3174,
+       "refit": {
+        "kp": 19.6922,
+        "dampratio": 0.0682,
+        "armature": 0.0291,
+        "frictionloss": 0.1526,
+        "damping": 1.5355
+       }
+      },
+      {
+       "m": 0.84,
+       "train_err_deg": 0.2625,
+       "increase_deg": 0.0009,
+       "se_deg": 0.0004,
+       "distinguishable": true,
+       "heldout_err_deg": 0.314,
+       "refit": {
+        "kp": 20.2298,
+        "dampratio": 0.0576,
+        "armature": 0.0344,
+        "frictionloss": 0.1555,
+        "damping": 1.5973
+       }
+      },
+      {
+       "m": 1.0,
+       "train_err_deg": 0.2615,
+       "increase_deg": 0.0,
+       "se_deg": 0.0,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3118,
+       "refit": {
+        "kp": 20.9461,
+        "dampratio": 0.0567,
+        "armature": 0.041,
+        "frictionloss": 0.1602,
+        "damping": 1.6536
+       }
+      },
+      {
+       "m": 1.19,
+       "train_err_deg": 0.2624,
+       "increase_deg": 0.0009,
+       "se_deg": 0.0005,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3112,
+       "refit": {
+        "kp": 21.9639,
+        "dampratio": 0.0871,
+        "armature": 0.0488,
+        "frictionloss": 0.1693,
+        "damping": 1.6535
+       }
+      },
+      {
+       "m": 1.41,
+       "train_err_deg": 0.2655,
+       "increase_deg": 0.004,
+       "se_deg": 0.0011,
+       "distinguishable": true,
+       "heldout_err_deg": 0.313,
+       "refit": {
+        "kp": 23.4066,
+        "dampratio": 0.115,
+        "armature": 0.0578,
+        "frictionloss": 0.1795,
+        "damping": 1.6828
+       }
+      },
+      {
+       "m": 2.0,
+       "train_err_deg": 0.2794,
+       "increase_deg": 0.0179,
+       "se_deg": 0.0023,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3248,
+       "refit": {
+        "kp": 27.1997,
+        "dampratio": 0.1913,
+        "armature": 0.082,
+        "frictionloss": 0.2016,
+        "damping": 1.6904
+       }
+      },
+      {
+       "m": 4.0,
+       "train_err_deg": 0.3311,
+       "increase_deg": 0.0696,
+       "se_deg": 0.004,
+       "distinguishable": true,
+       "heldout_err_deg": 0.374,
+       "refit": {
+        "kp": 41.7427,
+        "dampratio": 0.3734,
+        "armature": 0.164,
+        "frictionloss": 0.2593,
+        "damping": 1.6841
+       }
+      },
+      {
+       "m": 8.0,
+       "train_err_deg": 0.3751,
+       "increase_deg": 0.1136,
+       "se_deg": 0.0045,
+       "distinguishable": true,
+       "heldout_err_deg": 0.412,
+       "refit": {
+        "kp": 93.616,
+        "dampratio": 0.7164,
+        "armature": 0.328,
+        "frictionloss": 0.4617,
+        "damping": 0.2158
+       }
+      }
+     ]
+    },
+    "damping": {
+     "optimum": 1.6536,
+     "slice_interval_x": [
+      1.0,
+      1.0
+     ],
+     "slice": [
+      {
+       "m": 0.125,
+       "train_err_deg": 0.9162,
+       "increase_deg": 0.6546,
+       "se_deg": 0.0176,
+       "distinguishable": true
+      },
+      {
+       "m": 0.25,
+       "train_err_deg": 0.8088,
+       "increase_deg": 0.5473,
+       "se_deg": 0.015,
+       "distinguishable": true
+      },
+      {
+       "m": 0.5,
+       "train_err_deg": 0.5878,
+       "increase_deg": 0.3263,
+       "se_deg": 0.0109,
+       "distinguishable": true
+      },
+      {
+       "m": 0.71,
+       "train_err_deg": 0.4089,
+       "increase_deg": 0.1474,
+       "se_deg": 0.0073,
+       "distinguishable": true
+      },
+      {
+       "m": 0.84,
+       "train_err_deg": 0.3169,
+       "increase_deg": 0.0554,
+       "se_deg": 0.0044,
+       "distinguishable": true
+      },
+      {
+       "m": 1.0,
+       "train_err_deg": 0.2615,
+       "increase_deg": 0.0,
+       "se_deg": 0.0,
+       "distinguishable": false
+      },
+      {
+       "m": 1.19,
+       "train_err_deg": 0.3255,
+       "increase_deg": 0.064,
+       "se_deg": 0.0018,
+       "distinguishable": true
+      },
+      {
+       "m": 1.41,
+       "train_err_deg": 0.4561,
+       "increase_deg": 0.1946,
+       "se_deg": 0.0076,
+       "distinguishable": true
+      },
+      {
+       "m": 2.0,
+       "train_err_deg": 0.9474,
+       "increase_deg": 0.6859,
+       "se_deg": 0.0358,
+       "distinguishable": true
+      },
+      {
+       "m": 4.0,
+       "train_err_deg": 3.548,
+       "increase_deg": 3.2864,
+       "se_deg": 0.185,
+       "distinguishable": true
+      },
+      {
+       "m": 8.0,
+       "train_err_deg": 7.8753,
+       "increase_deg": 7.6138,
+       "se_deg": 0.2336,
+       "distinguishable": true
+      }
+     ],
+     "profile_interval_x": [
+      0.84,
+      1.0
+     ],
+     "profile": [
+      {
+       "m": 0.125,
+       "train_err_deg": 0.3543,
+       "increase_deg": 0.0928,
+       "se_deg": 0.0037,
+       "distinguishable": true,
+       "heldout_err_deg": 0.395,
+       "refit": {
+        "kp": 36.6583,
+        "dampratio": 1.1641,
+        "armature": 0.0291,
+        "frictionloss": 0.2682,
+        "damping": 0.2067
+       }
+      },
+      {
+       "m": 0.25,
+       "train_err_deg": 0.3586,
+       "increase_deg": 0.0971,
+       "se_deg": 0.007,
+       "distinguishable": true,
+       "heldout_err_deg": 0.4138,
+       "refit": {
+        "kp": 13.9964,
+        "dampratio": 0.5291,
+        "armature": 0.008,
+        "frictionloss": 0.1599,
+        "damping": 0.4134
+       }
+      },
+      {
+       "m": 0.5,
+       "train_err_deg": 0.3158,
+       "increase_deg": 0.0542,
+       "se_deg": 0.0047,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3689,
+       "refit": {
+        "kp": 13.6318,
+        "dampratio": 0.1608,
+        "armature": 0.0414,
+        "frictionloss": 0.1275,
+        "damping": 0.8268
+       }
+      },
+      {
+       "m": 0.71,
+       "train_err_deg": 0.2649,
+       "increase_deg": 0.0034,
+       "se_deg": 0.001,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3164,
+       "refit": {
+        "kp": 18.7013,
+        "dampratio": 0.2028,
+        "armature": 0.0317,
+        "frictionloss": 0.1625,
+        "damping": 1.1741
+       }
+      },
+      {
+       "m": 0.84,
+       "train_err_deg": 0.2623,
+       "increase_deg": 0.0008,
+       "se_deg": 0.0005,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3126,
+       "refit": {
+        "kp": 20.332,
+        "dampratio": 0.1446,
+        "armature": 0.0383,
+        "frictionloss": 0.1674,
+        "damping": 1.389
+       }
+      },
+      {
+       "m": 1.0,
+       "train_err_deg": 0.2615,
+       "increase_deg": 0.0,
+       "se_deg": 0.0,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3118,
+       "refit": {
+        "kp": 20.9461,
+        "dampratio": 0.0567,
+        "armature": 0.041,
+        "frictionloss": 0.1602,
+        "damping": 1.6536
+       }
+      },
+      {
+       "m": 1.19,
+       "train_err_deg": 0.2666,
+       "increase_deg": 0.005,
+       "se_deg": 0.0013,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3171,
+       "refit": {
+        "kp": 24.38,
+        "dampratio": 0.0444,
+        "armature": 0.0458,
+        "frictionloss": 0.1765,
+        "damping": 1.9678
+       }
+      },
+      {
+       "m": 1.41,
+       "train_err_deg": 0.2849,
+       "increase_deg": 0.0233,
+       "se_deg": 0.0036,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3529,
+       "refit": {
+        "kp": 27.1226,
+        "dampratio": 0.0087,
+        "armature": 0.0507,
+        "frictionloss": 0.1786,
+        "damping": 2.3316
+       }
+      },
+      {
+       "m": 2.0,
+       "train_err_deg": 0.4397,
+       "increase_deg": 0.1782,
+       "se_deg": 0.0232,
+       "distinguishable": true,
+       "heldout_err_deg": 0.5616,
+       "refit": {
+        "kp": 37.8655,
+        "dampratio": 0.0242,
+        "armature": 0.0564,
+        "frictionloss": 0.1584,
+        "damping": 3.3072
+       }
+      },
+      {
+       "m": 4.0,
+       "train_err_deg": 2.0235,
+       "increase_deg": 1.762,
+       "se_deg": 0.1685,
+       "distinguishable": true,
+       "heldout_err_deg": 1.876,
+       "refit": {
+        "kp": 87.4089,
+        "dampratio": 0.0012,
+        "armature": 0.0002,
+        "frictionloss": 0.0,
+        "damping": 6.6144
+       }
+      },
+      {
+       "m": 8.0,
+       "train_err_deg": 6.2844,
+       "increase_deg": 6.0229,
+       "se_deg": 0.2458,
+       "distinguishable": true,
+       "heldout_err_deg": 5.9654,
+       "refit": {
+        "kp": 1821102841.1069,
+        "dampratio": 0.0331,
+        "armature": 0.0,
+        "frictionloss": 0.0,
+        "damping": 13.2288
+       }
+      }
+     ]
     }
    },
    "spread": {
@@ -1086,7 +1880,41 @@
       "frictionloss": 0.1604,
       "damping": 1.6465
      }
-    }
+    },
+    "restart_chain": [
+     {
+      "train_err_deg": 0.2833,
+      "values": {
+       "kp": 20.4354,
+       "dampratio": 0.0514,
+       "armature": 0.0399,
+       "frictionloss": 0.1585,
+       "damping": 1.6109
+      }
+     },
+     {
+      "train_err_deg": 0.283,
+      "values": {
+       "kp": 20.8872,
+       "dampratio": 0.0564,
+       "armature": 0.0424,
+       "frictionloss": 0.1585,
+       "damping": 1.6468
+      },
+      "ok": true
+     },
+     {
+      "train_err_deg": 0.283,
+      "values": {
+       "kp": 20.9416,
+       "dampratio": 0.0558,
+       "armature": 0.0423,
+       "frictionloss": 0.1604,
+       "damping": 1.6465
+      },
+      "ok": true
+     }
+    ]
    },
    "fit_all_signs_plus": {
     "train_episodes": [
@@ -1140,11 +1968,11 @@
      false
     ],
     "fitted": {
-     "kp": 23.4106,
-     "dampratio": 0.7179,
-     "armature": 0.0602,
-     "frictionloss": 0.2051,
-     "damping": 0.0173
+     "kp": 21.3641,
+     "dampratio": 0.0633,
+     "armature": 0.0442,
+     "frictionloss": 0.1649,
+     "damping": 1.6597
     },
     "dynamics_from": null,
     "stage_nfev": [
@@ -1186,33 +2014,33 @@
     "convergence": {
      "restarts": [
       {
-       "nfev": 87,
+       "nfev": 81,
        "converged": true,
-       "train_err_deg": 0.2994
+       "train_err_deg": 0.282
       }
      ],
-     "train_err_deg_fit": 0.2995,
-     "heldout_err_deg_fit": 0.3441,
-     "heldout_err_deg_converged": 0.344,
+     "train_err_deg_fit": 0.282,
+     "heldout_err_deg_fit": 0.3316,
+     "heldout_err_deg_converged": 0.3315,
      "fit": {
-      "kp": 23.4184,
-      "dampratio": 0.7183,
-      "armature": 0.0602,
-      "frictionloss": 0.2053,
-      "damping": 0.0146
+      "kp": 21.2913,
+      "dampratio": 0.0623,
+      "armature": 0.0438,
+      "frictionloss": 0.1636,
+      "damping": 1.659
      },
      "converged": {
-      "kp": 23.4106,
-      "dampratio": 0.7179,
-      "armature": 0.0602,
-      "frictionloss": 0.2051,
-      "damping": 0.0173
+      "kp": 21.3641,
+      "dampratio": 0.0633,
+      "armature": 0.0442,
+      "frictionloss": 0.1649,
+      "damping": 1.6597
      }
     }
    },
    "params": {
     "kp": {
-     "optimum": 20.1761,
+     "optimum": 20.9416,
      "slice_interval_x": [
       1.0,
       1.0
@@ -1220,256 +2048,256 @@
      "slice": [
       {
        "m": 0.125,
-       "train_err_deg": 5.2303,
-       "increase_deg": 4.9403,
-       "se_deg": 0.062,
+       "train_err_deg": 6.2878,
+       "increase_deg": 6.0047,
+       "se_deg": 0.0891,
        "distinguishable": true
       },
       {
        "m": 0.25,
-       "train_err_deg": 2.5736,
-       "increase_deg": 2.2836,
-       "se_deg": 0.0301,
+       "train_err_deg": 3.0731,
+       "increase_deg": 2.7901,
+       "se_deg": 0.0409,
        "distinguishable": true
       },
       {
        "m": 0.5,
-       "train_err_deg": 1.0089,
-       "increase_deg": 0.7189,
-       "se_deg": 0.0145,
+       "train_err_deg": 1.165,
+       "increase_deg": 0.882,
+       "se_deg": 0.0193,
        "distinguishable": true
       },
       {
        "m": 0.71,
-       "train_err_deg": 0.494,
-       "increase_deg": 0.204,
-       "se_deg": 0.0064,
+       "train_err_deg": 0.5465,
+       "increase_deg": 0.2634,
+       "se_deg": 0.008,
        "distinguishable": true
       },
       {
        "m": 0.84,
-       "train_err_deg": 0.3485,
-       "increase_deg": 0.0585,
-       "se_deg": 0.0026,
+       "train_err_deg": 0.3645,
+       "increase_deg": 0.0815,
+       "se_deg": 0.0027,
        "distinguishable": true
       },
       {
        "m": 1.0,
-       "train_err_deg": 0.29,
+       "train_err_deg": 0.283,
        "increase_deg": 0.0,
        "se_deg": 0.0,
        "distinguishable": false
       },
       {
        "m": 1.19,
-       "train_err_deg": 0.3325,
-       "increase_deg": 0.0425,
-       "se_deg": 0.0035,
+       "train_err_deg": 0.3527,
+       "increase_deg": 0.0697,
+       "se_deg": 0.0042,
        "distinguishable": true
       },
       {
        "m": 1.41,
-       "train_err_deg": 0.413,
-       "increase_deg": 0.123,
-       "se_deg": 0.006,
+       "train_err_deg": 0.4596,
+       "increase_deg": 0.1766,
+       "se_deg": 0.0071,
        "distinguishable": true
       },
       {
        "m": 2.0,
-       "train_err_deg": 0.5826,
-       "increase_deg": 0.2926,
-       "se_deg": 0.0095,
+       "train_err_deg": 0.6652,
+       "increase_deg": 0.3822,
+       "se_deg": 0.0116,
        "distinguishable": true
       },
       {
        "m": 4.0,
-       "train_err_deg": 0.8334,
-       "increase_deg": 0.5434,
-       "se_deg": 0.0139,
+       "train_err_deg": 0.9323,
+       "increase_deg": 0.6492,
+       "se_deg": 0.0165,
        "distinguishable": true
       },
       {
        "m": 8.0,
-       "train_err_deg": 0.9807,
-       "increase_deg": 0.6907,
-       "se_deg": 0.0167,
+       "train_err_deg": 1.0678,
+       "increase_deg": 0.7848,
+       "se_deg": 0.019,
        "distinguishable": true
       }
      ],
      "profile_interval_x": [
-      0.84,
-      1.41
+      1.0,
+      1.0
      ],
      "profile": [
       {
        "m": 0.125,
-       "train_err_deg": 1.6291,
-       "increase_deg": 1.3391,
-       "se_deg": 0.0242,
+       "train_err_deg": 1.5825,
+       "increase_deg": 1.2995,
+       "se_deg": 0.0239,
        "distinguishable": true,
-       "heldout_err_deg": 1.5702,
+       "heldout_err_deg": 1.5274,
        "refit": {
-        "kp": 2.522,
-        "dampratio": 0.0021,
-        "armature": 0.004,
-        "frictionloss": 0.0146,
-        "damping": 0.2134
+        "kp": 2.6177,
+        "dampratio": 0.2021,
+        "armature": 0.0061,
+        "frictionloss": 0.0194,
+        "damping": 0.1072
        }
       },
       {
        "m": 0.25,
-       "train_err_deg": 0.8252,
-       "increase_deg": 0.5352,
-       "se_deg": 0.0125,
+       "train_err_deg": 0.7944,
+       "increase_deg": 0.5114,
+       "se_deg": 0.0121,
        "distinguishable": true,
-       "heldout_err_deg": 0.7966,
+       "heldout_err_deg": 0.7668,
        "refit": {
-        "kp": 5.044,
-        "dampratio": 0.0016,
-        "armature": 0.0121,
-        "frictionloss": 0.0316,
-        "damping": 0.4373
+        "kp": 5.2354,
+        "dampratio": 0.1747,
+        "armature": 0.0117,
+        "frictionloss": 0.0403,
+        "damping": 0.2985
        }
       },
       {
        "m": 0.5,
-       "train_err_deg": 0.4083,
-       "increase_deg": 0.1183,
+       "train_err_deg": 0.3943,
+       "increase_deg": 0.1113,
        "se_deg": 0.0071,
        "distinguishable": true,
-       "heldout_err_deg": 0.4334,
+       "heldout_err_deg": 0.4244,
        "refit": {
-        "kp": 10.088,
-        "dampratio": 0.0931,
-        "armature": 0.0191,
-        "frictionloss": 0.0761,
-        "damping": 0.7389
+        "kp": 10.4708,
+        "dampratio": 0.1205,
+        "armature": 0.0198,
+        "frictionloss": 0.0817,
+        "damping": 0.7312
        }
       },
       {
        "m": 0.71,
-       "train_err_deg": 0.3105,
-       "increase_deg": 0.0205,
+       "train_err_deg": 0.3037,
+       "increase_deg": 0.0207,
        "se_deg": 0.0027,
        "distinguishable": true,
-       "heldout_err_deg": 0.3561,
+       "heldout_err_deg": 0.3514,
        "refit": {
-        "kp": 14.325,
-        "dampratio": 0.1874,
-        "armature": 0.0306,
-        "frictionloss": 0.1227,
-        "damping": 0.9187
+        "kp": 14.8685,
+        "dampratio": 0.1288,
+        "armature": 0.0304,
+        "frictionloss": 0.1287,
+        "damping": 1.0357
        }
       },
       {
        "m": 0.84,
-       "train_err_deg": 0.2915,
-       "increase_deg": 0.0015,
-       "se_deg": 0.0015,
-       "distinguishable": false,
-       "heldout_err_deg": 0.3393,
+       "train_err_deg": 0.2881,
+       "increase_deg": 0.005,
+       "se_deg": 0.0013,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3369,
        "refit": {
-        "kp": 16.9479,
-        "dampratio": 0.2124,
-        "armature": 0.0343,
-        "frictionloss": 0.1437,
-        "damping": 1.0302
+        "kp": 17.5909,
+        "dampratio": 0.1044,
+        "armature": 0.0348,
+        "frictionloss": 0.1421,
+        "damping": 1.2864
        }
       },
       {
        "m": 1.0,
-       "train_err_deg": 0.29,
+       "train_err_deg": 0.283,
        "increase_deg": 0.0,
        "se_deg": 0.0,
        "distinguishable": false,
-       "heldout_err_deg": 0.3364,
+       "heldout_err_deg": 0.3319,
        "refit": {
-        "kp": 20.1761,
-        "dampratio": 0.4112,
-        "armature": 0.0416,
-        "frictionloss": 0.1662,
-        "damping": 0.8122
+        "kp": 20.9416,
+        "dampratio": 0.0558,
+        "armature": 0.0423,
+        "frictionloss": 0.1604,
+        "damping": 1.6465
        }
       },
       {
        "m": 1.19,
-       "train_err_deg": 0.2863,
-       "increase_deg": -0.0037,
-       "se_deg": 0.0012,
-       "distinguishable": false,
-       "heldout_err_deg": 0.3332,
+       "train_err_deg": 0.287,
+       "increase_deg": 0.004,
+       "se_deg": 0.0015,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3345,
        "refit": {
-        "kp": 24.0096,
-        "dampratio": 0.2201,
-        "armature": 0.0506,
-        "frictionloss": 0.1819,
-        "damping": 1.481
+        "kp": 24.9205,
+        "dampratio": 0.081,
+        "armature": 0.0538,
+        "frictionloss": 0.1908,
+        "damping": 1.866
        }
       },
       {
        "m": 1.41,
-       "train_err_deg": 0.2928,
-       "increase_deg": 0.0028,
-       "se_deg": 0.0022,
-       "distinguishable": false,
-       "heldout_err_deg": 0.3393,
+       "train_err_deg": 0.2962,
+       "increase_deg": 0.0132,
+       "se_deg": 0.0025,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3432,
        "refit": {
-        "kp": 28.4483,
-        "dampratio": 0.2647,
-        "armature": 0.0647,
-        "frictionloss": 0.2043,
-        "damping": 1.6229
+        "kp": 29.5277,
+        "dampratio": 0.2075,
+        "armature": 0.0639,
+        "frictionloss": 0.2216,
+        "damping": 1.8651
        }
       },
       {
        "m": 2.0,
-       "train_err_deg": 0.3156,
-       "increase_deg": 0.0256,
-       "se_deg": 0.0036,
+       "train_err_deg": 0.37,
+       "increase_deg": 0.0869,
+       "se_deg": 0.0136,
        "distinguishable": true,
-       "heldout_err_deg": 0.3604,
+       "heldout_err_deg": 0.4677,
        "refit": {
-        "kp": 40.3522,
-        "dampratio": 0.4589,
-        "armature": 0.098,
-        "frictionloss": 0.2579,
-        "damping": 1.4854
+        "kp": 41.8832,
+        "dampratio": 0.1831,
+        "armature": 0.0808,
+        "frictionloss": 0.2757,
+        "damping": 2.7022
        }
       },
       {
        "m": 4.0,
-       "train_err_deg": 0.3989,
-       "increase_deg": 0.1089,
-       "se_deg": 0.004,
+       "train_err_deg": 0.4788,
+       "increase_deg": 0.1958,
+       "se_deg": 0.0091,
        "distinguishable": true,
-       "heldout_err_deg": 0.4421,
+       "heldout_err_deg": 0.5487,
        "refit": {
-        "kp": 80.7044,
-        "dampratio": 0.9659,
-        "armature": 0.1804,
-        "frictionloss": 0.0984,
-        "damping": 0.1293
+        "kp": 83.7664,
+        "dampratio": 1.4475,
+        "armature": 0.0109,
+        "frictionloss": 0.987,
+        "damping": 1.8783
        }
       },
       {
        "m": 8.0,
-       "train_err_deg": 0.4368,
-       "increase_deg": 0.1468,
-       "se_deg": 0.0047,
+       "train_err_deg": 0.5567,
+       "increase_deg": 0.2736,
+       "se_deg": 0.0211,
        "distinguishable": true,
-       "heldout_err_deg": 0.4827,
+       "heldout_err_deg": 0.6571,
        "refit": {
-        "kp": 161.4088,
-        "dampratio": 1.048,
-        "armature": 0.275,
-        "frictionloss": 0.0243,
-        "damping": 0.8675
+        "kp": 167.5328,
+        "dampratio": 1.2705,
+        "armature": 0.0338,
+        "frictionloss": 1.9496,
+        "damping": 1.4334
        }
       }
      ]
     },
     "frictionloss": {
-     "optimum": 0.1662,
+     "optimum": 0.1604,
      "slice_interval_x": [
       1.0,
       1.0
@@ -1477,250 +2305,1021 @@
      "slice": [
       {
        "m": 0.125,
-       "train_err_deg": 0.4319,
-       "increase_deg": 0.1419,
-       "se_deg": 0.0055,
+       "train_err_deg": 0.4187,
+       "increase_deg": 0.1357,
+       "se_deg": 0.0052,
        "distinguishable": true
       },
       {
        "m": 0.25,
-       "train_err_deg": 0.3999,
-       "increase_deg": 0.1099,
-       "se_deg": 0.0051,
+       "train_err_deg": 0.3874,
+       "increase_deg": 0.1044,
+       "se_deg": 0.0048,
        "distinguishable": true
       },
       {
        "m": 0.5,
-       "train_err_deg": 0.3442,
-       "increase_deg": 0.0542,
-       "se_deg": 0.0037,
+       "train_err_deg": 0.3338,
+       "increase_deg": 0.0508,
+       "se_deg": 0.0035,
        "distinguishable": true
       },
       {
        "m": 0.71,
-       "train_err_deg": 0.3098,
-       "increase_deg": 0.0198,
-       "se_deg": 0.0022,
+       "train_err_deg": 0.3012,
+       "increase_deg": 0.0182,
+       "se_deg": 0.002,
        "distinguishable": true
       },
       {
        "m": 0.84,
-       "train_err_deg": 0.2966,
-       "increase_deg": 0.0066,
-       "se_deg": 0.0012,
+       "train_err_deg": 0.2888,
+       "increase_deg": 0.0058,
+       "se_deg": 0.0011,
        "distinguishable": true
       },
       {
        "m": 1.0,
-       "train_err_deg": 0.29,
+       "train_err_deg": 0.283,
        "increase_deg": 0.0,
        "se_deg": 0.0,
        "distinguishable": false
       },
       {
        "m": 1.19,
-       "train_err_deg": 0.2964,
+       "train_err_deg": 0.2895,
        "increase_deg": 0.0064,
-       "se_deg": 0.0012,
+       "se_deg": 0.001,
        "distinguishable": true
       },
       {
        "m": 1.41,
-       "train_err_deg": 0.3193,
-       "increase_deg": 0.0293,
-       "se_deg": 0.0021,
+       "train_err_deg": 0.3107,
+       "increase_deg": 0.0277,
+       "se_deg": 0.0019,
        "distinguishable": true
       },
       {
        "m": 2.0,
-       "train_err_deg": 0.4267,
-       "increase_deg": 0.1367,
-       "se_deg": 0.0051,
+       "train_err_deg": 0.4075,
+       "increase_deg": 0.1244,
+       "se_deg": 0.0041,
        "distinguishable": true
       },
       {
        "m": 4.0,
-       "train_err_deg": 0.9458,
-       "increase_deg": 0.6559,
-       "se_deg": 0.0151,
+       "train_err_deg": 0.8764,
+       "increase_deg": 0.5934,
+       "se_deg": 0.0135,
        "distinguishable": true
       },
       {
        "m": 8.0,
-       "train_err_deg": 2.0117,
-       "increase_deg": 1.7217,
-       "se_deg": 0.0295,
+       "train_err_deg": 1.9013,
+       "increase_deg": 1.6182,
+       "se_deg": 0.0282,
        "distinguishable": true
       }
      ],
      "profile_interval_x": [
-      0.71,
-      1.41
+      1.0,
+      1.0
      ],
      "profile": [
       {
        "m": 0.125,
-       "train_err_deg": 0.3662,
-       "increase_deg": 0.0762,
-       "se_deg": 0.0041,
+       "train_err_deg": 0.3634,
+       "increase_deg": 0.0804,
+       "se_deg": 0.0042,
        "distinguishable": true,
-       "heldout_err_deg": 0.4247,
+       "heldout_err_deg": 0.4255,
        "refit": {
-        "kp": 22.7532,
-        "dampratio": 0.1515,
-        "armature": 0.0472,
-        "frictionloss": 0.0208,
-        "damping": 1.8245
+        "kp": 20.8499,
+        "dampratio": 0.0115,
+        "armature": 0.0309,
+        "frictionloss": 0.0201,
+        "damping": 2.0014
        }
       },
       {
        "m": 0.25,
-       "train_err_deg": 0.3458,
-       "increase_deg": 0.0558,
-       "se_deg": 0.0038,
+       "train_err_deg": 0.3443,
+       "increase_deg": 0.0613,
+       "se_deg": 0.0037,
        "distinguishable": true,
-       "heldout_err_deg": 0.4009,
+       "heldout_err_deg": 0.4018,
        "refit": {
-        "kp": 20.2263,
-        "dampratio": 0.1307,
-        "armature": 0.0339,
-        "frictionloss": 0.0416,
-        "damping": 1.6838
+        "kp": 20.1709,
+        "dampratio": 0.045,
+        "armature": 0.034,
+        "frictionloss": 0.0401,
+        "damping": 1.8274
        }
       },
       {
        "m": 0.5,
-       "train_err_deg": 0.3112,
-       "increase_deg": 0.0212,
-       "se_deg": 0.0026,
+       "train_err_deg": 0.31,
+       "increase_deg": 0.027,
+       "se_deg": 0.003,
        "distinguishable": true,
-       "heldout_err_deg": 0.3643,
+       "heldout_err_deg": 0.3614,
        "refit": {
-        "kp": 21.0669,
-        "dampratio": 0.0634,
-        "armature": 0.0371,
-        "frictionloss": 0.0831,
-        "damping": 1.7766
+        "kp": 18.2039,
+        "dampratio": 0.0455,
+        "armature": 0.035,
+        "frictionloss": 0.0802,
+        "damping": 1.5731
        }
       },
       {
        "m": 0.71,
-       "train_err_deg": 0.2915,
-       "increase_deg": 0.0015,
-       "se_deg": 0.0015,
-       "distinguishable": false,
-       "heldout_err_deg": 0.3393,
+       "train_err_deg": 0.291,
+       "increase_deg": 0.008,
+       "se_deg": 0.0017,
+       "distinguishable": true,
+       "heldout_err_deg": 0.341,
        "refit": {
-        "kp": 18.5194,
-        "dampratio": 0.1267,
-        "armature": 0.0378,
-        "frictionloss": 0.118,
-        "damping": 1.3844
+        "kp": 18.9361,
+        "dampratio": 0.0261,
+        "armature": 0.0367,
+        "frictionloss": 0.1139,
+        "damping": 1.6127
        }
       },
       {
        "m": 0.84,
-       "train_err_deg": 0.2882,
-       "increase_deg": -0.0018,
-       "se_deg": 0.0007,
-       "distinguishable": false,
-       "heldout_err_deg": 0.3352,
+       "train_err_deg": 0.2854,
+       "increase_deg": 0.0024,
+       "se_deg": 0.0008,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3348,
        "refit": {
-        "kp": 19.3172,
-        "dampratio": 0.245,
-        "armature": 0.0416,
-        "frictionloss": 0.1396,
-        "damping": 1.1569
+        "kp": 19.8619,
+        "dampratio": 0.0493,
+        "armature": 0.0394,
+        "frictionloss": 0.1347,
+        "damping": 1.6177
        }
       },
       {
        "m": 1.0,
-       "train_err_deg": 0.29,
+       "train_err_deg": 0.283,
        "increase_deg": 0.0,
        "se_deg": 0.0,
        "distinguishable": false,
-       "heldout_err_deg": 0.3364,
+       "heldout_err_deg": 0.3319,
        "refit": {
-        "kp": 20.1761,
-        "dampratio": 0.4112,
-        "armature": 0.0416,
-        "frictionloss": 0.1662,
-        "damping": 0.8122
+        "kp": 20.9416,
+        "dampratio": 0.0558,
+        "armature": 0.0423,
+        "frictionloss": 0.1604,
+        "damping": 1.6465
        }
       },
       {
        "m": 1.19,
-       "train_err_deg": 0.288,
-       "increase_deg": -0.002,
-       "se_deg": 0.001,
-       "distinguishable": false,
-       "heldout_err_deg": 0.3345,
+       "train_err_deg": 0.2855,
+       "increase_deg": 0.0025,
+       "se_deg": 0.0007,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3332,
        "refit": {
-        "kp": 22.137,
-        "dampratio": 0.3096,
-        "armature": 0.0485,
-        "frictionloss": 0.1978,
-        "damping": 1.0811
+        "kp": 21.8227,
+        "dampratio": 0.0599,
+        "armature": 0.044,
+        "frictionloss": 0.1909,
+        "damping": 1.6466
        }
       },
       {
        "m": 1.41,
-       "train_err_deg": 0.2928,
-       "increase_deg": 0.0028,
-       "se_deg": 0.0021,
-       "distinguishable": false,
-       "heldout_err_deg": 0.3386,
+       "train_err_deg": 0.2922,
+       "increase_deg": 0.0092,
+       "se_deg": 0.0017,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3382,
        "refit": {
-        "kp": 26.5799,
-        "dampratio": 0.1981,
-        "armature": 0.0593,
-        "frictionloss": 0.2343,
-        "damping": 1.6207
+        "kp": 24.0634,
+        "dampratio": 0.0385,
+        "armature": 0.0492,
+        "frictionloss": 0.2262,
+        "damping": 1.8369
        }
       },
       {
        "m": 2.0,
-       "train_err_deg": 0.3226,
-       "increase_deg": 0.0326,
-       "se_deg": 0.0036,
+       "train_err_deg": 0.3274,
+       "increase_deg": 0.0444,
+       "se_deg": 0.0033,
        "distinguishable": true,
-       "heldout_err_deg": 0.3637,
+       "heldout_err_deg": 0.3709,
        "refit": {
-        "kp": 35.7853,
-        "dampratio": 0.5318,
-        "armature": 0.0912,
-        "frictionloss": 0.3324,
-        "damping": 0.8055
+        "kp": 27.958,
+        "dampratio": 0.0396,
+        "armature": 0.0584,
+        "frictionloss": 0.3208,
+        "damping": 1.9756
        }
       },
       {
        "m": 4.0,
-       "train_err_deg": 0.3757,
-       "increase_deg": 0.0857,
-       "se_deg": 0.0044,
+       "train_err_deg": 0.4368,
+       "increase_deg": 0.1538,
+       "se_deg": 0.0062,
        "distinguishable": true,
-       "heldout_err_deg": 0.4084,
+       "heldout_err_deg": 0.4877,
        "refit": {
-        "kp": 86.2668,
-        "dampratio": 0.7205,
-        "armature": 0.2212,
-        "frictionloss": 0.6648,
-        "damping": 0.5986
+        "kp": 43.1784,
+        "dampratio": 0.2964,
+        "armature": 0.0337,
+        "frictionloss": 0.6416,
+        "damping": 1.9788
        }
       },
       {
        "m": 8.0,
-       "train_err_deg": 0.4968,
-       "increase_deg": 0.2068,
-       "se_deg": 0.0083,
+       "train_err_deg": 0.4913,
+       "increase_deg": 0.2082,
+       "se_deg": 0.0076,
        "distinguishable": true,
-       "heldout_err_deg": 0.5562,
+       "heldout_err_deg": 0.5429,
        "refit": {
-        "kp": 51.7226,
-        "dampratio": 0.5029,
-        "armature": 0.0044,
-        "frictionloss": 1.3296,
-        "damping": 1.5282
+        "kp": 51.8218,
+        "dampratio": 0.6057,
+        "armature": 0.0039,
+        "frictionloss": 1.2832,
+        "damping": 1.4466
+       }
+      }
+     ]
+    },
+    "dampratio": {
+     "optimum": 0.0558,
+     "slice_interval_x": [
+      0.84,
+      1.19
+     ],
+     "slice": [
+      {
+       "m": 0.125,
+       "train_err_deg": 0.2932,
+       "increase_deg": 0.0102,
+       "se_deg": 0.0014,
+       "distinguishable": true
+      },
+      {
+       "m": 0.25,
+       "train_err_deg": 0.2906,
+       "increase_deg": 0.0076,
+       "se_deg": 0.0012,
+       "distinguishable": true
+      },
+      {
+       "m": 0.5,
+       "train_err_deg": 0.2865,
+       "increase_deg": 0.0035,
+       "se_deg": 0.0008,
+       "distinguishable": true
+      },
+      {
+       "m": 0.71,
+       "train_err_deg": 0.2845,
+       "increase_deg": 0.0015,
+       "se_deg": 0.0005,
+       "distinguishable": true
+      },
+      {
+       "m": 0.84,
+       "train_err_deg": 0.2834,
+       "increase_deg": 0.0004,
+       "se_deg": 0.0003,
+       "distinguishable": false
+      },
+      {
+       "m": 1.0,
+       "train_err_deg": 0.283,
+       "increase_deg": 0.0,
+       "se_deg": 0.0,
+       "distinguishable": false
+      },
+      {
+       "m": 1.19,
+       "train_err_deg": 0.2836,
+       "increase_deg": 0.0005,
+       "se_deg": 0.0004,
+       "distinguishable": false
+      },
+      {
+       "m": 1.41,
+       "train_err_deg": 0.2858,
+       "increase_deg": 0.0027,
+       "se_deg": 0.0009,
+       "distinguishable": true
+      },
+      {
+       "m": 2.0,
+       "train_err_deg": 0.2961,
+       "increase_deg": 0.0131,
+       "se_deg": 0.0014,
+       "distinguishable": true
+      },
+      {
+       "m": 4.0,
+       "train_err_deg": 0.3566,
+       "increase_deg": 0.0736,
+       "se_deg": 0.0019,
+       "distinguishable": true
+      },
+      {
+       "m": 8.0,
+       "train_err_deg": 0.5279,
+       "increase_deg": 0.2449,
+       "se_deg": 0.0082,
+       "distinguishable": true
+      }
+     ],
+     "profile_interval_x": [
+      null,
+      2.0
+     ],
+     "profile": [
+      {
+       "m": 0.125,
+       "train_err_deg": 0.2834,
+       "increase_deg": 0.0004,
+       "se_deg": 0.0004,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3319,
+       "refit": {
+        "kp": 20.959,
+        "dampratio": 0.007,
+        "armature": 0.0446,
+        "frictionloss": 0.1607,
+        "damping": 1.7488
+       }
+      },
+      {
+       "m": 0.25,
+       "train_err_deg": 0.2831,
+       "increase_deg": 0.0001,
+       "se_deg": 0.0003,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3322,
+       "refit": {
+        "kp": 21.1328,
+        "dampratio": 0.0139,
+        "armature": 0.042,
+        "frictionloss": 0.1614,
+        "damping": 1.7505
+       }
+      },
+      {
+       "m": 0.5,
+       "train_err_deg": 0.2831,
+       "increase_deg": 0.0,
+       "se_deg": 0.0002,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3322,
+       "refit": {
+        "kp": 21.0837,
+        "dampratio": 0.0279,
+        "armature": 0.0418,
+        "frictionloss": 0.1605,
+        "damping": 1.7187
+       }
+      },
+      {
+       "m": 0.71,
+       "train_err_deg": 0.283,
+       "increase_deg": -0.0,
+       "se_deg": 0.0001,
+       "distinguishable": false,
+       "heldout_err_deg": 0.332,
+       "refit": {
+        "kp": 21.1349,
+        "dampratio": 0.0396,
+        "armature": 0.0426,
+        "frictionloss": 0.1609,
+        "damping": 1.698
+       }
+      },
+      {
+       "m": 0.84,
+       "train_err_deg": 0.283,
+       "increase_deg": -0.0,
+       "se_deg": 0.0001,
+       "distinguishable": false,
+       "heldout_err_deg": 0.332,
+       "refit": {
+        "kp": 21.1965,
+        "dampratio": 0.0469,
+        "armature": 0.0425,
+        "frictionloss": 0.1615,
+        "damping": 1.6864
+       }
+      },
+      {
+       "m": 1.0,
+       "train_err_deg": 0.283,
+       "increase_deg": 0.0,
+       "se_deg": 0.0,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3319,
+       "refit": {
+        "kp": 20.9416,
+        "dampratio": 0.0558,
+        "armature": 0.0423,
+        "frictionloss": 0.1604,
+        "damping": 1.6465
+       }
+      },
+      {
+       "m": 1.19,
+       "train_err_deg": 0.283,
+       "increase_deg": 0.0,
+       "se_deg": 0.0001,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3318,
+       "refit": {
+        "kp": 21.054,
+        "dampratio": 0.0664,
+        "armature": 0.0427,
+        "frictionloss": 0.1622,
+        "damping": 1.6332
+       }
+      },
+      {
+       "m": 1.41,
+       "train_err_deg": 0.2831,
+       "increase_deg": 0.0001,
+       "se_deg": 0.0002,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3317,
+       "refit": {
+        "kp": 21.3603,
+        "dampratio": 0.0787,
+        "armature": 0.0436,
+        "frictionloss": 0.1633,
+        "damping": 1.6264
+       }
+      },
+      {
+       "m": 2.0,
+       "train_err_deg": 0.2834,
+       "increase_deg": 0.0004,
+       "se_deg": 0.0005,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3314,
+       "refit": {
+        "kp": 21.8919,
+        "dampratio": 0.1116,
+        "armature": 0.0464,
+        "frictionloss": 0.1679,
+        "damping": 1.5968
+       }
+      },
+      {
+       "m": 4.0,
+       "train_err_deg": 0.2854,
+       "increase_deg": 0.0024,
+       "se_deg": 0.0009,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3325,
+       "refit": {
+        "kp": 22.2126,
+        "dampratio": 0.2232,
+        "armature": 0.0466,
+        "frictionloss": 0.185,
+        "damping": 1.33
+       }
+      },
+      {
+       "m": 8.0,
+       "train_err_deg": 0.2912,
+       "increase_deg": 0.0082,
+       "se_deg": 0.0016,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3366,
+       "refit": {
+        "kp": 23.7398,
+        "dampratio": 0.4464,
+        "armature": 0.0573,
+        "frictionloss": 0.1946,
+        "damping": 0.8173
+       }
+      }
+     ]
+    },
+    "armature": {
+     "optimum": 0.0423,
+     "slice_interval_x": [
+      1.0,
+      1.0
+     ],
+     "slice": [
+      {
+       "m": 0.125,
+       "train_err_deg": 0.3211,
+       "increase_deg": 0.0381,
+       "se_deg": 0.0027,
+       "distinguishable": true
+      },
+      {
+       "m": 0.25,
+       "train_err_deg": 0.3079,
+       "increase_deg": 0.0249,
+       "se_deg": 0.0021,
+       "distinguishable": true
+      },
+      {
+       "m": 0.5,
+       "train_err_deg": 0.2935,
+       "increase_deg": 0.0105,
+       "se_deg": 0.0012,
+       "distinguishable": true
+      },
+      {
+       "m": 0.71,
+       "train_err_deg": 0.2868,
+       "increase_deg": 0.0038,
+       "se_deg": 0.0006,
+       "distinguishable": true
+      },
+      {
+       "m": 0.84,
+       "train_err_deg": 0.2842,
+       "increase_deg": 0.0012,
+       "se_deg": 0.0003,
+       "distinguishable": true
+      },
+      {
+       "m": 1.0,
+       "train_err_deg": 0.283,
+       "increase_deg": 0.0,
+       "se_deg": 0.0,
+       "distinguishable": false
+      },
+      {
+       "m": 1.19,
+       "train_err_deg": 0.2846,
+       "increase_deg": 0.0016,
+       "se_deg": 0.0004,
+       "distinguishable": true
+      },
+      {
+       "m": 1.41,
+       "train_err_deg": 0.2908,
+       "increase_deg": 0.0078,
+       "se_deg": 0.0009,
+       "distinguishable": true
+      },
+      {
+       "m": 2.0,
+       "train_err_deg": 0.3203,
+       "increase_deg": 0.0373,
+       "se_deg": 0.0022,
+       "distinguishable": true
+      },
+      {
+       "m": 4.0,
+       "train_err_deg": 0.4607,
+       "increase_deg": 0.1777,
+       "se_deg": 0.0066,
+       "distinguishable": true
+      },
+      {
+       "m": 8.0,
+       "train_err_deg": 0.7439,
+       "increase_deg": 0.4609,
+       "se_deg": 0.0137,
+       "distinguishable": true
+      }
+     ],
+     "profile_interval_x": [
+      1.0,
+      1.19
+     ],
+     "profile": [
+      {
+       "m": 0.125,
+       "train_err_deg": 0.3185,
+       "increase_deg": 0.0355,
+       "se_deg": 0.0026,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3796,
+       "refit": {
+        "kp": 20.1247,
+        "dampratio": 0.0497,
+        "armature": 0.0053,
+        "frictionloss": 0.1413,
+        "damping": 1.6623
+       }
+      },
+      {
+       "m": 0.25,
+       "train_err_deg": 0.306,
+       "increase_deg": 0.023,
+       "se_deg": 0.002,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3648,
+       "refit": {
+        "kp": 19.8394,
+        "dampratio": 0.0485,
+        "armature": 0.0106,
+        "frictionloss": 0.1447,
+        "damping": 1.623
+       }
+      },
+      {
+       "m": 0.5,
+       "train_err_deg": 0.2924,
+       "increase_deg": 0.0094,
+       "se_deg": 0.0013,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3468,
+       "refit": {
+        "kp": 19.9082,
+        "dampratio": 0.0606,
+        "armature": 0.0212,
+        "frictionloss": 0.1508,
+        "damping": 1.5764
+       }
+      },
+      {
+       "m": 0.71,
+       "train_err_deg": 0.2863,
+       "increase_deg": 0.0033,
+       "se_deg": 0.0007,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3374,
+       "refit": {
+        "kp": 20.0564,
+        "dampratio": 0.0647,
+        "armature": 0.03,
+        "frictionloss": 0.1564,
+        "damping": 1.5634
+       }
+      },
+      {
+       "m": 0.84,
+       "train_err_deg": 0.284,
+       "increase_deg": 0.001,
+       "se_deg": 0.0004,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3343,
+       "refit": {
+        "kp": 20.48,
+        "dampratio": 0.0375,
+        "armature": 0.0355,
+        "frictionloss": 0.1555,
+        "damping": 1.656
+       }
+      },
+      {
+       "m": 1.0,
+       "train_err_deg": 0.283,
+       "increase_deg": 0.0,
+       "se_deg": 0.0,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3319,
+       "refit": {
+        "kp": 20.9416,
+        "dampratio": 0.0558,
+        "armature": 0.0423,
+        "frictionloss": 0.1604,
+        "damping": 1.6465
+       }
+      },
+      {
+       "m": 1.19,
+       "train_err_deg": 0.2838,
+       "increase_deg": 0.0008,
+       "se_deg": 0.0006,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3317,
+       "refit": {
+        "kp": 22.0628,
+        "dampratio": 0.0587,
+        "armature": 0.0503,
+        "frictionloss": 0.1695,
+        "damping": 1.7187
+       }
+      },
+      {
+       "m": 1.41,
+       "train_err_deg": 0.2873,
+       "increase_deg": 0.0043,
+       "se_deg": 0.0011,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3342,
+       "refit": {
+        "kp": 22.8591,
+        "dampratio": 0.068,
+        "armature": 0.0596,
+        "frictionloss": 0.1745,
+        "damping": 1.7477
+       }
+      },
+      {
+       "m": 2.0,
+       "train_err_deg": 0.299,
+       "increase_deg": 0.0159,
+       "se_deg": 0.0024,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3441,
+       "refit": {
+        "kp": 28.4486,
+        "dampratio": 0.2132,
+        "armature": 0.0846,
+        "frictionloss": 0.2109,
+        "damping": 1.6978
+       }
+      },
+      {
+       "m": 4.0,
+       "train_err_deg": 0.3405,
+       "increase_deg": 0.0575,
+       "se_deg": 0.004,
+       "distinguishable": true,
+       "heldout_err_deg": 0.382,
+       "refit": {
+        "kp": 48.567,
+        "dampratio": 0.467,
+        "armature": 0.1692,
+        "frictionloss": 0.3126,
+        "damping": 1.4453
+       }
+      },
+      {
+       "m": 8.0,
+       "train_err_deg": 0.3835,
+       "increase_deg": 0.1005,
+       "se_deg": 0.0041,
+       "distinguishable": true,
+       "heldout_err_deg": 0.4239,
+       "refit": {
+        "kp": 79.6514,
+        "dampratio": 0.6716,
+        "armature": 0.3384,
+        "frictionloss": 0.3977,
+        "damping": 0.0899
+       }
+      }
+     ]
+    },
+    "damping": {
+     "optimum": 1.6465,
+     "slice_interval_x": [
+      1.0,
+      1.0
+     ],
+     "slice": [
+      {
+       "m": 0.125,
+       "train_err_deg": 0.9202,
+       "increase_deg": 0.6372,
+       "se_deg": 0.0191,
+       "distinguishable": true
+      },
+      {
+       "m": 0.25,
+       "train_err_deg": 0.8103,
+       "increase_deg": 0.5273,
+       "se_deg": 0.0161,
+       "distinguishable": true
+      },
+      {
+       "m": 0.5,
+       "train_err_deg": 0.5939,
+       "increase_deg": 0.3109,
+       "se_deg": 0.0113,
+       "distinguishable": true
+      },
+      {
+       "m": 0.71,
+       "train_err_deg": 0.4215,
+       "increase_deg": 0.1385,
+       "se_deg": 0.0071,
+       "distinguishable": true
+      },
+      {
+       "m": 0.84,
+       "train_err_deg": 0.3357,
+       "increase_deg": 0.0526,
+       "se_deg": 0.0042,
+       "distinguishable": true
+      },
+      {
+       "m": 1.0,
+       "train_err_deg": 0.283,
+       "increase_deg": 0.0,
+       "se_deg": 0.0,
+       "distinguishable": false
+      },
+      {
+       "m": 1.19,
+       "train_err_deg": 0.344,
+       "increase_deg": 0.061,
+       "se_deg": 0.0016,
+       "distinguishable": true
+      },
+      {
+       "m": 1.41,
+       "train_err_deg": 0.4666,
+       "increase_deg": 0.1836,
+       "se_deg": 0.0072,
+       "distinguishable": true
+      },
+      {
+       "m": 2.0,
+       "train_err_deg": 0.9485,
+       "increase_deg": 0.6654,
+       "se_deg": 0.0361,
+       "distinguishable": true
+      },
+      {
+       "m": 4.0,
+       "train_err_deg": 3.5151,
+       "increase_deg": 3.232,
+       "se_deg": 0.1795,
+       "distinguishable": true
+      },
+      {
+       "m": 8.0,
+       "train_err_deg": 7.8384,
+       "increase_deg": 7.5554,
+       "se_deg": 0.2315,
+       "distinguishable": true
+      }
+     ],
+     "profile_interval_x": [
+      1.0,
+      1.0
+     ],
+     "profile": [
+      {
+       "m": 0.125,
+       "train_err_deg": 0.2996,
+       "increase_deg": 0.0166,
+       "se_deg": 0.0014,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3435,
+       "refit": {
+        "kp": 20.3207,
+        "dampratio": 0.652,
+        "armature": 0.0467,
+        "frictionloss": 0.1816,
+        "damping": 0.2058
+       }
+      },
+      {
+       "m": 0.25,
+       "train_err_deg": 0.2978,
+       "increase_deg": 0.0147,
+       "se_deg": 0.0013,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3426,
+       "refit": {
+        "kp": 18.9154,
+        "dampratio": 0.5515,
+        "armature": 0.0406,
+        "frictionloss": 0.175,
+        "damping": 0.4116
+       }
+      },
+      {
+       "m": 0.5,
+       "train_err_deg": 0.3415,
+       "increase_deg": 0.0585,
+       "se_deg": 0.0051,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3885,
+       "refit": {
+        "kp": 12.5131,
+        "dampratio": 0.1159,
+        "armature": 0.0217,
+        "frictionloss": 0.1262,
+        "damping": 0.8232
+       }
+      },
+      {
+       "m": 0.71,
+       "train_err_deg": 0.2857,
+       "increase_deg": 0.0027,
+       "se_deg": 0.0006,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3342,
+       "refit": {
+        "kp": 19.3859,
+        "dampratio": 0.2186,
+        "armature": 0.0381,
+        "frictionloss": 0.1599,
+        "damping": 1.169
+       }
+      },
+      {
+       "m": 0.84,
+       "train_err_deg": 0.2863,
+       "increase_deg": 0.0033,
+       "se_deg": 0.0011,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3354,
+       "refit": {
+        "kp": 18.4541,
+        "dampratio": 0.0774,
+        "armature": 0.0352,
+        "frictionloss": 0.1517,
+        "damping": 1.3831
+       }
+      },
+      {
+       "m": 1.0,
+       "train_err_deg": 0.283,
+       "increase_deg": 0.0,
+       "se_deg": 0.0,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3319,
+       "refit": {
+        "kp": 20.9416,
+        "dampratio": 0.0558,
+        "armature": 0.0423,
+        "frictionloss": 0.1604,
+        "damping": 1.6465
+       }
+      },
+      {
+       "m": 1.19,
+       "train_err_deg": 0.2872,
+       "increase_deg": 0.0042,
+       "se_deg": 0.0012,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3374,
+       "refit": {
+        "kp": 24.4036,
+        "dampratio": 0.0439,
+        "armature": 0.0472,
+        "frictionloss": 0.1775,
+        "damping": 1.9593
+       }
+      },
+      {
+       "m": 1.41,
+       "train_err_deg": 0.306,
+       "increase_deg": 0.023,
+       "se_deg": 0.0041,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3745,
+       "refit": {
+        "kp": 28.3085,
+        "dampratio": 0.0392,
+        "armature": 0.0583,
+        "frictionloss": 0.1889,
+        "damping": 2.3216
+       }
+      },
+      {
+       "m": 2.0,
+       "train_err_deg": 0.4528,
+       "increase_deg": 0.1697,
+       "se_deg": 0.0234,
+       "distinguishable": true,
+       "heldout_err_deg": 0.5761,
+       "refit": {
+        "kp": 37.0758,
+        "dampratio": 0.0191,
+        "armature": 0.0468,
+        "frictionloss": 0.1382,
+        "damping": 3.293
+       }
+      },
+      {
+       "m": 4.0,
+       "train_err_deg": 2.0034,
+       "increase_deg": 1.7204,
+       "se_deg": 0.1617,
+       "distinguishable": true,
+       "heldout_err_deg": 1.8657,
+       "refit": {
+        "kp": 88.2143,
+        "dampratio": 0.0,
+        "armature": 0.0,
+        "frictionloss": 0.0,
+        "damping": 6.586
+       }
+      },
+      {
+       "m": 8.0,
+       "train_err_deg": 6.2406,
+       "increase_deg": 5.9576,
+       "se_deg": 0.2422,
+       "distinguishable": true,
+       "heldout_err_deg": 5.9033,
+       "refit": {
+        "kp": 3281147.2085,
+        "dampratio": 0.0593,
+        "armature": 0.0002,
+        "frictionloss": 0.0,
+        "damping": 13.172
        }
       }
      ]
@@ -1758,143 +3357,143 @@
     ],
     "per_episode": [
      [
-      15.3915,
-      0.2773,
-      0.0333,
-      0.1306
+      18.9073,
+      0.0059,
+      0.0363,
+      0.1239
      ],
      [
-      18.6313,
-      0.377,
+      19.6005,
+      0.0212,
       0.0392,
-      0.1646
+      0.1498
      ],
      [
-      18.478,
-      0.3943,
-      0.0418,
-      0.1426
+      19.5125,
+      0.0465,
+      0.0404,
+      0.1325
      ],
      [
-      23.2622,
-      0.4588,
-      0.0543,
-      0.1791
+      22.5094,
+      0.1365,
+      0.0441,
+      0.157
      ],
      [
-      17.6915,
-      0.3435,
-      0.037,
-      0.1558
+      19.3695,
+      0.011,
+      0.0375,
+      0.1371
      ],
      [
-      22.131,
-      0.4489,
-      0.0474,
-      0.1706
+      21.7983,
+      0.1051,
+      0.0423,
+      0.1531
      ],
      [
-      17.0407,
-      0.3298,
-      0.0366,
-      0.14
+      19.0365,
+      0.0057,
+      0.0363,
+      0.129
      ],
      [
-      21.6959,
-      0.4257,
-      0.0516,
-      0.181
+      21.964,
+      0.0969,
+      0.0457,
+      0.1689
      ],
      [
-      17.4594,
-      0.3176,
-      0.0412,
-      0.1464
+      19.5301,
+      0.0062,
+      0.042,
+      0.1443
      ],
      [
-      18.0419,
-      0.3528,
-      0.0425,
-      0.1563
+      19.383,
+      0.0225,
+      0.0405,
+      0.1441
      ],
      [
-      22.4031,
-      0.4165,
-      0.0622,
-      0.198
+      22.6224,
+      0.1071,
+      0.0534,
+      0.1906
      ],
      [
-      23.4686,
-      0.4529,
-      0.0583,
-      0.1943
+      22.3218,
+      0.1244,
+      0.0501,
+      0.1657
      ],
      [
-      22.0765,
-      0.4007,
-      0.0487,
-      0.2335
+      23.1675,
+      0.107,
+      0.0486,
+      0.2177
      ],
      [
-      21.2663,
-      0.3905,
-      0.0552,
-      0.1804
+      21.6754,
+      0.0738,
+      0.0525,
+      0.1717
      ],
      [
-      26.2,
-      0.4954,
-      0.0678,
-      0.2083
-     ],
-     [
-      20.1287,
-      0.3856,
-      0.0468,
-      0.1649
-     ],
-     [
-      20.5079,
-      0.3883,
-      0.0495,
-      0.1829
-     ],
-     [
-      21.2065,
-      0.4198,
-      0.0495,
-      0.1774
-     ],
-     [
-      19.6575,
-      0.3873,
-      0.0399,
-      0.1814
-     ],
-     [
-      25.2752,
-      0.4906,
+      24.2964,
+      0.1619,
       0.0572,
-      0.229
+      0.1908
+     ],
+     [
+      20.8775,
+      0.0587,
+      0.0444,
+      0.1584
+     ],
+     [
+      21.3848,
+      0.073,
+      0.0468,
+      0.1672
+     ],
+     [
+      22.3039,
+      0.096,
+      0.0459,
+      0.1737
+     ],
+     [
+      21.008,
+      0.0661,
+      0.0382,
+      0.1687
+     ],
+     [
+      23.189,
+      0.115,
+      0.0431,
+      0.2052
      ]
     ],
     "median": {
-     "kp": 20.8572,
-     "dampratio": 0.3924,
-     "armature": 0.0481,
-     "frictionloss": 0.1782
+     "kp": 21.5301,
+     "dampratio": 0.0734,
+     "armature": 0.0436,
+     "frictionloss": 0.162
     },
     "p10": {
-     "kp": 17.4176,
-     "dampratio": 0.3285,
-     "armature": 0.0369,
-     "frictionloss": 0.1424
+     "kp": 19.3362,
+     "dampratio": 0.0061,
+     "armature": 0.0374,
+     "frictionloss": 0.1321
     },
     "p90": {
-     "kp": 23.6493,
-     "dampratio": 0.462,
-     "armature": 0.0587,
-     "frictionloss": 0.2104
+     "kp": 23.1697,
+     "dampratio": 0.1256,
+     "armature": 0.0526,
+     "frictionloss": 0.1922
     }
    },
    "fit_first_stop": {
@@ -1977,7 +3576,8 @@
       "damping": 1.5326
      }
     }
-   }
+   },
+   "spread_from_early_stop": false
   },
   "stacking, middle": {
    "fit": {
@@ -2100,7 +3700,30 @@
       "frictionloss": 0.1364,
       "damping": 0.5053
      }
-    }
+    },
+    "restart_again": [
+     {
+      "train_err_deg": 0.38,
+      "values": {
+       "kp": 14.7781,
+       "dampratio": 0.5087,
+       "armature": 0.0341,
+       "frictionloss": 0.1364,
+       "damping": 0.5053
+      }
+     },
+     {
+      "train_err_deg": 0.38,
+      "values": {
+       "kp": 14.7474,
+       "dampratio": 0.5006,
+       "armature": 0.0342,
+       "frictionloss": 0.1386,
+       "damping": 0.5123
+      },
+      "ok": true
+     }
+    ]
    },
    "fit_all_signs_plus": {
     "train_episodes": [
@@ -2154,11 +3777,11 @@
      false
     ],
     "fitted": {
-     "kp": 14.7118,
-     "dampratio": 0.465,
-     "armature": 0.0336,
+     "kp": 14.7006,
+     "dampratio": 0.4622,
+     "armature": 0.0337,
      "frictionloss": 0.1376,
-     "damping": 0.5763
+     "damping": 0.5793
     },
     "dynamics_from": null,
     "stage_nfev": [
@@ -2200,27 +3823,27 @@
     "convergence": {
      "restarts": [
       {
-       "nfev": 446,
+       "nfev": 76,
        "converged": true,
        "train_err_deg": 0.3799
       }
      ],
-     "train_err_deg_fit": 0.383,
-     "heldout_err_deg_fit": 0.352,
+     "train_err_deg_fit": 0.3799,
+     "heldout_err_deg_fit": 0.3522,
      "heldout_err_deg_converged": 0.3522,
      "fit": {
-      "kp": 15.3052,
-      "dampratio": 0.7533,
-      "armature": 0.0392,
-      "frictionloss": 0.1513,
-      "damping": 0.0299
-     },
-     "converged": {
       "kp": 14.7118,
       "dampratio": 0.465,
       "armature": 0.0336,
       "frictionloss": 0.1376,
       "damping": 0.5763
+     },
+     "converged": {
+      "kp": 14.7006,
+      "dampratio": 0.4622,
+      "armature": 0.0337,
+      "frictionloss": 0.1376,
+      "damping": 0.5793
      }
     }
    },
@@ -2738,6 +4361,777 @@
        }
       }
      ]
+    },
+    "dampratio": {
+     "optimum": 0.5087,
+     "slice_interval_x": [
+      1.0,
+      1.0
+     ],
+     "slice": [
+      {
+       "m": 0.125,
+       "train_err_deg": 0.7571,
+       "increase_deg": 0.3771,
+       "se_deg": 0.021,
+       "distinguishable": true
+      },
+      {
+       "m": 0.25,
+       "train_err_deg": 0.6865,
+       "increase_deg": 0.3065,
+       "se_deg": 0.0185,
+       "distinguishable": true
+      },
+      {
+       "m": 0.5,
+       "train_err_deg": 0.5477,
+       "increase_deg": 0.1676,
+       "se_deg": 0.0119,
+       "distinguishable": true
+      },
+      {
+       "m": 0.71,
+       "train_err_deg": 0.4478,
+       "increase_deg": 0.0678,
+       "se_deg": 0.0067,
+       "distinguishable": true
+      },
+      {
+       "m": 0.84,
+       "train_err_deg": 0.4026,
+       "increase_deg": 0.0225,
+       "se_deg": 0.0037,
+       "distinguishable": true
+      },
+      {
+       "m": 1.0,
+       "train_err_deg": 0.38,
+       "increase_deg": 0.0,
+       "se_deg": 0.0,
+       "distinguishable": false
+      },
+      {
+       "m": 1.19,
+       "train_err_deg": 0.4102,
+       "increase_deg": 0.0301,
+       "se_deg": 0.0028,
+       "distinguishable": true
+      },
+      {
+       "m": 1.41,
+       "train_err_deg": 0.4833,
+       "increase_deg": 0.1032,
+       "se_deg": 0.0051,
+       "distinguishable": true
+      },
+      {
+       "m": 2.0,
+       "train_err_deg": 0.7206,
+       "increase_deg": 0.3406,
+       "se_deg": 0.0151,
+       "distinguishable": true
+      },
+      {
+       "m": 4.0,
+       "train_err_deg": 1.5946,
+       "increase_deg": 1.2145,
+       "se_deg": 0.0481,
+       "distinguishable": true
+      },
+      {
+       "m": 8.0,
+       "train_err_deg": 3.2798,
+       "increase_deg": 2.8998,
+       "se_deg": 0.1079,
+       "distinguishable": true
+      }
+     ],
+     "profile_interval_x": [
+      0.5,
+      1.41
+     ],
+     "profile": [
+      {
+       "m": 0.125,
+       "train_err_deg": 0.3852,
+       "increase_deg": 0.0052,
+       "se_deg": 0.0012,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3574,
+       "refit": {
+        "kp": 14.5587,
+        "dampratio": 0.0636,
+        "armature": 0.0335,
+        "frictionloss": 0.1295,
+        "damping": 1.2469
+       }
+      },
+      {
+       "m": 0.25,
+       "train_err_deg": 0.3838,
+       "increase_deg": 0.0038,
+       "se_deg": 0.0013,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3569,
+       "refit": {
+        "kp": 14.3754,
+        "dampratio": 0.1272,
+        "armature": 0.0334,
+        "frictionloss": 0.1281,
+        "damping": 1.1281
+       }
+      },
+      {
+       "m": 0.5,
+       "train_err_deg": 0.3815,
+       "increase_deg": 0.0015,
+       "se_deg": 0.0012,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3544,
+       "refit": {
+        "kp": 14.3477,
+        "dampratio": 0.2544,
+        "armature": 0.0331,
+        "frictionloss": 0.1296,
+        "damping": 0.9107
+       }
+      },
+      {
+       "m": 0.71,
+       "train_err_deg": 0.3803,
+       "increase_deg": 0.0003,
+       "se_deg": 0.0007,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3535,
+       "refit": {
+        "kp": 14.5047,
+        "dampratio": 0.3612,
+        "armature": 0.0331,
+        "frictionloss": 0.1334,
+        "damping": 0.7449
+       }
+      },
+      {
+       "m": 0.84,
+       "train_err_deg": 0.38,
+       "increase_deg": -0.0001,
+       "se_deg": 0.0004,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3523,
+       "refit": {
+        "kp": 14.6213,
+        "dampratio": 0.4273,
+        "armature": 0.0336,
+        "frictionloss": 0.1359,
+        "damping": 0.6342
+       }
+      },
+      {
+       "m": 1.0,
+       "train_err_deg": 0.38,
+       "increase_deg": 0.0,
+       "se_deg": 0.0,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3516,
+       "refit": {
+        "kp": 14.7781,
+        "dampratio": 0.5087,
+        "armature": 0.0341,
+        "frictionloss": 0.1364,
+        "damping": 0.5053
+       }
+      },
+      {
+       "m": 1.19,
+       "train_err_deg": 0.3807,
+       "increase_deg": 0.0006,
+       "se_deg": 0.0004,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3517,
+       "refit": {
+        "kp": 14.9542,
+        "dampratio": 0.6054,
+        "armature": 0.0352,
+        "frictionloss": 0.1426,
+        "damping": 0.3323
+       }
+      },
+      {
+       "m": 1.41,
+       "train_err_deg": 0.3823,
+       "increase_deg": 0.0022,
+       "se_deg": 0.0013,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3516,
+       "refit": {
+        "kp": 15.3377,
+        "dampratio": 0.7173,
+        "armature": 0.0362,
+        "frictionloss": 0.1491,
+        "damping": 0.1373
+       }
+      },
+      {
+       "m": 2.0,
+       "train_err_deg": 0.4162,
+       "increase_deg": 0.0362,
+       "se_deg": 0.0067,
+       "distinguishable": true,
+       "heldout_err_deg": 0.379,
+       "refit": {
+        "kp": 17.2763,
+        "dampratio": 1.0174,
+        "armature": 0.0211,
+        "frictionloss": 0.1627,
+        "damping": 0.0779
+       }
+      },
+      {
+       "m": 4.0,
+       "train_err_deg": 0.6262,
+       "increase_deg": 0.2462,
+       "se_deg": 0.0197,
+       "distinguishable": true,
+       "heldout_err_deg": 0.5278,
+       "refit": {
+        "kp": 33.9314,
+        "dampratio": 2.0348,
+        "armature": 0.0086,
+        "frictionloss": 0.2243,
+        "damping": 0.3037
+       }
+      },
+      {
+       "m": 8.0,
+       "train_err_deg": 0.7005,
+       "increase_deg": 0.3205,
+       "se_deg": 0.0173,
+       "distinguishable": true,
+       "heldout_err_deg": 0.6508,
+       "refit": {
+        "kp": 194.2172,
+        "dampratio": 4.0696,
+        "armature": 0.0054,
+        "frictionloss": 0.0282,
+        "damping": 0.4818
+       }
+      }
+     ]
+    },
+    "armature": {
+     "optimum": 0.0341,
+     "slice_interval_x": [
+      1.0,
+      1.0
+     ],
+     "slice": [
+      {
+       "m": 0.125,
+       "train_err_deg": 0.5335,
+       "increase_deg": 0.1535,
+       "se_deg": 0.0104,
+       "distinguishable": true
+      },
+      {
+       "m": 0.25,
+       "train_err_deg": 0.4831,
+       "increase_deg": 0.103,
+       "se_deg": 0.0088,
+       "distinguishable": true
+      },
+      {
+       "m": 0.5,
+       "train_err_deg": 0.4239,
+       "increase_deg": 0.0438,
+       "se_deg": 0.0056,
+       "distinguishable": true
+      },
+      {
+       "m": 0.71,
+       "train_err_deg": 0.3948,
+       "increase_deg": 0.0148,
+       "se_deg": 0.0031,
+       "distinguishable": true
+      },
+      {
+       "m": 0.84,
+       "train_err_deg": 0.3844,
+       "increase_deg": 0.0044,
+       "se_deg": 0.0017,
+       "distinguishable": true
+      },
+      {
+       "m": 1.0,
+       "train_err_deg": 0.38,
+       "increase_deg": 0.0,
+       "se_deg": 0.0,
+       "distinguishable": false
+      },
+      {
+       "m": 1.19,
+       "train_err_deg": 0.3853,
+       "increase_deg": 0.0053,
+       "se_deg": 0.0016,
+       "distinguishable": true
+      },
+      {
+       "m": 1.41,
+       "train_err_deg": 0.4001,
+       "increase_deg": 0.02,
+       "se_deg": 0.0029,
+       "distinguishable": true
+      },
+      {
+       "m": 2.0,
+       "train_err_deg": 0.4626,
+       "increase_deg": 0.0826,
+       "se_deg": 0.0041,
+       "distinguishable": true
+      },
+      {
+       "m": 4.0,
+       "train_err_deg": 0.685,
+       "increase_deg": 0.3049,
+       "se_deg": 0.0108,
+       "distinguishable": true
+      },
+      {
+       "m": 8.0,
+       "train_err_deg": 1.0487,
+       "increase_deg": 0.6686,
+       "se_deg": 0.0238,
+       "distinguishable": true
+      }
+     ],
+     "profile_interval_x": [
+      0.84,
+      1.0
+     ],
+     "profile": [
+      {
+       "m": 0.125,
+       "train_err_deg": 0.4238,
+       "increase_deg": 0.0437,
+       "se_deg": 0.0036,
+       "distinguishable": true,
+       "heldout_err_deg": 0.393,
+       "refit": {
+        "kp": 14.0722,
+        "dampratio": 0.2469,
+        "armature": 0.0043,
+        "frictionloss": 0.1316,
+        "damping": 1.067
+       }
+      },
+      {
+       "m": 0.25,
+       "train_err_deg": 0.4055,
+       "increase_deg": 0.0255,
+       "se_deg": 0.0028,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3785,
+       "refit": {
+        "kp": 14.051,
+        "dampratio": 0.2944,
+        "armature": 0.0085,
+        "frictionloss": 0.132,
+        "damping": 0.9799
+       }
+      },
+      {
+       "m": 0.5,
+       "train_err_deg": 0.3894,
+       "increase_deg": 0.0094,
+       "se_deg": 0.0015,
+       "distinguishable": true,
+       "heldout_err_deg": 0.362,
+       "refit": {
+        "kp": 14.3238,
+        "dampratio": 0.3421,
+        "armature": 0.0171,
+        "frictionloss": 0.131,
+        "damping": 0.8694
+       }
+      },
+      {
+       "m": 0.71,
+       "train_err_deg": 0.3828,
+       "increase_deg": 0.0028,
+       "se_deg": 0.0008,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3562,
+       "refit": {
+        "kp": 14.3373,
+        "dampratio": 0.4114,
+        "armature": 0.0242,
+        "frictionloss": 0.1335,
+        "damping": 0.7135
+       }
+      },
+      {
+       "m": 0.84,
+       "train_err_deg": 0.3807,
+       "increase_deg": 0.0007,
+       "se_deg": 0.0004,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3534,
+       "refit": {
+        "kp": 14.5085,
+        "dampratio": 0.4323,
+        "armature": 0.0286,
+        "frictionloss": 0.1349,
+        "damping": 0.6555
+       }
+      },
+      {
+       "m": 1.0,
+       "train_err_deg": 0.38,
+       "increase_deg": 0.0,
+       "se_deg": 0.0,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3516,
+       "refit": {
+        "kp": 14.7781,
+        "dampratio": 0.5087,
+        "armature": 0.0341,
+        "frictionloss": 0.1364,
+        "damping": 0.5053
+       }
+      },
+      {
+       "m": 1.19,
+       "train_err_deg": 0.3812,
+       "increase_deg": 0.0011,
+       "se_deg": 0.0005,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3518,
+       "refit": {
+        "kp": 15.0934,
+        "dampratio": 0.4996,
+        "armature": 0.0406,
+        "frictionloss": 0.142,
+        "damping": 0.4829
+       }
+      },
+      {
+       "m": 1.41,
+       "train_err_deg": 0.3853,
+       "increase_deg": 0.0052,
+       "se_deg": 0.0013,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3541,
+       "refit": {
+        "kp": 15.6494,
+        "dampratio": 0.4752,
+        "armature": 0.0481,
+        "frictionloss": 0.1467,
+        "damping": 0.5137
+       }
+      },
+      {
+       "m": 2.0,
+       "train_err_deg": 0.4035,
+       "increase_deg": 0.0235,
+       "se_deg": 0.0044,
+       "distinguishable": true,
+       "heldout_err_deg": 0.363,
+       "refit": {
+        "kp": 17.792,
+        "dampratio": 0.5333,
+        "armature": 0.0682,
+        "frictionloss": 0.1625,
+        "damping": 0.3859
+       }
+      },
+      {
+       "m": 4.0,
+       "train_err_deg": 0.4735,
+       "increase_deg": 0.0935,
+       "se_deg": 0.0108,
+       "distinguishable": true,
+       "heldout_err_deg": 0.4023,
+       "refit": {
+        "kp": 25.3612,
+        "dampratio": 0.6066,
+        "armature": 0.1364,
+        "frictionloss": 0.2192,
+        "damping": 0.0702
+       }
+      },
+      {
+       "m": 8.0,
+       "train_err_deg": 0.5677,
+       "increase_deg": 0.1877,
+       "se_deg": 0.0165,
+       "distinguishable": true,
+       "heldout_err_deg": 0.4617,
+       "refit": {
+        "kp": 35.939,
+        "dampratio": 0.5056,
+        "armature": 0.2728,
+        "frictionloss": 0.2678,
+        "damping": 0.2414
+       }
+      }
+     ]
+    },
+    "damping": {
+     "optimum": 0.5053,
+     "slice_interval_x": [
+      1.0,
+      1.0
+     ],
+     "slice": [
+      {
+       "m": 0.125,
+       "train_err_deg": 0.5578,
+       "increase_deg": 0.1778,
+       "se_deg": 0.0118,
+       "distinguishable": true
+      },
+      {
+       "m": 0.25,
+       "train_err_deg": 0.5196,
+       "increase_deg": 0.1396,
+       "se_deg": 0.0099,
+       "distinguishable": true
+      },
+      {
+       "m": 0.5,
+       "train_err_deg": 0.4513,
+       "increase_deg": 0.0712,
+       "se_deg": 0.0067,
+       "distinguishable": true
+      },
+      {
+       "m": 0.71,
+       "train_err_deg": 0.4067,
+       "increase_deg": 0.0267,
+       "se_deg": 0.0039,
+       "distinguishable": true
+      },
+      {
+       "m": 0.84,
+       "train_err_deg": 0.3889,
+       "increase_deg": 0.0089,
+       "se_deg": 0.0022,
+       "distinguishable": true
+      },
+      {
+       "m": 1.0,
+       "train_err_deg": 0.38,
+       "increase_deg": 0.0,
+       "se_deg": 0.0,
+       "distinguishable": false
+      },
+      {
+       "m": 1.19,
+       "train_err_deg": 0.3923,
+       "increase_deg": 0.0123,
+       "se_deg": 0.002,
+       "distinguishable": true
+      },
+      {
+       "m": 1.41,
+       "train_err_deg": 0.4248,
+       "increase_deg": 0.0447,
+       "se_deg": 0.0033,
+       "distinguishable": true
+      },
+      {
+       "m": 2.0,
+       "train_err_deg": 0.5522,
+       "increase_deg": 0.1721,
+       "se_deg": 0.008,
+       "distinguishable": true
+      },
+      {
+       "m": 4.0,
+       "train_err_deg": 1.0597,
+       "increase_deg": 0.6797,
+       "se_deg": 0.0312,
+       "distinguishable": true
+      },
+      {
+       "m": 8.0,
+       "train_err_deg": 2.5781,
+       "increase_deg": 2.198,
+       "se_deg": 0.1519,
+       "distinguishable": true
+      }
+     ],
+     "profile_interval_x": [
+      0.71,
+      1.41
+     ],
+     "profile": [
+      {
+       "m": 0.125,
+       "train_err_deg": 0.3827,
+       "increase_deg": 0.0026,
+       "se_deg": 0.001,
+       "distinguishable": true,
+       "heldout_err_deg": 0.352,
+       "refit": {
+        "kp": 15.2445,
+        "dampratio": 0.739,
+        "armature": 0.0385,
+        "frictionloss": 0.1504,
+        "damping": 0.0632
+       }
+      },
+      {
+       "m": 0.25,
+       "train_err_deg": 0.3824,
+       "increase_deg": 0.0023,
+       "se_deg": 0.0007,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3523,
+       "refit": {
+        "kp": 14.8094,
+        "dampratio": 0.7058,
+        "armature": 0.0364,
+        "frictionloss": 0.1457,
+        "damping": 0.1263
+       }
+      },
+      {
+       "m": 0.5,
+       "train_err_deg": 0.3811,
+       "increase_deg": 0.0011,
+       "se_deg": 0.0006,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3518,
+       "refit": {
+        "kp": 14.9969,
+        "dampratio": 0.6396,
+        "armature": 0.0368,
+        "frictionloss": 0.1455,
+        "damping": 0.2526
+       }
+      },
+      {
+       "m": 0.71,
+       "train_err_deg": 0.3805,
+       "increase_deg": 0.0005,
+       "se_deg": 0.0003,
+       "distinguishable": false,
+       "heldout_err_deg": 0.352,
+       "refit": {
+        "kp": 14.7672,
+        "dampratio": 0.5861,
+        "armature": 0.0349,
+        "frictionloss": 0.1405,
+        "damping": 0.3588
+       }
+      },
+      {
+       "m": 0.84,
+       "train_err_deg": 0.3802,
+       "increase_deg": 0.0002,
+       "se_deg": 0.0003,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3515,
+       "refit": {
+        "kp": 14.8437,
+        "dampratio": 0.5487,
+        "armature": 0.0351,
+        "frictionloss": 0.1407,
+        "damping": 0.4245
+       }
+      },
+      {
+       "m": 1.0,
+       "train_err_deg": 0.38,
+       "increase_deg": 0.0,
+       "se_deg": 0.0,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3516,
+       "refit": {
+        "kp": 14.7781,
+        "dampratio": 0.5087,
+        "armature": 0.0341,
+        "frictionloss": 0.1364,
+        "damping": 0.5053
+       }
+      },
+      {
+       "m": 1.19,
+       "train_err_deg": 0.3799,
+       "increase_deg": -0.0001,
+       "se_deg": 0.0003,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3524,
+       "refit": {
+        "kp": 14.6793,
+        "dampratio": 0.4499,
+        "armature": 0.0335,
+        "frictionloss": 0.1369,
+        "damping": 0.6013
+       }
+      },
+      {
+       "m": 1.41,
+       "train_err_deg": 0.3802,
+       "increase_deg": 0.0002,
+       "se_deg": 0.0005,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3538,
+       "refit": {
+        "kp": 14.5468,
+        "dampratio": 0.3883,
+        "armature": 0.0322,
+        "frictionloss": 0.1336,
+        "damping": 0.7125
+       }
+      },
+      {
+       "m": 2.0,
+       "train_err_deg": 0.3823,
+       "increase_deg": 0.0022,
+       "se_deg": 0.0006,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3546,
+       "refit": {
+        "kp": 14.7676,
+        "dampratio": 0.2171,
+        "armature": 0.0328,
+        "frictionloss": 0.1319,
+        "damping": 1.0106
+       }
+      },
+      {
+       "m": 4.0,
+       "train_err_deg": 0.443,
+       "increase_deg": 0.0629,
+       "se_deg": 0.0165,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3691,
+       "refit": {
+        "kp": 22.451,
+        "dampratio": 0.0432,
+        "armature": 0.0631,
+        "frictionloss": 0.1596,
+        "damping": 2.0212
+       }
+      },
+      {
+       "m": 8.0,
+       "train_err_deg": 1.2511,
+       "increase_deg": 0.8711,
+       "se_deg": 0.1307,
+       "distinguishable": true,
+       "heldout_err_deg": 0.6125,
+       "refit": {
+        "kp": 41.4086,
+        "dampratio": 0.0,
+        "armature": 0.0001,
+        "frictionloss": 0.0,
+        "damping": 4.0424
+       }
+      }
+     ]
     }
    },
    "spread": {
@@ -3043,7 +5437,30 @@
       "frictionloss": 0.1232,
       "damping": 0.57
      }
-    }
+    },
+    "restart_again": [
+     {
+      "train_err_deg": 0.3966,
+      "values": {
+       "kp": 13.387,
+       "dampratio": 0.4417,
+       "armature": 0.0315,
+       "frictionloss": 0.1232,
+       "damping": 0.57
+      }
+     },
+     {
+      "train_err_deg": 0.3966,
+      "values": {
+       "kp": 13.387,
+       "dampratio": 0.4417,
+       "armature": 0.0315,
+       "frictionloss": 0.1232,
+       "damping": 0.57
+      },
+      "ok": true
+     }
+    ]
    },
    "fit_all_signs_plus": {
     "train_episodes": [
@@ -3097,11 +5514,11 @@
      false
     ],
     "fitted": {
-     "kp": 13.3995,
-     "dampratio": 0.4387,
-     "armature": 0.0315,
-     "frictionloss": 0.1235,
-     "damping": 0.5754
+     "kp": 13.3647,
+     "dampratio": 0.4366,
+     "armature": 0.0317,
+     "frictionloss": 0.123,
+     "damping": 0.5755
     },
     "dynamics_from": null,
     "stage_nfev": [
@@ -3143,27 +5560,27 @@
     "convergence": {
      "restarts": [
       {
-       "nfev": 303,
+       "nfev": 68,
        "converged": true,
        "train_err_deg": 0.3967
       }
      ],
-     "train_err_deg_fit": 0.3997,
-     "heldout_err_deg_fit": 0.3838,
-     "heldout_err_deg_converged": 0.3809,
+     "train_err_deg_fit": 0.3967,
+     "heldout_err_deg_fit": 0.3809,
+     "heldout_err_deg_converged": 0.381,
      "fit": {
-      "kp": 13.4759,
-      "dampratio": 0.7186,
-      "armature": 0.034,
-      "frictionloss": 0.1338,
-      "damping": 0.1033
-     },
-     "converged": {
       "kp": 13.3995,
       "dampratio": 0.4387,
       "armature": 0.0315,
       "frictionloss": 0.1235,
       "damping": 0.5754
+     },
+     "converged": {
+      "kp": 13.3647,
+      "dampratio": 0.4366,
+      "armature": 0.0317,
+      "frictionloss": 0.123,
+      "damping": 0.5755
      }
     }
    },
@@ -3678,6 +6095,777 @@
         "armature": 0.0063,
         "frictionloss": 0.9856,
         "damping": 1.2467
+       }
+      }
+     ]
+    },
+    "dampratio": {
+     "optimum": 0.4417,
+     "slice_interval_x": [
+      1.0,
+      1.0
+     ],
+     "slice": [
+      {
+       "m": 0.125,
+       "train_err_deg": 0.6833,
+       "increase_deg": 0.2867,
+       "se_deg": 0.0181,
+       "distinguishable": true
+      },
+      {
+       "m": 0.25,
+       "train_err_deg": 0.6228,
+       "increase_deg": 0.2262,
+       "se_deg": 0.0155,
+       "distinguishable": true
+      },
+      {
+       "m": 0.5,
+       "train_err_deg": 0.5114,
+       "increase_deg": 0.1148,
+       "se_deg": 0.0102,
+       "distinguishable": true
+      },
+      {
+       "m": 0.71,
+       "train_err_deg": 0.4368,
+       "increase_deg": 0.0401,
+       "se_deg": 0.0056,
+       "distinguishable": true
+      },
+      {
+       "m": 0.84,
+       "train_err_deg": 0.4094,
+       "increase_deg": 0.0128,
+       "se_deg": 0.0029,
+       "distinguishable": true
+      },
+      {
+       "m": 1.0,
+       "train_err_deg": 0.3966,
+       "increase_deg": 0.0,
+       "se_deg": 0.0,
+       "distinguishable": false
+      },
+      {
+       "m": 1.19,
+       "train_err_deg": 0.4236,
+       "increase_deg": 0.027,
+       "se_deg": 0.0026,
+       "distinguishable": true
+      },
+      {
+       "m": 1.41,
+       "train_err_deg": 0.4912,
+       "increase_deg": 0.0946,
+       "se_deg": 0.0048,
+       "distinguishable": true
+      },
+      {
+       "m": 2.0,
+       "train_err_deg": 0.6991,
+       "increase_deg": 0.3025,
+       "se_deg": 0.0137,
+       "distinguishable": true
+      },
+      {
+       "m": 4.0,
+       "train_err_deg": 1.4687,
+       "increase_deg": 1.072,
+       "se_deg": 0.0436,
+       "distinguishable": true
+      },
+      {
+       "m": 8.0,
+       "train_err_deg": 2.9777,
+       "increase_deg": 2.5811,
+       "se_deg": 0.0994,
+       "distinguishable": true
+      }
+     ],
+     "profile_interval_x": [
+      0.71,
+      1.19
+     ],
+     "profile": [
+      {
+       "m": 0.125,
+       "train_err_deg": 0.4006,
+       "increase_deg": 0.0039,
+       "se_deg": 0.0011,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3809,
+       "refit": {
+        "kp": 13.5592,
+        "dampratio": 0.0552,
+        "armature": 0.0309,
+        "frictionloss": 0.1199,
+        "damping": 1.168
+       }
+      },
+      {
+       "m": 0.25,
+       "train_err_deg": 0.3997,
+       "increase_deg": 0.003,
+       "se_deg": 0.0009,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3805,
+       "refit": {
+        "kp": 13.5198,
+        "dampratio": 0.1104,
+        "armature": 0.0314,
+        "frictionloss": 0.1197,
+        "damping": 1.082
+       }
+      },
+      {
+       "m": 0.5,
+       "train_err_deg": 0.3982,
+       "increase_deg": 0.0015,
+       "se_deg": 0.0006,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3809,
+       "refit": {
+        "kp": 13.385,
+        "dampratio": 0.2208,
+        "armature": 0.0314,
+        "frictionloss": 0.1202,
+        "damping": 0.9066
+       }
+      },
+      {
+       "m": 0.71,
+       "train_err_deg": 0.3972,
+       "increase_deg": 0.0005,
+       "se_deg": 0.0004,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3807,
+       "refit": {
+        "kp": 13.3551,
+        "dampratio": 0.3136,
+        "armature": 0.0308,
+        "frictionloss": 0.1204,
+        "damping": 0.7683
+       }
+      },
+      {
+       "m": 0.84,
+       "train_err_deg": 0.3968,
+       "increase_deg": 0.0002,
+       "se_deg": 0.0002,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3804,
+       "refit": {
+        "kp": 13.4258,
+        "dampratio": 0.371,
+        "armature": 0.0315,
+        "frictionloss": 0.1226,
+        "damping": 0.68
+       }
+      },
+      {
+       "m": 1.0,
+       "train_err_deg": 0.3966,
+       "increase_deg": 0.0,
+       "se_deg": 0.0,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3808,
+       "refit": {
+        "kp": 13.387,
+        "dampratio": 0.4417,
+        "armature": 0.0315,
+        "frictionloss": 0.1232,
+        "damping": 0.57
+       }
+      },
+      {
+       "m": 1.19,
+       "train_err_deg": 0.3969,
+       "increase_deg": 0.0003,
+       "se_deg": 0.0002,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3804,
+       "refit": {
+        "kp": 13.4099,
+        "dampratio": 0.5256,
+        "armature": 0.0319,
+        "frictionloss": 0.1239,
+        "damping": 0.436
+       }
+      },
+      {
+       "m": 1.41,
+       "train_err_deg": 0.3978,
+       "increase_deg": 0.0012,
+       "se_deg": 0.0006,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3811,
+       "refit": {
+        "kp": 13.4959,
+        "dampratio": 0.6228,
+        "armature": 0.0326,
+        "frictionloss": 0.127,
+        "damping": 0.2804
+       }
+      },
+      {
+       "m": 2.0,
+       "train_err_deg": 0.4115,
+       "increase_deg": 0.0148,
+       "se_deg": 0.0034,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3929,
+       "refit": {
+        "kp": 14.367,
+        "dampratio": 0.8834,
+        "armature": 0.0251,
+        "frictionloss": 0.1418,
+        "damping": 0.0472
+       }
+      },
+      {
+       "m": 4.0,
+       "train_err_deg": 0.5808,
+       "increase_deg": 0.1841,
+       "se_deg": 0.0156,
+       "distinguishable": true,
+       "heldout_err_deg": 0.5084,
+       "refit": {
+        "kp": 21.3296,
+        "dampratio": 1.7668,
+        "armature": 0.0094,
+        "frictionloss": 0.1607,
+        "damping": 0.0068
+       }
+      },
+      {
+       "m": 8.0,
+       "train_err_deg": 0.7039,
+       "increase_deg": 0.3073,
+       "se_deg": 0.0108,
+       "distinguishable": true,
+       "heldout_err_deg": 0.7014,
+       "refit": {
+        "kp": 141.4256,
+        "dampratio": 3.5336,
+        "armature": 0.0031,
+        "frictionloss": 0.2108,
+        "damping": 0.329
+       }
+      }
+     ]
+    },
+    "armature": {
+     "optimum": 0.0315,
+     "slice_interval_x": [
+      1.0,
+      1.0
+     ],
+     "slice": [
+      {
+       "m": 0.125,
+       "train_err_deg": 0.5135,
+       "increase_deg": 0.1169,
+       "se_deg": 0.0093,
+       "distinguishable": true
+      },
+      {
+       "m": 0.25,
+       "train_err_deg": 0.4724,
+       "increase_deg": 0.0757,
+       "se_deg": 0.0079,
+       "distinguishable": true
+      },
+      {
+       "m": 0.5,
+       "train_err_deg": 0.4268,
+       "increase_deg": 0.0302,
+       "se_deg": 0.0049,
+       "distinguishable": true
+      },
+      {
+       "m": 0.71,
+       "train_err_deg": 0.4063,
+       "increase_deg": 0.0097,
+       "se_deg": 0.0026,
+       "distinguishable": true
+      },
+      {
+       "m": 0.84,
+       "train_err_deg": 0.3994,
+       "increase_deg": 0.0028,
+       "se_deg": 0.0013,
+       "distinguishable": true
+      },
+      {
+       "m": 1.0,
+       "train_err_deg": 0.3966,
+       "increase_deg": 0.0,
+       "se_deg": 0.0,
+       "distinguishable": false
+      },
+      {
+       "m": 1.19,
+       "train_err_deg": 0.4003,
+       "increase_deg": 0.0037,
+       "se_deg": 0.0014,
+       "distinguishable": true
+      },
+      {
+       "m": 1.41,
+       "train_err_deg": 0.4137,
+       "increase_deg": 0.0171,
+       "se_deg": 0.0027,
+       "distinguishable": true
+      },
+      {
+       "m": 2.0,
+       "train_err_deg": 0.4738,
+       "increase_deg": 0.0771,
+       "se_deg": 0.0038,
+       "distinguishable": true
+      },
+      {
+       "m": 4.0,
+       "train_err_deg": 0.6771,
+       "increase_deg": 0.2805,
+       "se_deg": 0.0099,
+       "distinguishable": true
+      },
+      {
+       "m": 8.0,
+       "train_err_deg": 1.005,
+       "increase_deg": 0.6084,
+       "se_deg": 0.0216,
+       "distinguishable": true
+      }
+     ],
+     "profile_interval_x": [
+      1.0,
+      1.0
+     ],
+     "profile": [
+      {
+       "m": 0.125,
+       "train_err_deg": 0.4389,
+       "increase_deg": 0.0423,
+       "se_deg": 0.0042,
+       "distinguishable": true,
+       "heldout_err_deg": 0.4174,
+       "refit": {
+        "kp": 12.9603,
+        "dampratio": 0.2251,
+        "armature": 0.0039,
+        "frictionloss": 0.1121,
+        "damping": 1.0144
+       }
+      },
+      {
+       "m": 0.25,
+       "train_err_deg": 0.4212,
+       "increase_deg": 0.0245,
+       "se_deg": 0.0033,
+       "distinguishable": true,
+       "heldout_err_deg": 0.4045,
+       "refit": {
+        "kp": 12.9814,
+        "dampratio": 0.2726,
+        "armature": 0.0079,
+        "frictionloss": 0.1168,
+        "damping": 0.9377
+       }
+      },
+      {
+       "m": 0.5,
+       "train_err_deg": 0.4058,
+       "increase_deg": 0.0091,
+       "se_deg": 0.0017,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3919,
+       "refit": {
+        "kp": 12.9703,
+        "dampratio": 0.3179,
+        "armature": 0.0158,
+        "frictionloss": 0.1177,
+        "damping": 0.83
+       }
+      },
+      {
+       "m": 0.71,
+       "train_err_deg": 0.3995,
+       "increase_deg": 0.0029,
+       "se_deg": 0.0009,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3851,
+       "refit": {
+        "kp": 13.1011,
+        "dampratio": 0.3804,
+        "armature": 0.0224,
+        "frictionloss": 0.1199,
+        "damping": 0.7075
+       }
+      },
+      {
+       "m": 0.84,
+       "train_err_deg": 0.3975,
+       "increase_deg": 0.0008,
+       "se_deg": 0.0004,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3831,
+       "refit": {
+        "kp": 13.1782,
+        "dampratio": 0.4329,
+        "armature": 0.0265,
+        "frictionloss": 0.121,
+        "damping": 0.6105
+       }
+      },
+      {
+       "m": 1.0,
+       "train_err_deg": 0.3966,
+       "increase_deg": 0.0,
+       "se_deg": 0.0,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3808,
+       "refit": {
+        "kp": 13.387,
+        "dampratio": 0.4417,
+        "armature": 0.0315,
+        "frictionloss": 0.1232,
+        "damping": 0.57
+       }
+      },
+      {
+       "m": 1.19,
+       "train_err_deg": 0.3979,
+       "increase_deg": 0.0012,
+       "se_deg": 0.0005,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3799,
+       "refit": {
+        "kp": 13.6722,
+        "dampratio": 0.444,
+        "armature": 0.0375,
+        "frictionloss": 0.1255,
+        "damping": 0.5416
+       }
+      },
+      {
+       "m": 1.41,
+       "train_err_deg": 0.4018,
+       "increase_deg": 0.0052,
+       "se_deg": 0.0014,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3804,
+       "refit": {
+        "kp": 14.17,
+        "dampratio": 0.4871,
+        "armature": 0.0444,
+        "frictionloss": 0.1308,
+        "damping": 0.4469
+       }
+      },
+      {
+       "m": 2.0,
+       "train_err_deg": 0.4211,
+       "increase_deg": 0.0244,
+       "se_deg": 0.0044,
+       "distinguishable": true,
+       "heldout_err_deg": 0.388,
+       "refit": {
+        "kp": 16.0668,
+        "dampratio": 0.4629,
+        "armature": 0.063,
+        "frictionloss": 0.1453,
+        "damping": 0.4965
+       }
+      },
+      {
+       "m": 4.0,
+       "train_err_deg": 0.4869,
+       "increase_deg": 0.0903,
+       "se_deg": 0.01,
+       "distinguishable": true,
+       "heldout_err_deg": 0.4193,
+       "refit": {
+        "kp": 21.4869,
+        "dampratio": 0.4841,
+        "armature": 0.126,
+        "frictionloss": 0.19,
+        "damping": 0.3534
+       }
+      },
+      {
+       "m": 8.0,
+       "train_err_deg": 0.5755,
+       "increase_deg": 0.1788,
+       "se_deg": 0.0155,
+       "distinguishable": true,
+       "heldout_err_deg": 0.4725,
+       "refit": {
+        "kp": 33.1651,
+        "dampratio": 0.5073,
+        "armature": 0.252,
+        "frictionloss": 0.2524,
+        "damping": 0.2002
+       }
+      }
+     ]
+    },
+    "damping": {
+     "optimum": 0.57,
+     "slice_interval_x": [
+      1.0,
+      1.0
+     ],
+     "slice": [
+      {
+       "m": 0.125,
+       "train_err_deg": 0.6169,
+       "increase_deg": 0.2202,
+       "se_deg": 0.0148,
+       "distinguishable": true
+      },
+      {
+       "m": 0.25,
+       "train_err_deg": 0.5679,
+       "increase_deg": 0.1712,
+       "se_deg": 0.0124,
+       "distinguishable": true
+      },
+      {
+       "m": 0.5,
+       "train_err_deg": 0.4799,
+       "increase_deg": 0.0833,
+       "se_deg": 0.0079,
+       "distinguishable": true
+      },
+      {
+       "m": 0.71,
+       "train_err_deg": 0.427,
+       "increase_deg": 0.0303,
+       "se_deg": 0.0044,
+       "distinguishable": true
+      },
+      {
+       "m": 0.84,
+       "train_err_deg": 0.4065,
+       "increase_deg": 0.0099,
+       "se_deg": 0.0024,
+       "distinguishable": true
+      },
+      {
+       "m": 1.0,
+       "train_err_deg": 0.3966,
+       "increase_deg": 0.0,
+       "se_deg": 0.0,
+       "distinguishable": false
+      },
+      {
+       "m": 1.19,
+       "train_err_deg": 0.4152,
+       "increase_deg": 0.0186,
+       "se_deg": 0.0023,
+       "distinguishable": true
+      },
+      {
+       "m": 1.41,
+       "train_err_deg": 0.4685,
+       "increase_deg": 0.0718,
+       "se_deg": 0.004,
+       "distinguishable": true
+      },
+      {
+       "m": 2.0,
+       "train_err_deg": 0.6364,
+       "increase_deg": 0.2397,
+       "se_deg": 0.0109,
+       "distinguishable": true
+      },
+      {
+       "m": 4.0,
+       "train_err_deg": 1.2791,
+       "increase_deg": 0.8824,
+       "se_deg": 0.041,
+       "distinguishable": true
+      },
+      {
+       "m": 8.0,
+       "train_err_deg": 3.1985,
+       "increase_deg": 2.8018,
+       "se_deg": 0.1889,
+       "distinguishable": true
+      }
+     ],
+     "profile_interval_x": [
+      0.71,
+      1.41
+     ],
+     "profile": [
+      {
+       "m": 0.125,
+       "train_err_deg": 0.3998,
+       "increase_deg": 0.0032,
+       "se_deg": 0.001,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3814,
+       "refit": {
+        "kp": 13.6686,
+        "dampratio": 0.7326,
+        "armature": 0.0356,
+        "frictionloss": 0.1318,
+        "damping": 0.0713
+       }
+      },
+      {
+       "m": 0.25,
+       "train_err_deg": 0.3991,
+       "increase_deg": 0.0024,
+       "se_deg": 0.0009,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3816,
+       "refit": {
+        "kp": 13.6747,
+        "dampratio": 0.6933,
+        "armature": 0.0353,
+        "frictionloss": 0.1322,
+        "damping": 0.1425
+       }
+      },
+      {
+       "m": 0.5,
+       "train_err_deg": 0.3977,
+       "increase_deg": 0.0011,
+       "se_deg": 0.0005,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3808,
+       "refit": {
+        "kp": 13.426,
+        "dampratio": 0.6096,
+        "armature": 0.0335,
+        "frictionloss": 0.1266,
+        "damping": 0.285
+       }
+      },
+      {
+       "m": 0.71,
+       "train_err_deg": 0.397,
+       "increase_deg": 0.0004,
+       "se_deg": 0.0003,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3811,
+       "refit": {
+        "kp": 13.403,
+        "dampratio": 0.5442,
+        "armature": 0.0324,
+        "frictionloss": 0.1247,
+        "damping": 0.4047
+       }
+      },
+      {
+       "m": 0.84,
+       "train_err_deg": 0.3968,
+       "increase_deg": 0.0001,
+       "se_deg": 0.0002,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3806,
+       "refit": {
+        "kp": 13.4002,
+        "dampratio": 0.4978,
+        "armature": 0.0319,
+        "frictionloss": 0.1241,
+        "damping": 0.4788
+       }
+      },
+      {
+       "m": 1.0,
+       "train_err_deg": 0.3966,
+       "increase_deg": 0.0,
+       "se_deg": 0.0,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3808,
+       "refit": {
+        "kp": 13.387,
+        "dampratio": 0.4417,
+        "armature": 0.0315,
+        "frictionloss": 0.1232,
+        "damping": 0.57
+       }
+      },
+      {
+       "m": 1.19,
+       "train_err_deg": 0.3969,
+       "increase_deg": 0.0002,
+       "se_deg": 0.0003,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3814,
+       "refit": {
+        "kp": 13.3198,
+        "dampratio": 0.3683,
+        "armature": 0.0314,
+        "frictionloss": 0.1226,
+        "damping": 0.6783
+       }
+      },
+      {
+       "m": 1.41,
+       "train_err_deg": 0.3974,
+       "increase_deg": 0.0007,
+       "se_deg": 0.0005,
+       "distinguishable": false,
+       "heldout_err_deg": 0.3804,
+       "refit": {
+        "kp": 13.4937,
+        "dampratio": 0.2971,
+        "armature": 0.031,
+        "frictionloss": 0.121,
+        "damping": 0.8037
+       }
+      },
+      {
+       "m": 2.0,
+       "train_err_deg": 0.4005,
+       "increase_deg": 0.0038,
+       "se_deg": 0.0015,
+       "distinguishable": true,
+       "heldout_err_deg": 0.3805,
+       "refit": {
+        "kp": 14.0673,
+        "dampratio": 0.1075,
+        "armature": 0.0334,
+        "frictionloss": 0.1235,
+        "damping": 1.14
+       }
+      },
+      {
+       "m": 4.0,
+       "train_err_deg": 0.5124,
+       "increase_deg": 0.1158,
+       "se_deg": 0.0238,
+       "distinguishable": true,
+       "heldout_err_deg": 0.413,
+       "refit": {
+        "kp": 26.5218,
+        "dampratio": 0.0597,
+        "armature": 0.0419,
+        "frictionloss": 0.2089,
+        "damping": 2.28
+       }
+      },
+      {
+       "m": 8.0,
+       "train_err_deg": 1.6213,
+       "increase_deg": 1.2246,
+       "se_deg": 0.1673,
+       "distinguishable": true,
+       "heldout_err_deg": 0.733,
+       "refit": {
+        "kp": 51.0528,
+        "dampratio": 0.2025,
+        "armature": 0.0335,
+        "frictionloss": 0.0025,
+        "damping": 4.56
        }
       }
      ]

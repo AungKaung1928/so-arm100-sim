@@ -389,7 +389,7 @@ the wrong cube. Without them `middle` is closer in both datasets, by 2.5–5.5 a
 the likely set, not a proven one.
 
 **Joint directions.** Rotation and Wrist_Roll turn the other way than assumed here before (-1, not +1). This passed its
-rule with both sets. It moves kp by 2.5 † in one of the four fits (pick-place, `rest`) and by at most 0.5 in the others.
+rule with both sets. It moves kp by at most 0.4 in the four fits.
 
 **The servo with these offsets** (`runs/zero_offsets_fit.json`; fitted on episodes 0–9 until converged, held-out error on
 the last 10 episodes, single refits on episodes 10–29):
@@ -397,18 +397,19 @@ the last 10 episodes, single refits on episodes 10–29):
 | dataset, offsets | kp | frictionloss | held-out error (deg) | single episodes, kp p10–p90 | kp at 0.5× (deg) | kp at 2× (deg) |
 |---|---|---|---|---|---|---|
 | pick-place, `middle` | 20.9 | 0.16 | 0.312 | 19.7–23.3 | +0.130 (0.111 to 0.148) | +0.077 (0.061 to 0.094) |
-| pick-place, `rest` | 20.9 | 0.16 | 0.332 | 17.4–23.6 † | +0.118 (0.102 to 0.134) † | +0.026 (0.017 to 0.034) † |
+| pick-place, `rest` | 20.9 | 0.16 | 0.332 | 19.3–23.2 | +0.111 (0.095 to 0.127) | +0.087 (0.056 to 0.118) |
 | stacking, `middle` | 14.8 | 0.14 | 0.352 | 13.4–17.6 | +0.321 (0.261 to 0.382) | +0.074 (0.041 to 0.107) |
 | stacking, `rest` | 13.4 | 0.12 | 0.381 | 12.8–16.5 | +0.276 (0.218 to 0.334) | +0.069 (0.037 to 0.100) |
 
 **Corrected again the same evening:** the pick-place, `rest` fit had stopped too early. This page gave kp 20.2 for it,
 with a train error of 0.290 deg. Restarts from four other points all end lower, at 0.283–0.284 deg, with kp
 20.3–21.6; the best one is in the table. The other three fits moved by less than 0.1 in
-kp when they were restarted, but only from their own end point, which is a weaker check. The kp profiles in the run file agree with
-them: with kp held elsewhere and the rest refitted, no error came out lower than theirs. For the early `rest` fit one did.
+kp when they were restarted, but only from their own end point, which is a weaker check. The profiles in the run file agree with
+all four fits in the table: with any one parameter held elsewhere and the rest refitted, no error came out more than
+0.0001 deg lower. For the early `rest` fit one did.
 
-† Still to be computed again: these three cells belong to the early stop, and the fit with the old directions behind the
-2.5 was never restarted.
+The spread and the two kp columns of that row were computed again from the better fit, and the fits with the old joint
+directions were restarted: one of them had stopped early too, so this page said that the directions move kp by 2.5.
 
 The last two columns are the increase in train error when kp is held there and the other four parameters are refitted,
 with paired 95 % intervals. All eight are above 0, so by the rule set before the run kp is identified for given offsets,
@@ -420,7 +421,9 @@ within a factor of 2: 20.9 for pick-place and 13.4–14.8 for stacking. The mena
 - The two datasets still give different kp. One dataset's kp is not the SO-100's kp.
 - kp is 0.27–0.42× nominal here, below the DR floor of 0.6×. frictionloss is 1.2–1.6× nominal, inside the default DR
   range. The published fit said the opposite for pick-place (kp inside, frictionloss outside).
-- dampratio (0.06–0.51) and passive damping (0.51–1.65) still trade against each other and are not separated.
+- By the same rule frictionloss and armature are identified within a factor of 2 in all four fits. Pick-place also fixes the
+  passive damping (1.65), but not dampratio: half or double changes the error by at most 0.0006 deg. In stacking neither is
+  well fixed: half of dampratio (0.44–0.51) or of the damping (0.51–0.57) costs at most 0.0015 deg.
 - A single episode leaves kp soft. With `middle`, another optimiser from another start ended at a slightly higher error (by
   up to 0.014 deg) with kp between 1.3 lower and 5.7 higher. The two datasets stayed apart in all 14 episodes tried.
 

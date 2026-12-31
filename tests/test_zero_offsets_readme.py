@@ -30,10 +30,9 @@ def test_servo_table_and_kp_ranges():
         assert fit["sign"] == FIT["signs"]["video"] and fit["convergence"]["restarts"][-1]["converged"]
         prof = {r["m"]: r for r in c["params"]["kp"]["profile"]}
         assert all(_band(prof[m])[0] > 0 for m in (0.5, 2.0)), name        # the rule for "kp identified"
-        old = " †" if "fit_first_stop" in c else ""     # spread and profiles still from the early stop
-        cols = [f"+{prof[m]['increase_deg']:.3f} ({_band(prof[m])[0]:.3f} to {_band(prof[m])[1]:.3f}){old}" for m in (0.5, 2.0)]
+        cols = [f"+{prof[m]['increase_deg']:.3f} ({_band(prof[m])[0]:.3f} to {_band(prof[m])[1]:.3f})" for m in (0.5, 2.0)]
         row = (f"| {data.replace('pickplace', 'pick-place')}, `{offsets}` | {fit['fitted']['kp']:.1f} | {fit['fitted']['frictionloss']:.2f} | "
-               f"{fit['convergence']['heldout_err_deg_converged']:.3f} | {q['p10']['kp']:.1f}–{q['p90']['kp']:.1f}{old} | {cols[0]} | {cols[1]} |")
+               f"{fit['convergence']['heldout_err_deg_converged']:.3f} | {q['p10']['kp']:.1f}–{q['p90']['kp']:.1f} | {cols[0]} | {cols[1]} |")
         assert row in DETAILS, row
         kp[data].append(fit["fitted"]["kp"])
     a, b = (_span(v) for v in kp.values())
@@ -52,17 +51,30 @@ def test_early_stop_note():
     assert f"four other points all end lower, at {_span(err, 3)} deg, with kp {_span([x['fitted']['kp'] for x in starts])}" in text and len(starts) == 4
     moved = [abs(x["fit_again"]["fitted"]["kp"] - x["fit"]["fitted"]["kp"]) for x in CELLS.values() if "fit_again" in x]
     assert len(moved) == 3 and max(moved) < 0.1 and "moved by less than 0.1 in kp" in text
-    lowest = {k: min(x["increase_deg"] for x in v["params"]["kp"]["profile"]) for k, v in CELLS.items()}
-    assert [k for k, v in lowest.items() if v < 0] == ["pickplace, rest"]   # the early stop, still in this cell's profile
+    lowest = min(x["increase_deg"] for c in CELLS.values() for p in c["params"].values() for x in p["profile"])
+    assert lowest >= -0.0001 and "more than 0.0001 deg lower" in text and "†" not in DETAILS
 
 
 def test_fit_sentences():
     def span(key, digits, nominal=1.0):
         return _span([c["fit"]["fitted"][key] / nominal for c in CELLS.values()], digits)
     assert f"kp is {span('kp', 2, 50)}× nominal here" in DETAILS and f"frictionloss is {span('frictionloss', 1, 0.1)}× nominal" in DETAILS
-    assert f"dampratio ({span('dampratio', 2)}) and passive damping ({span('damping', 2)})" in DETAILS
+    cost = {}                                        # (dataset, parameter) -> error increases at half and double
+    for name, c in CELLS.items():
+        for p, v in c["params"].items():
+            rows = [r for r in v["profile"] if r["m"] in (0.5, 2.0)]
+            cost.setdefault((name.split(", ")[0], p), []).extend(rows)
+    fixed = {k for k, rows in cost.items() if all(_band(r)[0] > 0 for r in rows)}
+    assert fixed == {(d, p) for d in ("pickplace", "stacking") for p in ("kp", "frictionloss", "armature")} | {("pickplace", "damping")}
+    text = " ".join(DETAILS.split())
+    fit = lambda d, p: _span([c["fit"]["fitted"][p] for n, c in CELLS.items() if n.startswith(d)], 2)      # noqa: E731
+    assert (f"passive damping ({fit('pickplace', 'damping')}), but not dampratio: half or double changes the error by at most "
+            f"{max(r['increase_deg'] for r in cost['pickplace', 'dampratio']):.4f} deg") in text
+    half = max(r["increase_deg"] for p in ("dampratio", "damping") for r in cost["stacking", p] if r["m"] == 0.5)
+    assert (f"half of dampratio ({fit('stacking', 'dampratio')}) or of the damping ({fit('stacking', 'damping')}) "
+            f"costs at most {half:.4f} deg") in text
     shift = sorted(abs(c["fit"]["fitted"]["kp"] - c["fit_all_signs_plus"]["fitted"]["kp"]) for c in CELLS.values())
-    assert f"It moves kp by {shift[-1]:.1f} † in one of the four fits (pick-place, `rest`) and by at most {shift[-2]:.1f} in the others" in DETAILS
+    assert f"It moves kp by at most {shift[-1]:.1f} in the four fits" in DETAILS
     eps = FIT["second_optimiser"]["episodes"]
     d = [e["kp"] - e["kp_run"] for e in eps]
     assert f"up to {max(e['err_deg'] - e['err_deg_run'] for e in eps):.3f} deg) with kp between {-min(d):.1f} lower and {max(d):.1f} higher" in " ".join(DETAILS.split())
