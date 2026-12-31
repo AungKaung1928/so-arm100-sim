@@ -4,8 +4,9 @@ Real data: a LeRobot SO-100 dataset (e.g. lerobot/svla_so100_pickplace) with `ac
 `observation.state` = follower position, both [6] in SO-100 units (5 joints in degrees, gripper 0-100).
 
 The sim arm is the bare menagerie model (no table, no cubes). The command is held for one frame (zero-order hold)
-and the physics runs at the model timestep. Per-joint sign and zero offset are inputs: LeRobot puts degree zero at
-the middle of the operator's calibrated range, so the offset is per setup and has to be fitted, not assumed.
+and the physics runs at the model timestep. Per-joint sign and zero offset are inputs: they depend on the operator's
+calibration. Check them against the arm pose in the videos; the smallest tracking error alone picked a wrong pose
+(docs/DETAILS.md, Correction 2026-12-31).
 """
 from dataclasses import dataclass
 

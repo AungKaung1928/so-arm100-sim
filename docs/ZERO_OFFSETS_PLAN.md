@@ -37,3 +37,5 @@ Description only, no decision: the three offsets that fit image and grasp height
 - Spread: single-episode refits on the episodes 10 to 29 of each dataset (`scripts/real2sim_spread.py`).
 
 Then README, DETAILS and tests follow the result. Success rates of policies and of the expert are not touched: they were measured at stated factors.
+
+Result (2026-12-31): step 1 passed for no set, step 2 decided both signs (-1), step 3 was run for both sets. See [DETAILS.md](DETAILS.md#correction-2026-12-31).

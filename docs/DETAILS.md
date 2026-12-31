@@ -21,7 +21,7 @@ This repository is the shared floor under three policy projects. Everything a le
 
 ```mermaid
 flowchart LR
-    B["so-arm100-sim<br/>ArmEnv · VecEnv · DRConfig · EVAL_PHYSICS<br/>ScriptedExpert · evaluate · instructions<br/>162 tests"]
+    B["so-arm100-sim<br/>ArmEnv · VecEnv · DRConfig · EVAL_PHYSICS<br/>ScriptedExpert · evaluate · instructions<br/>165 tests"]
     RL["so-arm100-rl<br/>PPO, reach → push → lift curriculum<br/>with and without DR"]
     IL["so-arm100-il<br/>BC → DAgger → ACT<br/>from scripted demonstrations"]
     VLA["so-arm100-vla<br/>language-conditioned<br/>multitask policy"]
@@ -86,7 +86,7 @@ so_arm100_sim/
   render.py, gym_adapter.py
 scripts/                  expert_success, bench_throughput, record_dataset, view_scene
 tools/                    probe_model (measured frames), reach_map (where top-down IK works)
-tests/                    162 tests; the expert's success gates are among them
+tests/                    165 tests; the expert's success gates are among them
 ```
 
 The arm description is not edited. Everything the tasks need on top of it is
@@ -368,40 +368,56 @@ measured. Budget training from 5,361, not 7,302.
 ### Correction 2026-12-31
 
 The zero offsets of Pitch, Elbow and Wrist_Pitch were chosen by the smallest tracking error only. Nothing checked the
-arm pose they give. It was now compared with the videos of both datasets (tag v2.1, episodes 0, 10, 20, 30, 40; stacking
-episode 20 has a single frame, so 10 start frames and 9 grasp frames).
+arm pose they give. The videos of both datasets (tag v2.1) contradict it: at the grasp the fingers point steeply down, and the
+published offsets put them nearly level, 8 deg (pick-place) and 6 deg (stacking) below the horizontal.
 
-- Shown: the fitted offsets do not match the recorded pose at the grasp. In all 9 frames the fingers point steeply
-  down; the fitted offsets put them nearly level, 8 deg (pick-place) and 6 deg (stacking) below the horizontal.
-- Likely: every episode starts with the arm folded. The medians of these three joints agree within 0.3 deg between the
-  two datasets. The upper arm is outside the image, so its angle is not seen.
-- Open: the true offsets. Two sets agree with the frames: the start pose taken as the menagerie `rest` keyframe, and
-  degree zero taken as the middle of each joint range. The frames do not decide between them.
+So the order was turned around: offsets and joint directions from the videos first, then the servo fit. The rules were
+committed before the frames were read ([ZERO_OFFSETS_PLAN.md](ZERO_OFFSETS_PLAN.md)).
 
-kp depends on the offsets:
+**Offsets.** Two sets were tested on 81 grasps (36 pick-place, 45 stacking). For each set, forward kinematics gives the
+grasp point, and one map per dataset has to bring it onto the cube in the first frame (`scripts/zero_offsets_video.py`,
+`runs/zero_offsets_video.json`).
 
-| zero offsets (Pitch, Elbow, Wrist_Pitch) | kp pick-place | held-out error (deg) | kp stacking | held-out error (deg) |
-|---|---|---|---|---|
-| fitted, as published | 38.8 (36.6 converged) | 0.294 (0.291) | 22.0 | 0.319 |
-| start pose = `rest` keyframe | 23.2 | 0.343 | 13.7 | 0.382 |
-| zero = middle of the joint range | 22.0 | 0.322 | 15.2 | 0.352 |
+| zero offsets (Pitch, Elbow, Wrist_Pitch), deg | pick-place, rms px | stacking, rms px | without the two wrong picks, rms px |
+|---|---|---|---|
+| `middle` of the joint range (-90, 85, 0) | 33.9 | 18.2 | 6.8 and 5.5 |
+| start pose = `rest` keyframe (-103.6, 103.4, -4.9) | 33.4 | 20.7 | 11.2 and 13.9 |
 
-So 22.0–23.2 for pick-place and 13.7–15.2 for stacking, from one refit each on episodes 0–9 (kp, dampratio, armature
-and frictionloss; damping held at the published fit). This is a range over two assumptions, not a new best value. Both
-sets track the recording worse than the published fit. The reason is not known. A possible part of it: the offsets were
-clipped so that the recorded range stays inside the sim's joint limits. That moved Pitch by up to 3.2 deg (`rest`
-keyframe) and Wrist_Pitch by up to 3.5 deg (middle of the range).
+The limit was 15 px, so by the rule **neither set passed**, and the fit below is reported for both. The last column was
+added after the run: in two episodes (pick-place 48, stacking 54) the frames show that the script took the wrong grasp or
+the wrong cube. Without them `middle` is closer in both datasets, by 2.5–5.5 and 5.9–9.5 px (95 % intervals). It is
+the likely set, not a proven one.
 
-The same refits give frictionloss 0.204 (`rest` keyframe) and 0.195 (middle of the range) for pick-place, ×2.04 and ×1.95
-of the nominal 0.1, and 0.132 and 0.150 for stacking. So the statement below that the pick-place friction lies outside
-the default DR range (top ×2.0) also holds only for the fitted offsets.
+**Joint directions.** Rotation and Wrist_Roll turn the other way than assumed here before (-1, not +1). This passed its
+rule with both sets. It moves kp by 3.2 in one of the four fits (pick-place, `rest`) and by at most 0.5 in the others.
 
-What this changes: every kp and frictionloss value below holds only for the fitted offsets. `real_fit` and the `real_*`
-ranges are stated factors, not a servo measured on a real arm. What stays: the two datasets still give different kp,
-and no policy or expert success rate changes, because each was measured at the stated factors.
+**The servo with these offsets** (`runs/zero_offsets_fit.json`; fitted on episodes 0–9 until converged, held-out error on
+the last 10 episodes, single refits on episodes 10–29):
 
-The sign of Rotation is probably -1, not the +1 used here; the effect on the fit is not tested. (From the cube's
-position in the image against the computed grasp point, 9 grasps, a check added after looking at the frames.)
+| dataset, offsets | kp | frictionloss | held-out error (deg) | single episodes, kp p10–p90 | kp at 0.5× (deg) | kp at 2× (deg) |
+|---|---|---|---|---|---|---|
+| pick-place, `middle` | 20.9 | 0.16 | 0.312 | 19.7–23.3 | +0.130 (0.111 to 0.148) | +0.077 (0.061 to 0.094) |
+| pick-place, `rest` | 20.2 | 0.17 | 0.336 | 17.4–23.6 | +0.118 (0.102 to 0.134) | +0.026 (0.017 to 0.034) |
+| stacking, `middle` | 14.8 | 0.14 | 0.352 | 13.4–17.6 | +0.321 (0.261 to 0.382) | +0.074 (0.041 to 0.107) |
+| stacking, `rest` | 13.4 | 0.12 | 0.381 | 12.8–16.5 | +0.276 (0.218 to 0.334) | +0.069 (0.037 to 0.100) |
+
+The last two columns are the increase in train error when kp is held there and the other four parameters are refitted,
+with paired 95 % intervals. All eight are above 0, so by the rule set before the run kp is identified for given offsets,
+within a factor of 2: 20.2–20.9 for pick-place and 13.4–14.8 for stacking. The menagerie value is 50.
+
+- The tracking error is higher than with the published offsets (0.294 and 0.319 deg), which give a pose the videos
+  contradict. Part of the gap may come from clipping: the recorded range has to stay inside the sim's joint limits, which
+  moves Pitch by up to 3.2 deg (`rest`) and Wrist_Pitch by up to 3.5 deg (`middle`).
+- The two datasets still give different kp. One dataset's kp is not the SO-100's kp.
+- kp is 0.27–0.42× nominal here, below the DR floor of 0.6×. frictionloss is 1.2–1.7× nominal, inside the default DR
+  range. The published fit said the opposite for pick-place (kp inside, frictionloss outside).
+- dampratio (0.06–0.51) and passive damping (0.51–1.65) still trade against each other and are not separated.
+- A single episode leaves kp soft. With `middle`, another optimiser from another start ended at a slightly higher error (by
+  up to 0.014 deg) with kp between 1.3 lower and 5.7 higher. The two datasets stayed apart in all 14 episodes tried.
+
+What this changes: every kp and frictionloss value below holds only for the published offsets. `real_fit` and the
+`real_*` ranges are stated factors, not a servo measured on a real arm. No policy or expert success rate changes, because
+each was measured at the stated factors. Nothing was trained or scored at the new values.
 
 ### The fit
 

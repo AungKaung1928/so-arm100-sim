@@ -16,7 +16,7 @@ def test_short_rows_are_copies():
 
 def test_short_numbers_in_details():
     flat = " ".join(DETAILS.split())
-    for n in ("median 35.7 (p10–p90 32.6–38.7)", "18.9–25.0"):
+    for n in ("20.2–20.9", "13.4–14.8", "median 35.7"):
         assert n in " ".join(SHORT.split()) and n in flat, n
 
 
