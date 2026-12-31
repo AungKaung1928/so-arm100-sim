@@ -21,7 +21,7 @@ This repository is the shared floor under three policy projects. Everything a le
 
 ```mermaid
 flowchart LR
-    B["so-arm100-sim<br/>ArmEnv · VecEnv · DRConfig · EVAL_PHYSICS<br/>ScriptedExpert · evaluate · instructions<br/>165 tests"]
+    B["so-arm100-sim<br/>ArmEnv · VecEnv · DRConfig · EVAL_PHYSICS<br/>ScriptedExpert · evaluate · instructions<br/>166 tests"]
     RL["so-arm100-rl<br/>PPO, reach → push → lift curriculum<br/>with and without DR"]
     IL["so-arm100-il<br/>BC → DAgger → ACT<br/>from scripted demonstrations"]
     VLA["so-arm100-vla<br/>language-conditioned<br/>multitask policy"]
@@ -86,7 +86,7 @@ so_arm100_sim/
   render.py, gym_adapter.py
 scripts/                  expert_success, bench_throughput, record_dataset, view_scene
 tools/                    probe_model (measured frames), reach_map (where top-down IK works)
-tests/                    165 tests; the expert's success gates are among them
+tests/                    166 tests; the expert's success gates are among them
 ```
 
 The arm description is not edited. Everything the tasks need on top of it is
@@ -389,7 +389,7 @@ the wrong cube. Without them `middle` is closer in both datasets, by 2.5–5.5 a
 the likely set, not a proven one.
 
 **Joint directions.** Rotation and Wrist_Roll turn the other way than assumed here before (-1, not +1). This passed its
-rule with both sets. It moves kp by 3.2 in one of the four fits (pick-place, `rest`) and by at most 0.5 in the others.
+rule with both sets. It moves kp by 2.5 in one of the four fits (pick-place, `rest`) and by at most 0.5 in the others.
 
 **The servo with these offsets** (`runs/zero_offsets_fit.json`; fitted on episodes 0–9 until converged, held-out error on
 the last 10 episodes, single refits on episodes 10–29):
@@ -397,19 +397,26 @@ the last 10 episodes, single refits on episodes 10–29):
 | dataset, offsets | kp | frictionloss | held-out error (deg) | single episodes, kp p10–p90 | kp at 0.5× (deg) | kp at 2× (deg) |
 |---|---|---|---|---|---|---|
 | pick-place, `middle` | 20.9 | 0.16 | 0.312 | 19.7–23.3 | +0.130 (0.111 to 0.148) | +0.077 (0.061 to 0.094) |
-| pick-place, `rest` | 20.2 | 0.17 | 0.336 | 17.4–23.6 | +0.118 (0.102 to 0.134) | +0.026 (0.017 to 0.034) |
+| pick-place, `rest` | 20.9 | 0.16 | 0.332 | 17.4–23.6 † | +0.118 (0.102 to 0.134) † | +0.026 (0.017 to 0.034) † |
 | stacking, `middle` | 14.8 | 0.14 | 0.352 | 13.4–17.6 | +0.321 (0.261 to 0.382) | +0.074 (0.041 to 0.107) |
 | stacking, `rest` | 13.4 | 0.12 | 0.381 | 12.8–16.5 | +0.276 (0.218 to 0.334) | +0.069 (0.037 to 0.100) |
 
+**Corrected again the same evening:** the pick-place, `rest` fit had stopped too early. This page gave kp 20.2 for it,
+with a train error of 0.290 deg. Restarts from four other points all end lower, at 0.283–0.284 deg, with kp
+20.3–21.6; the best one is in the table. The other three fits moved by less than 0.1 in
+kp when they were restarted.
+
+† These three cells still belong to the early stop and are being computed again.
+
 The last two columns are the increase in train error when kp is held there and the other four parameters are refitted,
 with paired 95 % intervals. All eight are above 0, so by the rule set before the run kp is identified for given offsets,
-within a factor of 2: 20.2–20.9 for pick-place and 13.4–14.8 for stacking. The menagerie value is 50.
+within a factor of 2: 20.9 for pick-place and 13.4–14.8 for stacking. The menagerie value is 50.
 
 - The tracking error is higher than with the published offsets (0.294 and 0.319 deg), which give a pose the videos
   contradict. Part of the gap may come from clipping: the recorded range has to stay inside the sim's joint limits, which
   moves Pitch by up to 3.2 deg (`rest`) and Wrist_Pitch by up to 3.5 deg (`middle`).
 - The two datasets still give different kp. One dataset's kp is not the SO-100's kp.
-- kp is 0.27–0.42× nominal here, below the DR floor of 0.6×. frictionloss is 1.2–1.7× nominal, inside the default DR
+- kp is 0.27–0.42× nominal here, below the DR floor of 0.6×. frictionloss is 1.2–1.6× nominal, inside the default DR
   range. The published fit said the opposite for pick-place (kp inside, frictionloss outside).
 - dampratio (0.06–0.51) and passive damping (0.51–1.65) still trade against each other and are not separated.
 - A single episode leaves kp soft. With `middle`, another optimiser from another start ended at a slightly higher error (by

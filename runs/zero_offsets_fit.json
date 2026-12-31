@@ -953,6 +953,16 @@
      "armature": 0.0506,
      "frictionloss": 0.1901
     }
+   },
+   "fit_again": {
+    "fitted": {
+     "kp": 20.9386,
+     "dampratio": 0.0562,
+     "armature": 0.041,
+     "frictionloss": 0.1601,
+     "damping": 1.6539
+    },
+    "train_err_deg": 0.2615
    }
   },
   "pickplace, rest": {
@@ -1008,11 +1018,11 @@
      false
     ],
     "fitted": {
-     "kp": 20.1761,
-     "dampratio": 0.4112,
-     "armature": 0.0416,
-     "frictionloss": 0.1662,
-     "damping": 0.8122
+     "kp": 20.9416,
+     "dampratio": 0.0558,
+     "armature": 0.0423,
+     "frictionloss": 0.1604,
+     "damping": 1.6465
     },
     "dynamics_from": null,
     "stage_nfev": [
@@ -1054,27 +1064,27 @@
     "convergence": {
      "restarts": [
       {
-       "nfev": 188,
+       "nfev": 97,
        "converged": true,
-       "train_err_deg": 0.29
+       "train_err_deg": 0.283
       }
      ],
-     "train_err_deg_fit": 0.2981,
-     "heldout_err_deg_fit": 0.342,
-     "heldout_err_deg_converged": 0.3364,
+     "train_err_deg_fit": 0.283,
+     "heldout_err_deg_fit": 0.3319,
+     "heldout_err_deg_converged": 0.3319,
      "fit": {
-      "kp": 23.1347,
-      "dampratio": 0.6557,
-      "armature": 0.058,
-      "frictionloss": 0.2026,
-      "damping": 0.1984
+      "kp": 20.8872,
+      "dampratio": 0.0564,
+      "armature": 0.0424,
+      "frictionloss": 0.1585,
+      "damping": 1.6468
      },
      "converged": {
-      "kp": 20.1761,
-      "dampratio": 0.4112,
-      "armature": 0.0416,
-      "frictionloss": 0.1662,
-      "damping": 0.8122
+      "kp": 20.9416,
+      "dampratio": 0.0558,
+      "armature": 0.0423,
+      "frictionloss": 0.1604,
+      "damping": 1.6465
      }
     }
    },
@@ -1885,6 +1895,87 @@
      "dampratio": 0.462,
      "armature": 0.0587,
      "frictionloss": 0.2104
+    }
+   },
+   "fit_first_stop": {
+    "fitted": {
+     "kp": 20.1761,
+     "dampratio": 0.4112,
+     "armature": 0.0416,
+     "frictionloss": 0.1662,
+     "damping": 0.8122
+    },
+    "convergence": {
+     "restarts": [
+      {
+       "nfev": 188,
+       "converged": true,
+       "train_err_deg": 0.29
+      }
+     ],
+     "train_err_deg_fit": 0.2981,
+     "heldout_err_deg_fit": 0.342,
+     "heldout_err_deg_converged": 0.3364,
+     "fit": {
+      "kp": 23.1347,
+      "dampratio": 0.6557,
+      "armature": 0.058,
+      "frictionloss": 0.2026,
+      "damping": 0.1984
+     },
+     "converged": {
+      "kp": 20.1761,
+      "dampratio": 0.4112,
+      "armature": 0.0416,
+      "frictionloss": 0.1662,
+      "damping": 0.8122
+     }
+    }
+   },
+   "fit_starts": {
+    "dampratio": {
+     "train_err_deg": 0.283,
+     "heldout_err_deg": 0.3319,
+     "fitted": {
+      "kp": 20.9416,
+      "dampratio": 0.0558,
+      "armature": 0.0423,
+      "frictionloss": 0.1604,
+      "damping": 1.6465
+     }
+    },
+    "kp": {
+     "train_err_deg": 0.2833,
+     "heldout_err_deg": 0.3316,
+     "fitted": {
+      "kp": 21.5978,
+      "dampratio": 0.1017,
+      "armature": 0.0447,
+      "frictionloss": 0.1642,
+      "damping": 1.5994
+     }
+    },
+    "armature": {
+     "train_err_deg": 0.2844,
+     "heldout_err_deg": 0.3324,
+     "fitted": {
+      "kp": 20.3346,
+      "dampratio": 0.1884,
+      "armature": 0.0419,
+      "frictionloss": 0.165,
+      "damping": 1.2978
+     }
+    },
+    "frictionloss": {
+     "train_err_deg": 0.2834,
+     "heldout_err_deg": 0.3316,
+     "fitted": {
+      "kp": 20.7843,
+      "dampratio": 0.1006,
+      "armature": 0.0419,
+      "frictionloss": 0.1619,
+      "damping": 1.5326
+     }
     }
    }
   },
@@ -2819,6 +2910,16 @@
      "armature": 0.0479,
      "frictionloss": 0.1937
     }
+   },
+   "fit_again": {
+    "fitted": {
+     "kp": 14.7474,
+     "dampratio": 0.5006,
+     "armature": 0.0342,
+     "frictionloss": 0.1386,
+     "damping": 0.5123
+    },
+    "train_err_deg": 0.38
    }
   },
   "stacking, rest": {
@@ -3752,6 +3853,16 @@
      "armature": 0.0432,
      "frictionloss": 0.1741
     }
+   },
+   "fit_again": {
+    "fitted": {
+     "kp": 13.387,
+     "dampratio": 0.4417,
+     "armature": 0.0315,
+     "frictionloss": 0.1232,
+     "damping": 0.57
+    },
+    "train_err_deg": 0.3966
    }
   }
  },

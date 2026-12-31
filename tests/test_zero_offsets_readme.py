@@ -17,6 +17,11 @@ def _band(row):
     return row["increase_deg"] - half, row["increase_deg"] + half
 
 
+def _span(v, digits=1):
+    a, b = f"{min(v):.{digits}f}", f"{max(v):.{digits}f}"
+    return a if a == b else f"{a}–{b}"
+
+
 def test_servo_table_and_kp_ranges():
     kp = {"pickplace": [], "stacking": []}
     for name, c in CELLS.items():
@@ -25,20 +30,33 @@ def test_servo_table_and_kp_ranges():
         assert fit["sign"] == FIT["signs"]["video"] and fit["convergence"]["restarts"][-1]["converged"]
         prof = {r["m"]: r for r in c["params"]["kp"]["profile"]}
         assert all(_band(prof[m])[0] > 0 for m in (0.5, 2.0)), name        # the rule for "kp identified"
-        cols = [f"+{prof[m]['increase_deg']:.3f} ({_band(prof[m])[0]:.3f} to {_band(prof[m])[1]:.3f})" for m in (0.5, 2.0)]
+        old = " †" if "fit_first_stop" in c else ""     # spread and profiles still from the early stop
+        cols = [f"+{prof[m]['increase_deg']:.3f} ({_band(prof[m])[0]:.3f} to {_band(prof[m])[1]:.3f}){old}" for m in (0.5, 2.0)]
         row = (f"| {data.replace('pickplace', 'pick-place')}, `{offsets}` | {fit['fitted']['kp']:.1f} | {fit['fitted']['frictionloss']:.2f} | "
-               f"{fit['convergence']['heldout_err_deg_converged']:.3f} | {q['p10']['kp']:.1f}–{q['p90']['kp']:.1f} | {cols[0]} | {cols[1]} |")
+               f"{fit['convergence']['heldout_err_deg_converged']:.3f} | {q['p10']['kp']:.1f}–{q['p90']['kp']:.1f}{old} | {cols[0]} | {cols[1]} |")
         assert row in DETAILS, row
         kp[data].append(fit["fitted"]["kp"])
-    a, b = (f"{min(v):.1f}–{max(v):.1f}" for v in kp.values())
+    a, b = (_span(v) for v in kp.values())
     assert f"{a} for pick-place and {b} for stacking" in DETAILS
     assert f"kp fits at {a} on one public pick-place dataset and {b} on a second one" in README
 
 
+def test_early_stop_note():
+    c = CELLS["pickplace, rest"]
+    old, starts = c["fit_first_stop"], list(c["fit_starts"].values())
+    err = [x["train_err_deg"] for x in starts]
+    best = min(starts, key=lambda x: x["train_err_deg"])
+    assert best["fitted"] == c["fit"]["fitted"] and max(err) < old["convergence"]["restarts"][-1]["train_err_deg"]
+    text = " ".join(DETAILS.split())
+    assert f"gave kp {old['fitted']['kp']:.1f} for it, with a train error of {old['convergence']['restarts'][-1]['train_err_deg']:.3f} deg" in text
+    assert f"four other points all end lower, at {_span(err, 3)} deg, with kp {_span([x['fitted']['kp'] for x in starts])}" in text and len(starts) == 4
+    moved = [abs(x["fit_again"]["fitted"]["kp"] - x["fit"]["fitted"]["kp"]) for x in CELLS.values() if "fit_again" in x]
+    assert len(moved) == 3 and max(moved) < 0.1 and "moved by less than 0.1 in kp" in text
+
+
 def test_fit_sentences():
     def span(key, digits, nominal=1.0):
-        v = [c["fit"]["fitted"][key] / nominal for c in CELLS.values()]
-        return f"{min(v):.{digits}f}–{max(v):.{digits}f}"
+        return _span([c["fit"]["fitted"][key] / nominal for c in CELLS.values()], digits)
     assert f"kp is {span('kp', 2, 50)}× nominal here" in DETAILS and f"frictionloss is {span('frictionloss', 1, 0.1)}× nominal" in DETAILS
     assert f"dampratio ({span('dampratio', 2)}) and passive damping ({span('damping', 2)})" in DETAILS
     shift = sorted(abs(c["fit"]["fitted"]["kp"] - c["fit_all_signs_plus"]["fitted"]["kp"]) for c in CELLS.values())
