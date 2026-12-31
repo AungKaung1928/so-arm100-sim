@@ -21,7 +21,7 @@ This repository is the shared floor under three policy projects. Everything a le
 
 ```mermaid
 flowchart LR
-    B["so-arm100-sim<br/>ArmEnv · VecEnv · DRConfig · EVAL_PHYSICS<br/>ScriptedExpert · evaluate · instructions<br/>161 tests"]
+    B["so-arm100-sim<br/>ArmEnv · VecEnv · DRConfig · EVAL_PHYSICS<br/>ScriptedExpert · evaluate · instructions<br/>162 tests"]
     RL["so-arm100-rl<br/>PPO, reach → push → lift curriculum<br/>with and without DR"]
     IL["so-arm100-il<br/>BC → DAgger → ACT<br/>from scripted demonstrations"]
     VLA["so-arm100-vla<br/>language-conditioned<br/>multitask policy"]
@@ -86,7 +86,7 @@ so_arm100_sim/
   render.py, gym_adapter.py
 scripts/                  expert_success, bench_throughput, record_dataset, view_scene
 tools/                    probe_model (measured frames), reach_map (where top-down IK works)
-tests/                    161 tests; the expert's success gates are among them
+tests/                    162 tests; the expert's success gates are among them
 ```
 
 The arm description is not edited. Everything the tasks need on top of it is
@@ -244,18 +244,19 @@ the first success:
 | expert | lift | nominal | 0.934 ± 0.015 | 0.918 ± 0.018 | 0.924 ± 0.011 | 3.12.0 | not used |
 | expert | pick_place | nominal | 0.926 ± 0.009 | 0.912 ± 0.011 | 0.908 ± 0.013 | 3.12.0 | not used |
 | expert | reach | heavy | 0.996 ± 0.005 | 0.524 ± 0.029 | 0.990 ± 0.012 | 3.12.0 | not used |
-| expert | push | heavy | 0.606 ± 0.017 | 0.398 ± 0.047 | not run | 3.12.0 | not used |
-| expert | lift | heavy | 0.610 ± 0.041 | 0.600 ± 0.046 | not run | 3.12.0 | not used |
-| expert | pick_place | heavy | 0.582 ± 0.028 | 0.560 ± 0.026 | not run | 3.12.0 | not used |
+| expert | push | heavy | 0.606 ± 0.017 | 0.398 ± 0.047 | 0.588 ± 0.040 | 3.12.0 | not used |
+| expert | lift | heavy | 0.610 ± 0.041 | 0.600 ± 0.046 | 0.606 ± 0.046 | 3.12.0 | not used |
+| expert | pick_place | heavy | 0.582 ± 0.028 | 0.560 ± 0.026 | 0.574 ± 0.026 | 3.12.0 | not used |
 | RL lift policy | lift | nominal | 0.998 ± 0.004 | 0.998 ± 0.004 | 0.942 ± 0.020 | 3.13.0 | 2.11.0 |
 | RL lift policy | lift | heavy | 0.986 ± 0.005 | 0.974 ± 0.009 | 0.898 ± 0.034 | 3.13.0 | 2.11.0 |
 
 - **Reach and push are reached, but often not kept.** With the expert going on, 0.46 of the nominal reach episodes and 0.43 of
-  the nominal push episodes are held, against 1.00 and 0.76 successes. With the arm stopped it is 1.00 and 0.74. Why the expert
+  the nominal push episodes are held, against 1.00 and 0.76 successes. With the arm stopped it is 1.00 and 0.74. The `heavy`
+  cube gives the same picture: 0.52 and 0.40 going on, 0.99 and 0.59 stopped, against 1.00 and 0.61 successes. Why the expert
   loses them was not tested.
-- **Lift and pick_place last.** Every expert cell that ran keeps at least 96 % of its successes.
+- **Lift and pick_place last.** In all eight of their expert numbers, at least 96 % of the successes are held.
 - **The RL policy keeps its lift while it runs.** With the arm stopped, 94 % (nominal) and 91 % (`heavy`) of the successes last.
-- Not run: `push`, `lift` and `pick_place` on `heavy` with the arm stopped, and all other physics cells.
+- Not run: all other physics cells.
 
 The success column repeats the published runs exactly, seed by seed. A second script with its own success rule counted
 every cell again: same held rate in every seed, and for the expert the same result in every episode.
