@@ -52,6 +52,8 @@ def test_early_stop_note():
     assert f"four other points all end lower, at {_span(err, 3)} deg, with kp {_span([x['fitted']['kp'] for x in starts])}" in text and len(starts) == 4
     moved = [abs(x["fit_again"]["fitted"]["kp"] - x["fit"]["fitted"]["kp"]) for x in CELLS.values() if "fit_again" in x]
     assert len(moved) == 3 and max(moved) < 0.1 and "moved by less than 0.1 in kp" in text
+    lowest = {k: min(x["increase_deg"] for x in v["params"]["kp"]["profile"]) for k, v in CELLS.items()}
+    assert [k for k, v in lowest.items() if v < 0] == ["pickplace, rest"]   # the early stop, still in this cell's profile
 
 
 def test_fit_sentences():
@@ -60,7 +62,7 @@ def test_fit_sentences():
     assert f"kp is {span('kp', 2, 50)}× nominal here" in DETAILS and f"frictionloss is {span('frictionloss', 1, 0.1)}× nominal" in DETAILS
     assert f"dampratio ({span('dampratio', 2)}) and passive damping ({span('damping', 2)})" in DETAILS
     shift = sorted(abs(c["fit"]["fitted"]["kp"] - c["fit_all_signs_plus"]["fitted"]["kp"]) for c in CELLS.values())
-    assert f"It moves kp by {shift[-1]:.1f} in one of the four fits (pick-place, `rest`) and by at most {shift[-2]:.1f} in the others" in DETAILS
+    assert f"It moves kp by {shift[-1]:.1f} † in one of the four fits (pick-place, `rest`) and by at most {shift[-2]:.1f} in the others" in DETAILS
     eps = FIT["second_optimiser"]["episodes"]
     d = [e["kp"] - e["kp_run"] for e in eps]
     assert f"up to {max(e['err_deg'] - e['err_deg_run'] for e in eps):.3f} deg) with kp between {-min(d):.1f} lower and {max(d):.1f} higher" in " ".join(DETAILS.split())

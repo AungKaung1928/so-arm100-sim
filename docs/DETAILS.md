@@ -389,7 +389,7 @@ the wrong cube. Without them `middle` is closer in both datasets, by 2.5–5.5 a
 the likely set, not a proven one.
 
 **Joint directions.** Rotation and Wrist_Roll turn the other way than assumed here before (-1, not +1). This passed its
-rule with both sets. It moves kp by 2.5 in one of the four fits (pick-place, `rest`) and by at most 0.5 in the others.
+rule with both sets. It moves kp by 2.5 † in one of the four fits (pick-place, `rest`) and by at most 0.5 in the others.
 
 **The servo with these offsets** (`runs/zero_offsets_fit.json`; fitted on episodes 0–9 until converged, held-out error on
 the last 10 episodes, single refits on episodes 10–29):
@@ -404,9 +404,11 @@ the last 10 episodes, single refits on episodes 10–29):
 **Corrected again the same evening:** the pick-place, `rest` fit had stopped too early. This page gave kp 20.2 for it,
 with a train error of 0.290 deg. Restarts from four other points all end lower, at 0.283–0.284 deg, with kp
 20.3–21.6; the best one is in the table. The other three fits moved by less than 0.1 in
-kp when they were restarted.
+kp when they were restarted, but only from their own end point, which is a weaker check. The kp profiles in the run file agree with
+them: with kp held elsewhere and the rest refitted, no error came out lower than theirs. For the early `rest` fit one did.
 
-† These three cells still belong to the early stop and are being computed again.
+† Still to be computed again: these three cells belong to the early stop, and the fit with the old directions behind the
+2.5 was never restarted.
 
 The last two columns are the increase in train error when kp is held there and the other four parameters are refitted,
 with paired 95 % intervals. All eight are above 0, so by the rule set before the run kp is identified for given offsets,
@@ -424,7 +426,8 @@ within a factor of 2: 20.9 for pick-place and 13.4–14.8 for stacking. The mena
 
 What this changes: every kp and frictionloss value below holds only for the published offsets. `real_fit` and the
 `real_*` ranges are stated factors, not a servo measured on a real arm. No policy or expert success rate changes, because
-each was measured at the stated factors. Nothing was trained or scored at the new values.
+each was measured at the stated factors. Nothing was trained at the new values. so-arm100-rl
+scored its lift policies with them: the mean loss is below 0.05, with and without DR in training (its docs/DETAILS.md, 2026-12-31).
 
 ### The fit
 
