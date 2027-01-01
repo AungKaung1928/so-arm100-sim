@@ -11,7 +11,9 @@ done rather than the README having to.
 The scripted expert's success rate drops most on `EVAL_PHYSICS["heavy"]` (3x mass), then on
 `EVAL_PHYSICS["small"]` (a 9 mm half-extent cube). For `small`, the grasp closes to a 16 mm minimum pad gap,
 so an 18 mm cube is held with at most 1 mm of squeeze per side: lowering `JAW_CLOSED` toward the joint limit is an
-option. For `heavy` the cause is not measured yet. Numbers: `runs/expert_success.json`.
+option. For `heavy` the cause is known: the fixed finger comes down on top of the cube, and a descent 4 mm further
+out lifts far more often ([DETAILS.md](DETAILS.md), "Why the heavy lift fails"). The published expert was left as it
+is, because every number was measured with it. Numbers: `runs/expert_success.json`, `runs/heavy_lift_diagnosis.json`.
 
 ---
 
