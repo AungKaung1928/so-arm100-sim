@@ -153,7 +153,8 @@ def gap_table(results):
 
 
 def format_gap_table(results):
-    lines = ["| physics | success | +- (5 seeds) | vs nominal |", "|---|---|---|---|"]
+    n = len(next(iter(results.values()))["per_seed"])
+    lines = [f"| physics | success | +- ({n} seeds) | vs nominal |", "|---|---|---|---|"]
     for name, rate, std, delta in gap_table(results):
         d = "--" if delta is None else f"{delta:+.3f}"
         lines.append(f"| {name} | {rate:.3f} | {std:.3f} | {d} |")

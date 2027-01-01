@@ -35,6 +35,7 @@ def test_expert_scores_on_reach_and_table_formats(tmp_path):
     assert json.load(open(p))["task"] == "reach:red"
     table = format_gap_table({"nominal": r, "heavy": r})
     assert "| heavy |" in table and "+0.000" in table
+    assert table.startswith("| physics | success | +- (1 seeds) |")          # the seeds of this run, it always said 5
 
 
 OLD_KEYS = ("success_rate", "success_std", "per_seed", "return_mean", "steps_mean",
