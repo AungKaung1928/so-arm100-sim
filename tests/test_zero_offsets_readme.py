@@ -9,6 +9,7 @@ README = (ROOT / "README.md").read_text()
 DETAILS = (ROOT / "docs" / "DETAILS.md").read_text()
 FIT = json.loads((ROOT / "runs" / "zero_offsets_fit.json").read_text())
 CELLS = FIT["cells"]
+VIDEO = json.loads((ROOT / "runs" / "zero_offsets_video.json").read_text())
 T975 = 2.262157    # 9 degrees of freedom: 10 train episodes
 
 
@@ -38,6 +39,15 @@ def test_servo_table_and_kp_ranges():
     a, b = (_span(v) for v in kp.values())
     assert f"{a} for pick-place and {b} for stacking" in DETAILS
     assert f"kp fits at {a} on one public pick-place dataset and {b} on a second one" in README
+
+
+def test_short_readme_says_that_neither_offset_set_passed():
+    """The zeros are assumed: by the 15 px rule no set passed in any of the two datasets, and the README may not say they match."""
+    rms = [d["map"][f"{s}, Rotation -1"]["loo_rms_px"] for d in VIDEO["datasets"].values() for s in VIDEO["sets_deg"]]
+    assert len(rms) == 4 and min(rms) > 15
+    assert ("are assumed, not measured: two possible sets were compared with the recorded videos, neither passed the 15 px limit "
+            "written before the check") in README
+    assert "**neither set passed**" in DETAILS
 
 
 def test_early_stop_note():

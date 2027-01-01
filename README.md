@@ -19,7 +19,7 @@ Success means that the rule is true at one control step (20 Hz). Held means that
 
 Correction 2026-12-28: `heavy` and `small` measured again. Changing the cube's mass or size left MuJoCo's stored contact fields at the nominal cube's values. Lift on `heavy` was given as 0.90, now 0.61; all old and new values are in [docs/DETAILS.md](docs/DETAILS.md#correction-2026-12-28).
 
-Real2sim: with joint zero offsets that match the arm pose in the recorded videos, kp fits at 20.9 on one public pick-place dataset and 13.4–14.8 on a second one (menagerie default: 50). Half or double that kp tracks worse on both. The video check leaves two offset sets, so both were fitted: pick-place gives about the same kp with both, stacking a range. The kp published here before (median 35.7) came from offsets the videos contradict: [correction 2026-12-31](docs/DETAILS.md#correction-2026-12-31). Held-out physics cells, the real2sim fit and its limits: [docs/DETAILS.md](docs/DETAILS.md). Walkthrough: https://aungkaung1928.github.io/projects/so-arm100.html
+Real2sim: kp fits at 20.9 on one public pick-place dataset and 13.4–14.8 on a second one (menagerie default: 50). Half or double that kp tracks worse on both. The joint zero offsets behind these fits are assumed, not measured: two possible sets were compared with the recorded videos, neither passed the 15 px limit written before the check, so both were fitted. Pick-place gives about the same kp with both, stacking a range. The kp published here before (median 35.7) came from offsets the videos contradict: [correction 2026-12-31](docs/DETAILS.md#correction-2026-12-31). Held-out physics cells, the real2sim fit and its limits: [docs/DETAILS.md](docs/DETAILS.md). Walkthrough: https://aungkaung1928.github.io/projects/so-arm100.html
 
 ## Quick start
 
@@ -30,7 +30,7 @@ git clone <this repo URL>
 cd so-arm100-sim
 python3 -m venv .venv && . .venv/bin/activate   # first time only
 pip install -e ".[dev]"                         # first time only: mujoco, numpy, pytest, pillow
-python -m pytest tests                          # 162 passed, 4 skipped (real2sim + lerobot extras), ~45 s; no GL: 3 more skip
+python -m pytest tests                          # 163 passed, 4 skipped (real2sim + lerobot extras), ~45 s; no GL: 3 more skip
 ```
 
 The expert table was measured with MuJoCo 3.12.0. The install above takes the current release; to repeat the table use `pip install -e ".[dev]" "mujoco==3.12.0"`.
