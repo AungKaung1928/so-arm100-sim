@@ -54,6 +54,17 @@ def test_early_stop_note():
     lowest = min(x["increase_deg"] for c in CELLS.values() for p in c["params"].values() for x in p["profile"])
     assert lowest >= -0.0001 and "more than 0.0001 deg lower" in text and "†" not in DETAILS
 
+    # the fits with the old joint directions, restarted: two of the four had stopped early (the page once said one)
+    first, last = ({n: c[k] for n, c in CELLS.items()} for k in ("fit_all_signs_plus_first_stop", "fit_all_signs_plus"))
+    kp = {n: (first[n]["fitted"]["kp"], last[n]["fitted"]["kp"]) for n in CELLS}
+    err = {n: (first[n]["train_err_deg"], last[n]["convergence"]["restarts"][-1]["train_err_deg"]) for n in CELLS}
+    assert {n for n in CELLS if abs(kp[n][1] - kp[n][0]) > 0.1} == {"pickplace, middle", "pickplace, rest"} and len(CELLS) == 4
+    r, m = "pickplace, rest", "pickplace, middle"
+    assert f"Pick-place, `rest` went from kp {kp[r][0]:.1f} to {kp[r][1]:.1f} (train error {err[r][0]:.3f} to {err[r][1]:.3f} deg)" in text
+    assert f"Pick-place, `middle` went from {kp[m][0]:.1f} to {kp[m][1]:.1f} with almost the same train error ({err[m][0]:.4f} to {err[m][1]:.4f} deg)" in text
+    shift = kp[r][0] - CELLS[r]["fit"]["fitted"]["kp"]
+    assert f"the directions move kp by {shift:.1f}" in text and "The two stacking fits moved by less than 0.1 in kp" in text
+
 
 def test_fit_sentences():
     def span(key, digits, nominal=1.0):

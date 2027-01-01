@@ -408,8 +408,10 @@ kp when they were restarted, but only from their own end point, which is a weake
 all four fits in the table: with any one parameter held elsewhere and the rest refitted, no error came out more than
 0.0001 deg lower. For the early `rest` fit one did.
 
-The spread and the two kp columns of that row were computed again from the better fit, and the fits with the old joint
-directions were restarted: one of them had stopped early too, so this page said that the directions move kp by 2.5.
+The spread and the two kp columns of that row were computed again from the better fit, and the four fits with the old joint
+directions were restarted. Two of them had stopped early. Pick-place, `rest` went from kp 23.4 to 21.4 (train error 0.299
+to 0.282 deg); because of it this page said that the directions move kp by 2.5. Pick-place, `middle` went from 20.4 to 21.0
+with almost the same train error (0.2619 to 0.2615 deg). The two stacking fits moved by less than 0.1 in kp.
 
 The last two columns are the increase in train error when kp is held there and the other four parameters are refitted,
 with paired 95 % intervals. All eight are above 0, so by the rule set before the run kp is identified for given offsets,

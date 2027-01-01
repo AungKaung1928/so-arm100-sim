@@ -290,6 +290,17 @@
      }
     }
    },
+   "fit_all_signs_plus_first_stop": {
+    "fitted": {
+     "kp": 20.4447,
+     "dampratio": 0.1187,
+     "armature": 0.041,
+     "frictionloss": 0.1592,
+     "damping": 1.4754
+    },
+    "train_err_deg": 0.2619,
+    "from": "this file at commit 07bf032"
+   },
    "params": {
     "kp": {
      "optimum": 20.9461,
@@ -2037,6 +2048,17 @@
       "damping": 1.6597
      }
     }
+   },
+   "fit_all_signs_plus_first_stop": {
+    "fitted": {
+     "kp": 23.4106,
+     "dampratio": 0.7179,
+     "armature": 0.0602,
+     "frictionloss": 0.2051,
+     "damping": 0.0173
+    },
+    "train_err_deg": 0.2994,
+    "from": "this file at commit 07bf032"
    },
    "params": {
     "kp": {
@@ -3847,6 +3869,17 @@
      }
     }
    },
+   "fit_all_signs_plus_first_stop": {
+    "fitted": {
+     "kp": 14.7118,
+     "dampratio": 0.465,
+     "armature": 0.0336,
+     "frictionloss": 0.1376,
+     "damping": 0.5763
+    },
+    "train_err_deg": 0.3799,
+    "from": "this file at commit 07bf032"
+   },
    "params": {
     "kp": {
      "optimum": 14.7781,
@@ -5583,6 +5616,17 @@
       "damping": 0.5755
      }
     }
+   },
+   "fit_all_signs_plus_first_stop": {
+    "fitted": {
+     "kp": 13.3995,
+     "dampratio": 0.4387,
+     "armature": 0.0315,
+     "frictionloss": 0.1235,
+     "damping": 0.5754
+    },
+    "train_err_deg": 0.3967,
+    "from": "this file at commit 07bf032"
    },
    "params": {
     "kp": {
